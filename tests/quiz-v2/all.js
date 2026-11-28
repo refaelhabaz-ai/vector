@@ -22,6 +22,7 @@ const T=[
   ['screens: personas through the page at 1280 and 360 (page)','ui.js',420],
   ['questionnaire length: the short run against the long run, 1,200 simulated users','shorten.js',120],
   ['journey: the rail, the profile as step 1 (page)','journey.js',120],
+  ['road page phase 1: stages instead of percent, hidden future stages and closed programs, goal cards, map tab (page)','path1.js',200],
   ['forum: my activity area (page)','forum.js',120],
   ['photos: every page has a photo that exists, is small and is credited (page)','photos.js',60],
   ['perf: scrolling stays on the browser\'s fast path (page)','perf.js',90],
