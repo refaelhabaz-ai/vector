@@ -24,11 +24,11 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
   let p=await open('f');
   ok(await p.evaluate(()=>VQU.mode)==='day','reached the day-in-the-life screen');
   ok(await p.evaluate(()=>document.querySelectorAll('.vq-day').length)===3,'three cards before the reveal');
-  await p.click('[data-vqday]');await p.waitForTimeout(400);
-  const cards=await p.evaluate(()=>[...document.querySelectorAll('.vq-day')].map(c=>{const r=c.getBoundingClientRect(),s=getComputedStyle(c);return {h:Math.round(r.height),op:s.opacity,vis:s.visibility,nm:!!c.querySelector('.vq-rvn')}}));
-  ok(cards.length===3&&cards.every(c=>c.h>50&&c.vis==='visible'),'three cards after the reveal: '+JSON.stringify(cards.map(c=>c.h)));
-  ok(cards.filter(c=>c.op==='1').length>=2,'the cards are not transparent (opacity: '+cards.map(c=>c.op).join(', ')+')');
-  ok(cards.every(c=>c.nm),'every card shows its occupation after the reveal');
+  await p.click('[data-vqdaycard]');await p.waitForTimeout(400);
+  const cards=await p.evaluate(()=>[...document.querySelectorAll('.vq-day')].map(c=>{const r=c.getBoundingClientRect(),s=getComputedStyle(c);return {h:Math.round(r.height),op:s.opacity,vis:s.visibility,nm:!!c.querySelector('.vq-rvn'),sel:c.classList.contains('vq-sel')}}));
+  ok(cards.length===3&&cards.every(c=>c.h>50&&c.vis==='visible'),'three cards after the choice: '+JSON.stringify(cards.map(c=>c.h)));
+  ok(cards.every(c=>c.op==='1'),'the cards are not transparent (opacity: '+cards.map(c=>c.op).join(', ')+')');
+  ok(cards.every(c=>!c.nm)&&cards.filter(c=>c.sel).length===1,'no profession is revealed after the choice, and exactly one card is chosen');
   const sk=await p.evaluate(()=>{const s=document.querySelector('.skip');return s?Math.round(s.getBoundingClientRect().bottom):null});
   ok(sk===null||sk<=0,'the skip link is outside the viewport (bottom '+sk+')');
   await p.evaluate(()=>{document.documentElement.style.scrollBehavior='auto';scrollTo(0,0)});await p.waitForTimeout(400);
@@ -55,7 +55,7 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
   ok(p.errs.length===0,'no page errors '+p.errs.join(';'));
   await p.context().close();
   const pm=await open('m');
-  await pm.click('[data-vqday]');await pm.waitForTimeout(300);await pm.click('[data-vqnext]');await pm.waitForTimeout(500);
+  await pm.click('[data-vqdaycard]');await pm.waitForTimeout(300);await pm.click('[data-vqnext]');await pm.waitForTimeout(500);
   const rm=await routes(pm),allm=rm.map(o=>o.txt).join(' | ');
   ok(!/אני יכולה/.test(allm),'male profile: no feminine form');
   ok(/אני יכול להתקבל/.test(allm)||!/להתקבל/.test(allm),'male profile: masculine form when an admission line exists');

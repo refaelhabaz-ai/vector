@@ -93,8 +93,12 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
         await p.waitForTimeout(1300);
         const q1h = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--q1').trim());
         const dist = (x, y) => Math.hypot(...parse(x).map((v, i) => v - parse(y)[i]));
-        ok(dist(q1h, D.q1) > 40, 'the background reacts when the pointer is on a day card (' + D.q1 + ' to ' + q1h + ')');
-        const c = await p.$$('[data-vqday]');
+        const hov = await p.evaluate(() => { const c = document.querySelector('.vq-day:nth-child(2)'), s = getComputedStyle(c); return { bg: s.backgroundColor, bd: s.borderTopColor, tf: s.transform }; });
+        await p.mouse.move(2, 2); await p.waitForTimeout(300);
+        const rest = await p.evaluate(() => { const c = document.querySelector('.vq-day:nth-child(2)'), s = getComputedStyle(c); return { bg: s.backgroundColor, bd: s.borderTopColor, tf: s.transform }; });
+        ok(dist(q1h, D.q1) < 5, 'the page background does NOT react to the pointer on a day card (' + D.q1 + ' / ' + q1h + ')');
+        ok(hov.bg === rest.bg && hov.bd === rest.bd && hov.tf === rest.tf, 'a day card looks the same on hover and at rest (' + hov.bg + ')');
+        const c = await p.$$('[data-vqdaycard]');
         await c[1].click();
         await p.waitForTimeout(1300);
         const q1c = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--q1').trim());

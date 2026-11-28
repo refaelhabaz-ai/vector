@@ -19,7 +19,7 @@ const personas=JSON.parse(fs.readFileSync(path.join(__dirname,'..','quiz-v2','pe
       if(mode==='trans'){await p.click('[data-vqcont]');await wait(p,120);continue}
       const id=await p.evaluate(()=>VQU.cur.id);
       if(id==='G')await wait(p,1300);
-      if(id==='DAY'){await p.click('[data-vqday]');await wait(p,150);await p.click('[data-vqnext]');await wait(p,400);continue}
+      if(id==='DAY'){await p.click('[data-vqdaycard]');await wait(p,150);await p.click('[data-vqnext]');await wait(p,400);continue}
       for(const pid of steps[id].picks){await p.click(`[data-vqo="${pid}"]`);await wait(p,40)}
       const nb=await p.$('[data-vqnext]');if(nb&&!(await nb.isDisabled()))await nb.click();await wait(p,420)}};
   const lsGet=(p,k)=>p.evaluate(k=>{try{return JSON.parse(localStorage.getItem('kivun3.'+k))}catch(e){return null}},k);
