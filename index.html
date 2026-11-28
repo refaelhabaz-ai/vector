@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Dg2zUuugT1Ya5Dk7q+WvAPsPsvZsMO054HQUCSaIXmI=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2P37JajclsQB4MaRS5BMI5FD4PXTpSdeLGhI7ieUrtQ=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -1451,6 +1451,7 @@ html.hc .kp-big b{color:#000}html.hc .kp-bar{background:#fff;border:2px solid #0
 .kp-hc{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:var(--r);box-shadow:none;padding:18px 20px;border:2px solid transparent;text-align:start}
 .kp-hc.cur{border-color:#FFC2AE;box-shadow:none}
 .kp-hcm{display:flex;align-items:center;gap:14px;text-align:start;width:100%;border-radius:var(--r)}
+.kp-hcd b{font-family:var(--head)}.tn-closed{margin:10px 0 0}.st-here .st-nx{flex:1 1 100%}
 .kp-hcr .kp-ring{width:92px;height:92px;display:block}.kp-hcr .kp-rin b{font-size:var(--fs-4)}
 .kp-hct{display:flex;flex-direction:column;gap:2px;min-width:0}.kp-hct>b{font-family:var(--head);font-size:var(--fs-4);line-height:1.25}.kp-hct>span{color:#3B4262;font-size:var(--fs-2)}
 .kp-hctags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.kp-hctags em{font-style:normal}
@@ -12759,6 +12760,14 @@ function standing(X){
 /* ---------- the plan itself ---------- */
 let PLC=null; /* one cached plan per target: {targetId: {key, v}} */
 const planKey=()=>{const P=pth();return JSON.stringify([P.active,P.d,P.i,P.auto,P.marks,P.goalP,P.start,P.sess,P.dates,S.prof,S.sc,CALC_ROWS,CALC_AR,today0().getTime(),P.end,(P.story||'').trim().length>0,schSeenOn(),schAppliedOn()])}; /* F2a: the end date, whether story notes exist, and the scholarship state that two steps read */
+/* Phase 1: where I am is counted in stages, not in percent. Y counts ALL the stages of my road (a stage I cannot see yet still counts).
+   The road page shows my stage and the next one; "studies begin" stays hidden until an answer to my application exists (the step "answer", marked done). */
+const stageNo=(pl,zid)=>{const i=pl.zones.findIndex(z=>z.id===(zid||pl.cur));return {i:Math.max(0,i)+1,n:pl.zones.length}};
+const stageTxt=(pl,zid)=>{const g=stageNo(pl,zid);return `שלב ${g.i} מתוך ${g.n}`};
+const answered=pl=>{const a=pl.tasks.find(t=>t.id==='answer');return !!(a&&a.done)};
+const visZones=(pl,zid)=>{const id=zid||pl.cur,i=Math.max(0,pl.zones.findIndex(z=>z.id===id));return pl.zones.filter((z,k)=>(k===i||k===i+1)&&(z.id!=='go'||z.id===id||answered(pl)))};
+/* the nearest step with a date that is still ahead of me (for the goal cards) */
+const soonest=pl=>pl.tasks.filter(t=>t.due&&!t.done&&t.n>=0).sort((a,b)=>a.n-b.n)[0]||null;
 function plan(){
   if(!hasGoal())return null;
   const PA=pth().active,key=planKey(),hit=PLC&&PLC[PA];if(hit&&hit.key===key)return hit.v;
@@ -13425,8 +13434,9 @@ const TEEN_GAP={health:'אין כאן תוכנית מאומתת להתנדבות
 const tnOk=p=>`<span class="tn-ok ${p.ok?'y':'n'}">${p.ok?'נקרא בדף הרשמי':'הדף לא נפתח אצלנו'}</span>`;
 function tnCard(p){return `<article class="tn-c"><div class="tn-h"><h3>${esc(p.n)}</h3>${tnOk(p)}</div><p class="tn-by">${esc(p.by)} · ${esc(p.g)}</p><p class="tn-t">${esc(p.t)}</p>
   <details class="tn-more"><summary>קבלה, הצטרפות ומועדים</summary><p class="tn-full">${esc(p.t)}</p>${p.cl?`<p class="tn-cl"><b>שימו לב:</b> ${esc(p.cl)}</p>`:''}<p class="tn-a"><b>נקודות קבלה?</b> ${esc(p.a)}</p><p><b>איך מצטרפים:</b> ${esc(p.j)}</p><p class="tn-y">נבדק ב-${esc(dLong(TEEN_DATE))}${p.y?` · תאריך המסמך: ${esc(p.y)}`:''}</p></details>${KA(p.u,'לאתר התוכנית')}</article>`}
-function teenList(f){const L=TEEN.filter(p=>f==='all'||p.fl.includes(f)).sort((a,b)=>(b.ok-a.ok)||(!!a.cl-!!b.cl));
-  return L.length?`<div class="tn-g">${L.map(tnCard).join('')}</div>`:''}
+function teenList(f){const A=TEEN.filter(p=>f==='all'||p.fl.includes(f)),L=A.filter(p=>!p.cl).sort((a,b)=>(b.ok-a.ok)),h=A.length-L.length; /* cl: the program's own page says the application is already closed for a student in grades 10 to 12 */
+  const note=h?`<p class="fine tn-closed">${h===1?'תוכנית אחת, שההרשמה אליה כבר נסגרה לכיתה שלך (לפי דף התוכנית), לא מוצגת.':h+' תוכניות, שההרשמה אליהן כבר נסגרה לכיתה שלך (לפי דפי התוכניות), לא מוצגות.'}</p>`:'';
+  return (L.length?`<div class="tn-g">${L.map(tnCard).join('')}</div>`:'')+note}
 /* "Expanding horizons": what else a high-school student can do beside the road. Only for a student in grades 10 to 12 (the stage comes from the profile), by the field of the target.
    Each card says what the program's own page says, and when it was read. */
 function beyondHTML(pl){
@@ -13450,16 +13460,14 @@ function thrLine(x){const V=x.X.V,f=v=>fmt(v,v%1?2:0);
   if(V.tier===2)return V.pubBest?`סף שפורסם: ${f(V.pubBest.v)} ב${V.pubBest.lbl||V.scale}`:'כמה דרכי קבלה שפורסמו';
   return 'לא פורסם סף מספרי'}
 function hubCard(x,P){
-  const {t,d,I,pct,done,total,s,next,X}=x,cur=t.id===P.active,ask=KP.rm===t.id,gauge=gaugeHTML(X),cc=CARC[Math.max(0,tList().indexOf(t))%CARC.length];
+  const {t,d,I,s,next,X}=x,cur=t.id===P.active,ask=KP.rm===t.id,gauge=gaugeHTML(X);
   return `<article class="kp-hc ${cur?'cur':''}" style="${cv(d)}">
-    <button class="kp-hcm" data-ktgt="${esc(t.id)}" aria-label="להמשיך במסלול: ${esc(d.n)} ${esc(bIn(I.n))}, ${pct}% מהדרך">
-      <span class="kp-hcr"><span class="kp-ring">${ring(pct,92,10,'lg')}<span class="kp-rin"><b class="num">${pct}%</b><small>מהדרך</small></span></span></span>
+    <button class="kp-hcm" data-ktgt="${esc(t.id)}" aria-label="להמשיך במסלול: ${esc(d.n)} ${esc(bIn(I.n))}, ${stageTxt(x.pl)}">
       <span class="kp-hct"><b>${esc(d.n)}</b><span>${esc(I.n)}</span><span class="kp-hctags">${t.auto?'<em class="kp-tag">מוסד לדוגמה</em>':''}${cur?'<em class="kp-tag ok">פתוח לאחרונה</em>':''}</span></span>
     </button>
     <div class="kp-hcs ${s.k}"><b>${esc(s.h)}</b>${gauge?'':`<small>${esc(thrLine(x))}</small>`}</div>
     ${gauge}
-    <div class="kp-lane" aria-hidden="true"><i style="width:${pct}%"><span>${miniCar(cc)}</span></i><em>${ki('flag')}</em></div>
-    <div class="kp-hcn"><span>${done} מתוך ${total} צעדים</span>${next?`<span>הצעד הבא: <b>${esc(next.t)}</b>${next.due?` · ${dueN(next)}`:''}</span>`:'<span>הדרך הושלמה</span>'}</div>
+    <div class="kp-hcn"><span>${stageTxt(x.pl)}</span>${next?`<span>הצעד הבא: <b>${esc(next.t)}</b>${next.due?` · ${dueN(next)}`:''}</span>`:'<span>הדרך הושלמה</span>'}${(sn=>sn&&(!next||sn.id!==next.id)?`<span class="kp-hcd">המועד הקרוב: <b>${esc(sn.t)}</b> · ${dueN(sn)}</span>`:'')(soonest(x.pl))}</div>
     <div class="kp-hca">${ask?`<span class="kp-ask">להסיר את היעד הזה?</span><button class="btn soft sm" data-krmok="${esc(t.id)}">כן, להסיר</button><button class="linkbtn" data-krmno>ביטול</button>`:`<button class="btn primary" data-ktgt="${esc(t.id)}">להמשיך במסלול</button><button class="linkbtn" data-krm="${t.id}">הסרה</button>`}</div></article>`}
 
 /* ================= the road page as steps (phase 5): a slim timeline of the stages, ONE large card for the step I am on, the tools of this stage, the rest folded =================
@@ -13467,19 +13475,19 @@ function hubCard(x,P){
 const ST_TOOL={lab:['chart','בדיקת ציונים','כמה חסר לי ואיך סוגרים','data-vxlab'],opt:['compass','מה עוד אפשר?','מוסדות ותארים נוספים לפי הציונים','data-ktab="opt"'],sch:['coin','מלגות','מה מתאים לי ומה המועדים','data-kgoto="sch"'],teen:['star','הרחבת אופקים','תוכניות והתנסויות שמתאימות לי','data-kteen'],map:['map','מבט על המסלול','כל השלבים והצעדים במפה','data-ktab="map"']};
 const ST_BY={g10:['teen','lab'],g11:['teen','lab'],g12:['lab','opt'],svc:['teen','sch'],prep:['lab','opt'],reg:['opt','sch','lab'],go:['sch']};
 function stepsHTML(pl){
-  const t=focusTask(pl),cur=t?t.z:pl.cur,zi=pl.zones.findIndex(z=>z.id===cur),hs=/^g1[012]$/.test(pl.X.stg);
+  const t=focusTask(pl),cur=t?t.z:pl.cur,zi=pl.zones.findIndex(z=>z.id===cur),hs=/^g1[012]$/.test(pl.X.stg),vis=new Set(visZones(pl,cur).map(z=>z.id));
   const extra=safe(()=>stepsNoteHTML(),'')+safe(()=>welcomeHTML(pl),'');
   const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-  const tl=`<ol class="st-tl" aria-label="השלבים בדרך">${pl.zones.map((z,i)=>{const n=z.tasks.length,d=z.tasks.filter(x=>x.done).length,s=n&&d===n?'done':z.id===cur?'cur':i<zi?'past':'next',f=z.tasks.find(x=>!x.done)||z.tasks[0];
+  const tl=`<ol class="st-tl" aria-label="השלבים בדרך">${pl.zones.map((z,i)=>{if(!vis.has(z.id))return '';const n=z.tasks.length,d=z.tasks.filter(x=>x.done).length,s=n&&d===n?'done':z.id===cur?'cur':i<zi?'past':'next',f=z.tasks.find(x=>!x.done)||z.tasks[0];
     return `<li class="st-z ${s}"><button type="button" class="st-zb" ${f?`data-stfocus="${esc(f.id)}"`:'disabled'}${s==='cur'?' aria-current="step"':''}><span class="st-d">${s==='done'?CK:i+1}</span><b>${esc(z.t)}</b><small class="num">${d} מתוך ${n}</small></button></li>`}).join('')}</ol>`;
   const tools=(ST_BY[cur]||['lab','opt']).filter(k=>k!=='teen'||hs).map(k=>ST_TOOL[k]);
   const tl2=`<ul class="st-tools" aria-label="כלים שמתאימים לשלב הזה">${tools.map(([ic,n,s,a])=>`<li><button type="button" class="st-tool" ${a}><i>${ki(ic)}</i><span><b>${n}</b><small>${s}</small></span></button></li>`).join('')}</ul>`;
-  const ix=t?pl.tasks.indexOf(t):-1,up=pl.tasks.slice(ix+1).filter(x=>!x.done),dn=pl.tasks.filter(x=>x.done);
+  const ix=t?pl.tasks.indexOf(t):-1,up=pl.tasks.slice(ix+1).filter(x=>!x.done&&vis.has(x.z)),dn=pl.tasks.filter(x=>x.done);
   const li=x=>`<li><button type="button" class="linkbtn" data-stfocus="${esc(x.id)}">${esc(x.t)}</button>${x.due&&!x.done?` <small class="num">${esc(dueN(x))}</small>`:''}</li>`;
   const fold=(n,title,L)=>L.length?`<details class="st-fold"><summary>${title} (${L.length})</summary><ol>${L.slice(0,n).map(li).join('')}</ol>${L.length>n?`<p class="fine">ועוד ${L.length-n}. אפשר לראות את כולם במבט על המסלול.</p>`:''}</details>`:'';
   const nz=(ZN[cur]||{}).t||'';
   return `<section class="st-sec">${extra?`<div class="vx-notes">${extra}</div>`:''}
-    <p class="st-here"><span>אני כאן: <b>${esc(nz)}</b></span><span class="num">${Math.max(0,Math.min(100,pl.pct))}% מהדרך</span></p>
+    <p class="st-here"><span>אני כאן: <b>${esc(nz)}</b></span><span class="num">${stageTxt(pl,cur)}</span>${pl.next?`<span class="st-nx">הצעד הבא: <b>${esc(pl.next.t)}</b>${pl.next.due&&!pl.next.done?` · ${esc(dueN(pl.next))}`:''}</span>`:''}</p>
     ${tl}
     <div class="st-card" id="kpStep">${t?focusHTML(pl,t):doneHTML(pl)}</div>
     ${tl2}
@@ -13492,15 +13500,15 @@ function hubSoonHTML(){
   const L=tInfos().filter(x=>x.next);if(!L.length)return '';
   return `<section class="st-soon" aria-labelledby="stSoonH"><h2 id="stSoonH">מה מחכה לי בקרוב</h2><ul>${L.slice(0,3).map(x=>`<li><button type="button" class="st-soonb" data-ktgt="${esc(x.t.id)}"><span class="st-sg"><b>${esc(x.next.t)}</b><small>${esc(x.d.n)} ${esc(bIn(x.I.n))}</small></span>${x.next.due&&!x.next.done?`<span class="st-sd num">${esc(dueN(x.next))}</span>`:''}</button></li>`).join('')}</ul></section>`}
 function hubPageHTML(){
-  const P=pth(),L=tInfos(),best=L.length>1?L.slice().sort((a,b)=>b.pct-a.pct)[0]:null;
+  const P=pth(),L=tInfos();
   return `<section class="kp-hubtop"><div class="wrap">${BACK}
       <h1 class="kp-hub-h">המסלול שלי</h1>
-      <p class="sub">${L.length>1?'כל יעד הוא מסלול משלו: רואים כמה מהדרך כבר עשיתי ואיפה הציונים שלי מול הסף. בוחרים יעד כדי להמשיך בדרך שלו. כל היעדים נשארים.':'היעד שהצבתי וכמה מהדרך כבר עשיתי. אפשר להוסיף עוד יעד ולהשוות: אותו תואר במוסד אחר, או תואר אחר.'}${best&&best.pct>0?` הכי מתקדם עכשיו: <b>${esc(best.d.n)}</b> ${esc(bIn(best.I.n))}, ${best.pct}%.`:''}</p></div></section>
+      <p class="sub">${L.length>1?'כל יעד הוא מסלול משלו: רואים איפה הציונים שלי מול הסף ומה המועד הקרוב. בוחרים יעד כדי להמשיך בדרך שלו. כל היעדים נשארים.':'היעד שהצבתי: איפה הציונים שלי מול הסף ומה המועד הקרוב. אפשר להוסיף עוד יעד ולהשוות: אותו תואר במוסד אחר, או תואר אחר.'}</p></div></section>
     <div class="wrap kp-body">${hubQuizHTML()}${safe(hubSoonHTML,'')}
       <div class="kp-hubh"><h2>היעדים שלי</h2>${L.length<MAXT?`<button type="button" class="btn soft kp-addbtn" data-kadd>הוספת יעד</button>`:''}</div>
       ${L.length<MAXT?`<p class="kp-addnote">אפשר להוסיף תואר אחר, או אותו תואר במוסד אחר, כדי להשוות כמה אני קרוב לכל אחד.</p>`:''}
       <div class="kp-hub">${L.map(x=>hubCard(x,P)).join('')}</div>
-      <details class="adm dmeth kp-adm"><summary>איך מחושב האחוז?</summary><div class="admb"><p>האחוז הוא כמה מהצעדים בדרך ליעד כבר עשיתי. צעדים שאני מסמן ✓ נספרים, וגם צעדים שהמערכת מסמנת לפי הנתונים שלי (למשל, שיש לי ציון פסיכומטרי). כשאני קרוב לסף הקבלה, נספר גם חלק מהצעד "לעבור את סף הקבלה". זה לא סיכוי להתקבל: אין לנו נתונים רשמיים על סיכוי, והמוסד הוא שמחליט.</p></div></details></div>`}
+      <details class="adm dmeth kp-adm"><summary>מה מופיע בכרטיס?</summary><div class="admb"><p>השלב הוא המקום שלי בדרך (כל השלבים נספרים, גם אלה שעוד לא נפתחו). הפער הוא ההפרש בין הציון שלי לסף שפורסם, והוא מוצג רק כשיש גם ציון וגם סף. הספים משתנים משנה לשנה, והמוסד הוא שמחליט: אין כאן הבטחה לקבלה ואין חישוב של סיכוי. המועד הקרוב הוא הצעד הקרוב עם תאריך, והתאריך מסומן "לא אומת" כשלא אומת מול מקור רשמי.</p></div></details></div>`}
 
 /* ---------- the gauge: my score against the threshold (the roads screen and the progress view) ---------- */
 function gaugeHTML(X){
@@ -13833,7 +13841,7 @@ function welcomeHTML(pl){
   return `<section class="kp-wel" aria-labelledby="kpWbH"><div class="kp-welh"><span class="kp-ci">${ki('compass')}</span><div><h2 id="kpWbH">עבר זמן מאז שנפגשנו, וזה בסדר</h2>
     <p>עברו ${n} ימים מאז הביקור האחרון. הנה מה שחשוב עכשיו ושלב קטן אחד להמשך.</p></div></div>
     <dl class="kp-weld"><div><dt>בשבועיים הקרובים</dt><dd>${soon.length?`<ul>${soon.map(x=>`<li>${esc(x.t)} · ${esc(dShort(x.d))}, ${esc(inN(daysTo(x.d)))}${x.fl?` · ${esc(x.fl)}`:''}</li>`).join('')}</ul>`:'אין מועד שנסגר בשבועיים הקרובים'}</dd></div>
-    <div><dt>עד עכשיו</dt><dd><b class="num">${pl.done}</b> מתוך <b class="num">${pl.total}</b> צעדים, ${pl.pct}% מהדרך</dd></div>
+    <div><dt>איפה אני</dt><dd>${esc(stageTxt(pl))}: ${esc((ZN[pl.cur]||{}).t||'')}</dd></div>
     ${nx?`<div><dt>הצעד הבא</dt><dd>${esc(nx.t)}${nx.due&&!nx.done?` · ${esc(dueText(nx))}`:''}</dd></div>`:''}</dl>
     <div class="kp-btns">${nx?KB(`data-kwel="${nx.id}"`,'להמשיך מהצעד הזה','primary'):''}<button class="linkbtn" data-kweld>סגירה</button></div></section>`}
 /* ---------- F2b: one small question at a time ---------- */
@@ -13972,10 +13980,10 @@ function stepsNoteHTML(){const P=pth();if(!P||P.sn===1)return '';
 const vxMsg=p=>p>=100?'הגעת! כל הצעדים בדרך מאחוריך. כל הכבוד.':p>=70?'הקו האחרון כבר באופק. עוד כמה צעדים קטנים.':p>=35?'באמצע הדרך, וזה נראה טוב. ממשיכים בקצב שלך.':p>0?'התחלת, וזה החלק הכי קשה. כל צעד קטן מקרב אותך.':'לא צריך לדעת הכול עכשיו. צעד קטן אחד, ואז עוד אחד. הנה הראשון.';
 /* the small bar under the site header: the way out to all my roads, where I am going, and my percent. It stays while I scroll, on every view */
 function vxMini(pl){
-  const {d,I}=pl.X,p=Math.max(0,Math.min(100,pl.pct));
+  const {d,I}=pl.X;
   return `<button type="button" class="vx-exit" data-khub aria-label="כל המסלולים שלי">${ki('arrow','kp-flip')}<span>כל המסלולים</span></button>
     <span class="vx-me"><b>${esc(d.n)}</b><small>${esc(I.n)}${pl.X.P.auto?' · מוסד לדוגמה':''}</small></span><button type="button" class="linkbtn vx-det" data-kme="">הפרטים שלי</button>
-    <span class="vx-pc" role="img" aria-label="${p}% מהדרך"><i style="--p:${p}"></i><b class="num">${p}%</b></span>`}
+    <span class="vx-pc"><b class="num">${esc(stageTxt(pl,(focusTask(pl)||{}).z))}</b></span>`}
 /* the grade game: my numbers, the verdict and the map of admission. It lives in a sheet that opens on a button, so the road page stays calm */
 function playHTML(pl){
   const X=pl.X;
@@ -14010,7 +14018,7 @@ function nowHTML(pl){
         <li><i class="d" aria-hidden="true"></i><span><b>שובל צהוב</b> הוא הדרך שכבר טסתי.</span></li>
         <li class="jn-hint"><span>האחוז הוא כמה מהצעדים עשיתי, ולא סיכוי להתקבל.</span></li></ul></details></div></div>
     ${!store.get('jnTip',0)?`<p class="vx-vtip"><span><b>זה אני:</b> וקטי הוא אני. לוחצים על ענן של צעד, ווקטי טס אליו. לוחצים על שלב כדי לפתוח אותו, ואם הוא מאחוריי, ווקטי טס אחורה.</span><button type="button" class="linkbtn" data-kjtip>הבנתי</button></p>`:''}<div class="jn-w" id="kpJw"><div id="kpJ">${journeyHTML(pl,t)}</div></div></section>`;
-  const nl=nx?`<p class="vx-nl"><span>אני כאן: <b>${esc(cz.t)}</b></span><span class="vx-nl-p num">${p}% מהדרך</span><span>הצעד הבא: <button type="button" class="linkbtn" data-kstop="${nx.id}">${esc(nx.t)}</button>${nx.due?` · ${esc(dueText(nx))}`:''}</span></p>`:`<p class="vx-nl"><span>אני כאן: <b>${esc(cz.t)}</b></span><span class="vx-nl-p num">${p}% מהדרך</span><span>כל הצעדים בדרך הושלמו</span></p>`;
+  const nl=nx?`<p class="vx-nl"><span>אני כאן: <b>${esc(cz.t)}</b></span><span class="vx-nl-p num">${stageTxt(pl)}</span><span>הצעד הבא: <button type="button" class="linkbtn" data-kstop="${nx.id}">${esc(nx.t)}</button>${nx.due?` · ${esc(dueText(nx))}`:''}</span></p>`:`<p class="vx-nl"><span>אני כאן: <b>${esc(cz.t)}</b></span><span class="vx-nl-p num">${stageTxt(pl)}</span><span>כל הצעדים בדרך הושלמו</span></p>`;
   const side=`<aside class="vx-side" aria-label="הסבר על הצעד"><button type="button" class="vx-peekbtn" data-vxpeek aria-expanded="false" aria-label="פתיחת המידע על השלב"></button><span class="vx-grab" aria-hidden="true"></span><button type="button" class="vx-sclose" data-vxpeek aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="vx-sidein">${nl}
       <div id="smStage">${safe(()=>smStageHTML(pl,t),'')}</div>
       <div class="kp-main" id="kpStep">${t?focusHTML(pl,t):doneHTML(pl)}</div></div></aside>`;
@@ -14018,8 +14026,8 @@ function nowHTML(pl){
       <li><button type="button" class="vx-act" data-ktab="opt"><i>${ki('compass')}</i><span><b>מה עוד אפשר?</b><small>מוסדות ותארים נוספים לפי הציונים</small></span></button></li>
       ${hs?`<li><button type="button" class="vx-act" data-kteen><i>${ki('star')}</i><span><b>הרחבת אופקים</b><small>תוכניות והתנסויות שמתאימות לי</small></span></button></li>`:''}
       <li><button type="button" class="vx-act" data-kgoto="sch"><i>${ki('coin')}</i><span><b>מלגות</b><small>מה מתאים לי ומה המועדים</small></span></button></li></ul>`;
-  return `<section class="jn-sec vx-sec">${extra?`<div class="vx-notes">${extra}</div>`:''}<div class="vx-stage">${map}<div class="vx-sbk" data-vxpeek></div>${side}</div>${feats}
-    ${hs?`<div id="kpBeyond">${safe(()=>beyondHTML(pl),'')}</div>`:''}<section class="wy" id="kpWhy">${safe(()=>whyHTML(pl),'')}</section></section>${labSheetHTML(pl)}`}
+  return `<section class="jn-sec vx-sec"><div class="vx-stage">${map}<div class="vx-sbk" data-vxpeek></div>${side}</div>
+    <p class="st-map"><button type="button" class="btn soft" data-ktab="now">חזרה לדף המסלול</button></p></section>${labSheetHTML(pl)}`}
 const button=(attr,label,ic='')=>`<button class="linkbtn kp-lnk" ${attr}>${label}${ic}</button>`;
 
 /* ================= the three views, and the tools beside them ================= */
@@ -14114,13 +14122,13 @@ const openTask=focusOn;
 /* ---------- home teaser, header ring, progress ---------- */
 const pathProgress=()=>{if(!hasGoal())return {pct:0,done:0,total:0};const p=safe(plan);return p?{pct:p.pct,done:p.done,total:p.total}:{pct:0,done:0,total:0}};
 const navRing=()=>{if(!hasGoal())return '';return safe(()=>{const pr=pathProgress(),pl=plan(),soon=pl&&pl.tasks.some(t=>!t.done&&t.due&&!t.approx&&t.n>=0&&t.n<=7);
-  return `<span class="nring" style="--p:${pr.pct}" title="${pr.pct}% מהדרך">${soon?'<i class="ndot"></i>':''}</span>`},'')};
+  return `<span class="nring" style="--p:${pr.pct}" title="${stageTxt(pl)}">${soon?'<i class="ndot"></i>':''}</span>`},'')};
 function pathHomeHTML(){
   if(!hasGoal())return '';
   return safe(()=>{const pl=plan(),t=pl.next,n=tList().length;
     const title=n>1?`המסלול שלי: ${n} יעדים`:`המסלול שלי: ${esc(pl.X.d.n)}`;
-    const sub=n>1?`${esc(pl.X.d.n)} ${esc(bIn(pl.X.I.n))} · ${pl.pct}% מהדרך${t?` · הצעד הבא: ${esc(t.t)}`:''}`:(t?`הצעד הבא: ${esc(t.t)}${t.due?` · ${dueN(t)}`:''}`:'הדרך הושלמה!');
-    return `<div class="wrap"><button class="pth-home" data-go="path">${ring(pl.pct,52,6)}<span class="ph-t"><b>${title}</b><small>${sub}</small>${(sn=>sn?`<small>${esc(inN(daysTo(sn.d)))} · מלגה: ${esc(sn.nm)}</small>`:'')(schNext())}</span><span class="ph-go">להמשיך${ki('arrow')}</span></button></div>`},'')}
+    const sub=n>1?`${esc(pl.X.d.n)} ${esc(bIn(pl.X.I.n))} · ${stageTxt(pl)}${t?` · הצעד הבא: ${esc(t.t)}`:''}`:(t?`הצעד הבא: ${esc(t.t)}${t.due?` · ${dueN(t)}`:''}`:'הדרך הושלמה!');
+    return `<div class="wrap"><button class="pth-home" data-go="path"><span class="ph-t"><b>${title}</b><small>${sub}</small>${(sn=>sn?`<small>${esc(inN(daysTo(sn.d)))} · מלגה: ${esc(sn.nm)}</small>`:'')(schNext())}</span><span class="ph-go">להמשיך${ki('arrow')}</span></button></div>`},'')}
 /* the home page link and the "add to my targets" buttons on degree pages */
 function pathBlurb(){const L=tList();return L.length>1?`${L.length} יעדים שהצבתי, והצעד הבא מחכה לי`:'היעד שלי: '+esc(BY[pth().d].n)+'. הצעד הבא מחכה לי'}
 function padLabel(id){const L=tList();return L.some(t=>t.d===id)?(L.length>1?'✓ ביעדים שלי':'✓ היעד שלי'):L.length?'הוספה ליעדים שלי':'זה היעד שלי'}
@@ -15069,7 +15077,7 @@ function toggleMark(id,el){
   if(on&&focus){KP.hist.push(id);if(KP.hist.length>30)KP.hist.shift();KP.fid='';KP.skip.delete(id)}
   paint();
   if(!focus)refocus(`#kpt-${id} .kp-chk`);
-  if(on){const n=pl.next,nx=n&&n.id!==id?` הצעד הבא: ${n.t}`:'',msg=ms?ms.t+nx:nx?`יופי! ${pl.pct}% מהדרך.${nx}`:'';if(msg)toast(msg);if(focus)jump('kpTab')}}
+  if(on){const n=pl.next,nx=n&&n.id!==id?` הצעד הבא: ${n.t}`:'',msg=ms?ms.t+nx:nx?`יופי! ${stageTxt(pl)}.${nx}`:'';if(msg)toast(msg);if(focus)jump('kpTab')}}
 document.addEventListener('click',e=>{
   const el=e.target.closest(KSEL);if(!el)return;
   const ds=el.dataset,P=pth();
