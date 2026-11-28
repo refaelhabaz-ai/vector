@@ -11,7 +11,7 @@ const arg = n => { const i = process.argv.indexOf(n); return i < 0 ? null : proc
 const by = (L, f) => { const m = {}; L.forEach(v => { const k = f(v); (m[k] = m[k] || []).push(v); }); return m; };
 (async () => {
   const t0 = Date.now(), b = await chromium.launch();
-  const rep = await lib.run(b, { url: URL, full: true, only: arg('--only') ? arg('--only').split(',') : null });
+  const rep = await lib.run(b, { url: URL, full: true, widths: arg('--widths') ? arg('--widths').split(',').map(Number) : null, only: arg('--only') ? arg('--only').split(',') : null });
   await b.close();
   const V = rep.violations;
   /* one violation = one element in one configuration; the report counts distinct problems (element + kind + state) and keeps the worst ratio */

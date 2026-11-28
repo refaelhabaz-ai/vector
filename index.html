@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-pdOy2XLd8MQLxYdAUDDhNtN3MUDSVtIHBpR0CB8jbRQ=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Q6ZKABoB5pSbR+pvGYI3lgj/xAd2I5Wsq8Dr+dZc1e4=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -3265,8 +3265,7 @@ button.wy-chip{cursor:pointer;transition:transform .15s,border-color .15s}button
 .vq-steps li.done{color:var(--good)}.vq-steps li.done i{background:var(--good)}
 .vq-steps li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vq-stage{max-width:780px;margin-inline:auto;position:relative}.vq-stage.wide{max-width:1040px}
-.vq-card{background:#fff;border-radius:var(--r);box-shadow:none;padding:clamp(20px,4vw,38px);position:relative;overflow:hidden}
-.vq-card::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:linear-gradient(90deg,#FFC53D,#FF6B4A)}
+.vq-card{padding:clamp(20px,4vw,38px);position:relative;overflow:hidden}
 .vq-card.in{animation:dqIn .3s cubic-bezier(.2,.8,.2,1) both}
 html.rm .vq-card.in{animation:none}
 .vq-t{font-size:var(--fs-5);line-height:1.3;margin:8px 0 16px}
@@ -3275,24 +3274,8 @@ html.rm .vq-card.in{animation:none}
 .vq-opts.choice,.vq-opts.guess{grid-template-columns:minmax(0,1fr)}
 .vq-opts.scale{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 .vq-opts.chips{display:flex;flex-wrap:wrap;gap:10px}
-.vq-o{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:14px 16px;border-radius:var(--r);background:#F5F6FB;border:2px solid transparent;text-align:start;font:600 var(--fs-2)/1.35 var(--head);color:var(--ink);transition:transform .15s,background .2s,box-shadow .2s,border-color .2s;cursor:pointer}
-.vq-o:hover{background:#FFF1EA;transform:translateY(-2px)}
-.vq-o.vq-sel{background:var(--cta-grad);color:#fff;box-shadow:none}
-.vq-o.vq-sel::after{content:'✓';position:absolute;top:8px;inset-inline-start:10px;font:800 var(--fs-1)/1 var(--head)}
-.vq-o:focus-visible{outline:3px solid #1F3FBF;outline-offset:3px;background:#F5F6FB;transform:none}
-.vq-o.vq-sel:focus-visible{background:var(--cta-grad)}
-.vq-opts.cards .vq-o,.vq-opts.multi .vq-o{flex-direction:column;justify-content:center;text-align:center;min-height:116px;padding:18px 12px}
-.vq-opts.scale .vq-o{justify-content:center;text-align:center;min-height:64px}
-.vq-opts.chips .vq-o{min-height:48px;border-radius:var(--r-pill);padding:10px 18px}
-.vq-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r);background:#fff;color:var(--primary-dark);flex:none}.vq-ic svg{width:24px;height:24px}
-.vq-ic.big{width:56px;height:56px;border-radius:var(--r);background:var(--primary-soft)}.vq-ic.big svg{width:30px;height:30px}
-.vq-o.vq-sel .vq-ic{background:rgba(255,255,255,.22);color:#fff}
-.vq-k{position:absolute;top:8px;inset-inline-end:10px;font:700 var(--fs-1) var(--head);opacity:.45}.vq-o.vq-sel .vq-k{opacity:.8}
-.vq-opts.chips .vq-k,.vq-opts.scale .vq-k{display:none}
-.vq-go{margin-top:22px;width:100%}.vq-go[disabled]{opacity:.45;cursor:default}
 .vq-foot{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}
 .vq-foot .linkbtn{color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:44px}
-.vq-why{margin:6px 0 0;padding:12px 14px;border-radius:var(--r);background:#F1F4FD;color:#3B4262;font-size:var(--fs-2);line-height:1.6}
 .vq-reg{margin-top:18px;padding-top:16px;border-top:1.5px dashed var(--line)}.vq-regq{font:700 var(--fs-2) var(--head);margin:0 0 10px}
 .vq-inter{text-align:center}
 .vq-guess{text-align:center}
@@ -3300,12 +3283,8 @@ html.rm .vq-card.in{animation:none}
 .vq-think.go i{animation:vqDot .9s ease-in-out 2 both}.vq-think.go i:nth-child(2){animation-delay:.15s}.vq-think.go i:nth-child(3){animation-delay:.3s}
 @keyframes vqDot{50%{transform:translateY(-8px);opacity:.4}}
 .vq-g{margin:4px 0 18px}.vq-world{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 8px;font:800 var(--fs-4) var(--head)}
-.vq-gocc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 10px}.vq-gocc span{background:#F5F6FB;border-radius:var(--r-pill);padding:6px 14px;font-weight:600}
-.vq-opts.guess .vq-o{justify-content:center;min-height:60px;font-size:var(--fs-3)}
 .vq-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
-.vq-day{display:flex;flex-direction:column;gap:10px;background:#F7F8FC;border-radius:var(--r);padding:18px;border:2px solid transparent;transition:border-color .2s,background .2s}
 .vq-day h3{font-size:var(--fs-3);margin:0}.vq-day ul{margin:0;padding-inline-start:20px;display:grid;gap:8px;font-size:var(--fs-2);line-height:1.55}
-.vq-day.vq-sel{background:#fff;border-color:var(--primary);box-shadow:none}.vq-day.vq-nv{opacity:.55}
 .vq-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0}.vq-tags span{font-size:var(--fs-1);font-weight:600;background:#fff;border-radius:var(--r-pill);padding:3px 10px;color:#3B4262}
 .vq-rvn{display:grid;gap:2px;margin:0;padding:10px 12px;border-radius:var(--r);background:#FFF3D6}.vq-rvn b{font:800 var(--fs-3) var(--head)}.vq-rvn small{color:#5A4300}
 .vq-dact{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto}.vq-dact .btn{min-height:48px}.vq-dact .linkbtn{color:var(--muted);text-decoration:underline;min-height:44px}
@@ -3332,7 +3311,7 @@ html.rm .vq-card.in{animation:none}
 .vq-conf{display:flex;align-items:center;gap:12px;font:700 var(--fs-3) var(--head);margin:6px 0 10px}
 .vq-gauge{display:block;width:140px;height:10px;border-radius:var(--r);background:#E3E6F0;overflow:hidden}.vq-gauge i{display:block;height:100%;border-radius:var(--r);background:linear-gradient(90deg,#FFC53D,#12A26B)}
 .vq-note{margin-top:18px}
-@media(max-width:620px){.vq-steps li span{font-size:var(--fs-1)}.vq-opts.cards .vq-o,.vq-opts.multi .vq-o{min-height:100px}}
+@media(max-width:620px){.vq-steps li span{font-size:var(--fs-1)}}
 .dres-hero .hero-btns{margin-top:20px}
 #vqH{scroll-margin-top:84px}
 /*@@/VQ-CSS@@*/
@@ -4514,31 +4493,8 @@ html.rg .vq-fly-v,html.rm .vq-fly-v,html.rg .vq-fly-d,html.rm .vq-fly-d{transiti
 @media all{html.rr .vq-fly .vf-w,html.rr .vq-fly .vf-tail{animation:none;transform:rotate(18deg)}html.rr .vq-fly-v,html.rr .vq-fly-d{transition:none}}
 /* the card and the answers */
 .vq-card{border-radius:var(--r);box-shadow:none;padding:clamp(22px,4vw,42px)}
-.vq-card::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:linear-gradient(90deg,var(--v3-sun),var(--v3-red),var(--v3-sky))}
-.dq-sec{display:inline-block;margin-bottom:6px;padding:4px 12px;border-radius:var(--r-pill);background:var(--acc-soft);color:var(--acc-ink);font-weight:800}
-.vq-t{font:var(--display-wt) var(--fs-5)/1.25 var(--font-head);color:var(--v3-ink)}
 .vq-opts{gap:14px}
-.vq-o{--oc:var(--v3-sky-fill);--os:var(--v3-sky-soft);min-height:64px;padding:14px 18px;border-radius:var(--r);background:#fff;border:2px solid var(--v3-line);box-shadow:none;color:var(--v3-ink);font:700 var(--fs-3)/1.35 'Assistant',sans-serif;transition:transform .15s var(--v3-ease-pop),box-shadow .15s,background-color .15s,border-color .15s}
-.vq-o:nth-child(6n+1){--oc:var(--v3-red);--os:var(--v3-red-soft)}
-.vq-o:nth-child(6n+2){--oc:var(--v3-orange);--os:var(--v3-orange-soft)}
-.vq-o:nth-child(6n+3){--oc:var(--v3-leaf);--os:var(--v3-leaf-soft)}
-.vq-o:nth-child(6n+4){--oc:var(--v3-sky-fill);--os:var(--v3-sky-soft)}
-.vq-o:nth-child(6n+5){--oc:var(--v3-violet);--os:var(--v3-violet-soft)}
-.vq-o:nth-child(6n){--oc:var(--v3-blue);--os:var(--v3-blue-soft)}
-.vq-o:hover{background:var(--os);border-color:var(--oc);transform:translateY(-3px);box-shadow:none}
-.vq-o:active{transform:translateY(3px) scale(.98);box-shadow:none}
-.vq-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:var(--r);background:var(--os);color:var(--oc);flex:none}
-.vq-ic svg{width:26px;height:26px}
-.vq-o.vq-sel{background:var(--oc);border-color:var(--oc);color:#fff;box-shadow:none;animation:vq-pick .45s var(--v3-ease-pop)}
-.vq-o.vq-sel .vq-ic{background:rgba(255,255,255,.22);color:#fff}
-.vq-o.vq-sel::after{content:'✓';position:absolute;top:8px;inset-inline-start:10px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--oc);font:900 var(--fs-1)/1 'Assistant',sans-serif}
-@keyframes vq-pick{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.vq-k{border-radius:var(--r);background:rgba(27,33,66,.08);color:var(--v3-muted)}
-@media(hover:none){.vq-k{display:none}}
-.vq-go{margin-top:18px}
-.vq-day{border-radius:var(--r)}
 .vq-inter{text-align:center}
-.dq-badge{background:var(--v3-leaf)}
 /* the results come in one by one */
 @media all{
   html:not(.rg):not(.rm):not(.rr) .dres-hero .wrap>*{animation:v3-pop .55s var(--v3-ease-out) backwards}
@@ -4560,8 +4516,6 @@ html.rg .vq-fly-v,html.rm .vq-fly-v,html.rg .vq-fly-d,html.rm .vq-fly-d{transiti
 /* a phone: card answers two to a row, so a question fits the screen */
 @media(max-width:600px){
   .vq-opts.cards,.vq-opts.multi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .vq-opts.cards .vq-o,.vq-opts.multi .vq-o{flex-direction:column;justify-content:center;text-align:center;min-height:128px;padding:12px 10px;font-size:var(--fs-2)}
-  .vq-opts.cards .vq-ic,.vq-opts.multi .vq-ic{width:42px;height:42px}
   .vq-card{padding:20px 16px 22px}
 }
 
@@ -4957,16 +4911,6 @@ details.inst[open]>summary::after{transform:rotate(45deg)}
 .card.dgr:hover{background:none!important}
 @media(max-width:900px){.cg-list{gap:32px}.card.dgr{padding:0}}
 /* questionnaire: one accent colour, thin lines, no colour per option, no gradient bar */
-.vq-card::before{display:none}
-.vq-card{border:0;background:none;box-shadow:none}
-.dq-sec{background:none;padding:0;color:var(--muted);font-weight:600}
-.vq-o,.vq-o:nth-child(n){--oc:var(--action);--os:var(--action-soft);border:1px solid var(--line);font-weight:500;transform:none}
-.vq-o:hover,.vq-o:nth-child(n):hover{background:var(--surface-2);border-color:var(--line-strong);transform:none}
-.vq-o:active{transform:scale(.99)}
-.vq-ic{background:none;color:var(--text);width:auto;height:auto}
-.vq-o.vq-sel,.vq-o.vq-sel:nth-child(n){background:var(--action-soft);border:2px solid var(--action);color:var(--ink)}
-.vq-o.vq-sel .vq-ic{background:none;color:var(--action)}
-.vq-o.vq-sel::after{background:var(--action);color:#fff}
 /* results: the selected direction is marked with an orange outline, not a dark fill */
 .vr-tab{border:1px solid var(--line);border-radius:var(--r);transform:none!important}
 .vr-tab:hover{border-color:var(--line-strong)}
@@ -5616,33 +5560,9 @@ html.jr-on .vq-left{background:none;padding:0;box-shadow:none;border-radius:0;fo
 html.jr-on .vq-pg{height:4px;background:var(--jr-line);border-radius:2px;margin:12px 0 22px;overflow:hidden}
 html.jr-on .vq-pg i{display:block;height:100%;background:var(--jr-ink);border-radius:2px;transition:width .5s var(--ease-out)}
 html.rm .vq-pg i{transition:none}
-html.jr-on .vq-card{background:transparent;padding:0;box-shadow:none;overflow:visible;border-radius:0}
-html.jr-on .vq-card::before{display:none}
-html.jr-on .vq-qband{background:var(--jr-band);border-radius:var(--r);padding:clamp(22px,4vw,40px) clamp(20px,4vw,40px) clamp(20px,3vw,32px);margin-bottom:16px}
-html.jr-on .vq-qband .dq-sec{display:block;font-size:var(--fs-1);color:var(--muted);letter-spacing:0;text-transform:none;margin:0 0 8px;background:none;padding:0}
-html.jr-on .vq-qband .vq-t{font-weight:300;font-size:clamp(26px,3.6vw,40px);line-height:1.2;color:var(--jr-ink);margin:0}
-html.jr-on .vq-qband .dq-h{margin:12px 0 0;color:var(--text);font-size:var(--fs-2)}
-html.jr-on .vq-o{background:#fff;border:1.5px solid var(--jr-line);color:var(--jr-ink);box-shadow:0 1px 0 rgba(18,32,74,.05);transition:border-color .15s,box-shadow .2s,transform .2s,background .15s}
-html.jr-on .vq-o:hover{background:#fff;border-color:var(--jr-ink);box-shadow:0 10px 24px rgba(18,32,74,.12);transform:translateY(-2px)}
-html.jr-on .vq-o.vq-sel{background:var(--jr-ink);border-color:var(--jr-ink);color:#fff;box-shadow:0 10px 24px rgba(18,32,74,.22)}
-html.jr-on .vq-o.vq-sel:hover{background:var(--jr-ink)}
-html.jr-on .vq-o:focus-visible{outline:3px solid var(--action);outline-offset:3px;background:#fff;transform:none}
-html.jr-on .vq-o.vq-sel:focus-visible{background:var(--jr-ink)}
-html.jr-on .vq-ic{background:var(--jr-tint);color:var(--jr-ink)}
-html.jr-on .vq-o.vq-sel .vq-ic{background:rgba(255,255,255,.16);color:#fff}
-html.jr-on .vq-opts.chips .vq-o{border-radius:var(--r)}
-html.jr-on .vq-gocc span{background:#fff;border:1.5px solid var(--jr-line);border-radius:var(--r)}
-html.jr-on .vq-why{background:#fff;border:1px solid var(--jr-line);color:var(--text)}
-html.jr-on .vq-foot .linkbtn{color:var(--jr-ink)}
-html.jr-on .dq-keys{color:var(--muted)}
-@media(max-width:640px){html.jr-on .vq-qband{padding:20px 18px}html.jr-on .vq-qband .vq-t{font-size:26px}}
 
 /* ----- phase 3: three real work days ----- */
 .vq-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px;align-items:start}
-.vq-day{background:#fff;border:1.5px solid var(--jr-line);border-radius:var(--r);padding:20px 20px 18px;display:flex;flex-direction:column;gap:14px;transition:border-color .2s,box-shadow .25s,transform .25s,opacity .25s}
-.vq-day:hover{border-color:var(--jr-ink);box-shadow:0 14px 30px rgba(18,32,74,.12);transform:translateY(-3px)}
-.vq-day.vq-sel{border-color:var(--jr-ink);box-shadow:0 0 0 3px var(--jr-ink),0 16px 34px rgba(18,32,74,.2);background:#fff;animation:vdPop .42s var(--ease-pop) both}
-.vq-day.vq-nv{opacity:.5}
 @keyframes vdPop{0%{transform:scale(.97)}60%{transform:scale(1.015)}100%{transform:scale(1)}}
 html.rm .vq-day.vq-sel,html.rg .vq-day.vq-sel{animation:none}
 .vd-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -5841,20 +5761,18 @@ html.rm .pf-card,html.rg .pf-card{animation:none}
 
 /*@@QUIZ-V4-CSS@@*/
 /* ================= the questionnaire as a colour journey ================= */
-@property --q1{syntax:'<color>';inherits:true;initial-value:#D14610}
-@property --q2{syntax:'<color>';inherits:true;initial-value:#B93A0C}
+@property --q1{syntax:'<color>';inherits:true;initial-value:#B03C10}
+@property --q2{syntax:'<color>';inherits:true;initial-value:#A2350D}
 html{transition:--q1 .9s ease,--q2 .9s ease}
-html[data-qs]{--q1:var(--qb1,#D14610);--q2:var(--qb2,#B93A0C)}
-html[data-qg="i"],html[data-qg="a"],html[data-qg="d"]{--qa:#FFC53D;--qt:#FFF0C4}html[data-qg="b"],html[data-qg="e"]{--qa:#2FD08A;--qt:#D3F7E6}html[data-qg="c"]{--qa:#6EB6FF;--qt:#DAEAFF}
+html[data-qs]{--q1:var(--qb1,#B03C10);--q2:var(--qb2,#A2350D)}
 html[data-qs] #app{background:radial-gradient(1100px 620px at 88% -10%,rgba(255,255,255,.10) 0,transparent 62%),linear-gradient(165deg,var(--q1) 0%,var(--q2) 100%);color:#fff;position:relative}
 html[data-qs] .back{background:rgba(255,255,255,.16);color:#fff;border:0}
 html[data-qs] .back:hover{background:rgba(255,255,255,.26)}
-html[data-qs] :focus-visible{outline-color:#fff}
 /* the rail stays readable on colour */
 html[data-qs] .jr-o li{color:#fff}
 html[data-qs] .jr-o li::before{background:rgba(255,255,255,.4)}
 html[data-qs] .jr-o li.done::before,html[data-qs] .jr-o li.cur::before{background:#fff}
-html[data-qs] .jr-d{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+html[data-qs] .jr-d{background:rgba(12,16,54,.42);border-color:#fff;color:#fff}
 html[data-qs] .jr-o li.done .jr-d{background:#fff;border-color:#fff;color:#12204A}
 html[data-qs] .jr-o li.cur .jr-d{background:#fff;border-color:#fff;color:#12204A;box-shadow:0 0 0 5px rgba(255,255,255,.3)}
 html[data-qs] .jr-o li.cur,html[data-qs] .jr-o li.done{color:#fff}
@@ -5890,15 +5808,13 @@ html[data-qs] .qi{background:none}
 .qd-e i:nth-child(3){width:22vw;max-width:300px;aspect-ratio:2;inset:34% auto auto -6%;background:rgba(255,197,61,.12);border-radius:50%}
 .qd-e i:nth-child(4){width:16vw;max-width:220px;aspect-ratio:2;inset:8% 6% auto auto;background:rgba(110,182,255,.14);border-radius:50%}
 /* ---- the start screen ---- */
-.qi{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--qb1,#D14610) 0%,var(--qb2,#B93A0C) 100%);color:#fff;padding:clamp(14px,2.4vw,30px) 0 clamp(34px,5vw,64px);min-height:calc(100vh - var(--hh) - 168px)}
+.qi{position:relative;overflow:hidden;background:linear-gradient(165deg,var(--qb1,#B03C10) 0%,var(--qb2,#A2350D) 100%);color:#fff;padding:clamp(14px,2.4vw,30px) 0 clamp(34px,5vw,64px);min-height:calc(100vh - var(--hh) - 168px)}
 .qi-w{position:relative;z-index:1;max-width:1180px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-areas:"t d" "s s";align-items:center;gap:clamp(26px,4vw,56px) clamp(20px,5vw,72px)}
 .qi-t{grid-area:t}.qi-demo{grid-area:d;display:grid;justify-items:center}.qi-steps{grid-area:s}
 .qi-h{margin:12px 0 14px;font-weight:300;font-size:clamp(42px,6vw,84px);line-height:1.04;color:#fff;letter-spacing:-.01em}
 .qi-l{margin:0 0 28px;font-size:clamp(19px,1.7vw,24px);color:#fff;font-weight:400}
 .qi-cta{display:flex;flex-wrap:wrap;gap:12px}
-.qi .btn.qi-go{background:#fff;color:#B33509;border:0;min-height:66px;padding:0 46px;font-size:23px;font-weight:600;border-radius:18px;box-shadow:0 16px 32px -12px rgba(70,12,0,.6);transition:transform .22s var(--ease-out,ease),box-shadow .22s}
-.qi .btn.qi-go:hover{transform:translateY(-4px);box-shadow:0 22px 38px -12px rgba(70,12,0,.65)}
-.qi .btn.qi-go:focus-visible{outline:3px solid #FFC53D;outline-offset:3px}
+.qi .btn.qi-go{min-height:66px;padding:0 46px;font-size:23px}
 .qi .btn.qi-alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.75);min-height:66px;padding:0 30px;font-size:19px;font-weight:500;border-radius:18px}
 .qi .btn.qi-alt:hover{background:rgba(255,255,255,.14)}
 .qi-q{margin:18px 0 0;font-size:15px;line-height:1.5;color:rgba(255,255,255,.95);max-width:34em}
@@ -5926,54 +5842,103 @@ html[data-qs] .qi{background:none}
 .qi-steps b{font-weight:500;font-size:clamp(16px,1.3vw,19px);line-height:1.3;color:#fff;max-width:11em}
 /* ---- the questions ---- */
 .dirq{position:relative;overflow:hidden}.dirq>.wrap{position:relative;z-index:1}
+html[data-qs="day"]:has(.vq-day:nth-child(1):hover),html[data-qs="day"]:has(.vq-day:nth-child(1).vq-sel){--q1:#8A4A06;--q2:#5A2F6B}
+html[data-qs="day"]:has(.vq-day:nth-child(2):hover),html[data-qs="day"]:has(.vq-day:nth-child(2).vq-sel){--q1:#0A7A52;--q2:#173C77}
+html[data-qs="day"]:has(.vq-day:nth-child(3):hover),html[data-qs="day"]:has(.vq-day:nth-child(3).vq-sel){--q1:#1F55C2;--q2:#3B2C8C}
+/*@@VQ-TOKENS@@*/
+/* ================= the questionnaire: ONE layer for colour, state and type =================
+   Scope: html[data-qs] only (the start screen, the questions, the guess, the days, the arrival card). The results, the journey frame (html.jr-on) and the site-wide buttons are not touched.
+   Rule: no colour is inherited and none is chosen against a variable background. Every text colour is picked from the surface it sits on, as one of these pairs
+     on the gradient (--q1/--q2, 6.0:1 or better at every stop):  white
+     on a card:                          --vq-ink on --vq-card (15.8:1)           muted hints: --vq-ink-2 on --vq-card (9.2:1)
+     on a selected card:                 --vq-sel-ink on --vq-sel (15.8:1)       accent edge and tick: --vq-ac against the gradient (3.2:1 or better, measured under the soft highlight)
+     on the primary button:              --vq-cta-ink on --vq-cta (10.3:1)       the button against the gradient: 3.8:1 or better
+   The pairs are checked over the whole colour journey, every accent and every state by tests/quiz-v2/contrast.js. */
+html[data-qs]{
+  --vq-ink:#12204A;--vq-ink-2:#3B4670;--vq-card:#fff;--vq-card-hov:#F3F5FB;
+  --vq-sel:#12204A;--vq-sel-ink:#fff;
+  --vq-cta:#FFC53D;--vq-cta-hov:#FFD35E;--vq-cta-ink:#12204A;
+  --vq-focus-in:#12204A;--vq-focus-out:#fff;
+  --vq-r:16px;--vq-sh:0 1px 0 rgba(12,16,54,.2),0 14px 28px -18px rgba(12,16,54,.6);
+  --vq-ac:#FFC53D;--vq-ac-ink:#12204A}
+html[data-qg="b"],html[data-qg="e"]{--vq-ac:#7BE8BC}
+html[data-qg="c"]{--vq-ac:#A3D4FF}
+/* ---- the frame: text straight on the gradient is white ---- */
 html[data-qs] .vq-top .back,html[data-qs] .vq-top .back:hover{color:#fff}
 html[data-qs] .vq-top{margin-top:8px}
 html[data-qs] .vq-left,html[data-qs] .vq-left.num{color:#fff;font-size:16px}
 html[data-qs] .vq-pg{height:7px;background:rgba(255,255,255,.28);border-radius:4px}
-html[data-qs] .vq-pg i{background:linear-gradient(90deg,#fff 0%,var(--qa) 100%);border-radius:4px;transition:width .7s var(--ease-out,ease)}
+html[data-qs] .vq-pg i{background:linear-gradient(90deg,#fff 0%,var(--vq-ac) 100%);border-radius:4px;transition:width .7s var(--ease-out,ease)}
+html[data-qs] .vq-card{background:none;border:0;box-shadow:none;padding:0;overflow:visible;border-radius:0}
 html[data-qs] .vq-qband{background:none;padding:clamp(6px,1.6vw,18px) 0 4px;margin-bottom:16px}
-html[data-qs] .vq-qband .dq-sec{display:block;color:#fff;font-size:16px;margin:0 0 10px;opacity:1}
-html[data-qs] .vq-qband .vq-t{color:#fff;font-weight:300;font-size:clamp(30px,4.6vw,56px);line-height:1.1;letter-spacing:-.005em}
-html[data-qs] .vq-qband .dq-h{color:#fff;font-size:18px}
+html[data-qs] .vq-qband .dq-sec{display:block;color:#fff;font-size:16px;font-weight:600;margin:0 0 10px;padding:0;background:none}
+html[data-qs] .vq-qband .vq-t{color:#fff;font:300 clamp(30px,4.6vw,56px)/1.1 var(--head);letter-spacing:-.005em;margin:8px 0 16px}
+html[data-qs] .vq-qband .dq-h{color:#fff;font-size:18px;margin:0}
 html[data-qs] .vq-card.in{animation:qsIn .45s var(--ease-out,cubic-bezier(.2,.8,.2,1)) both}
 @keyframes qsIn{from{opacity:0;transform:translateX(calc(-34px*var(--fx,1))) scale(.992)}to{opacity:1;transform:none}}
-html[data-qs] .vq-o{background:rgba(255,255,255,.97);border:2.5px solid transparent;color:#12204A;border-radius:18px;min-height:62px;font-weight:500;box-shadow:0 2px 0 rgba(0,0,0,.08),0 16px 30px -18px rgba(12,16,54,.6);transition:transform .2s var(--ease-out,ease),box-shadow .2s,border-color .2s}
-html[data-qs] .vq-o:hover{background:#fff;border-color:transparent;transform:translateY(-4px);box-shadow:0 2px 0 rgba(0,0,0,.08),0 24px 34px -18px rgba(12,16,54,.65)}
-html[data-qs] .vq-o:active{transform:translateY(-1px) scale(.985)}
-html[data-qs] .vq-o.vq-sel{background:var(--qt,#FFF0C4);color:#12204A;border-color:var(--qa);box-shadow:0 0 0 3px var(--qa),0 20px 34px -16px rgba(12,16,54,.7);font-weight:600;animation:qsPulse .45s var(--ease-pop,cubic-bezier(.2,1.5,.4,1))}
-html[data-qs] .vq-o.vq-sel::after{content:'✓';position:absolute;top:10px;inset-inline-start:10px;width:26px;height:26px;border-radius:50%;background:var(--qa);color:#12204A;display:grid;place-items:center;font:700 15px/1 var(--head,'Assistant',sans-serif);animation:qsCk .4s var(--ease-pop,cubic-bezier(.2,1.6,.4,1)) both}
-@keyframes qsPulse{0%{transform:scale(.97)}55%{transform:scale(1.03)}100%{transform:scale(1)}}
+/* ---- the answers: white cards; the chosen one flips to ink, with an accent edge, a tick and a heavier weight ---- */
+html[data-qs] .vq-o{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;padding:14px 46px;border:3px solid transparent;border-radius:var(--vq-r);background:var(--vq-card);color:var(--vq-ink);font:500 18px/1.35 var(--head);text-align:start;cursor:pointer;box-shadow:var(--vq-sh);transition:transform .18s var(--ease-out,ease),box-shadow .18s,background-color .15s,border-color .15s}
+html[data-qs] .vq-o:hover{background:var(--vq-card-hov);border-color:var(--vq-ink);transform:translateY(-2px)}
+html[data-qs] .vq-o:active{transform:translateY(0) scale(.985)}
+html[data-qs] .vq-o.vq-sel,html[data-qs] .vq-o.vq-sel:hover{background:var(--vq-sel);color:var(--vq-sel-ink);border-color:var(--vq-ac);font-weight:700;animation:qsPulse .4s var(--ease-pop,cubic-bezier(.2,1.5,.4,1))}
+html[data-qs] .vq-o.vq-sel::after{content:'✓';position:absolute;top:10px;inset-inline-start:10px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--vq-ac);color:var(--vq-ac-ink);font:800 15px/1 var(--head);animation:qsCk .35s var(--ease-pop,cubic-bezier(.2,1.6,.4,1)) both}
+@keyframes qsPulse{0%{transform:scale(.97)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
 @keyframes qsCk{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
-html[data-qs] .vq-o:focus-visible{outline:3px solid #fff;outline-offset:4px;background:#fff}html[data-qs] .vq-o.vq-sel:focus-visible{outline:3px solid #fff;outline-offset:4px;background:var(--qt,#FFF0C4)}
-html[data-qs] .vq-o .vq-k{color:#12204A;opacity:.5}
-html[data-qs] .vq-ic{background:#EEF2FA;color:#12204A}html[data-qs] .vq-o.vq-sel .vq-ic{background:var(--qa);color:#12204A}
-html[data-qs] .vq-opts.chips .vq-o{border-radius:14px}
-html[data-qs] .vq-foot .linkbtn,html[data-qs] .dq-keys{color:#fff}
-html[data-qs] .vq-foot .linkbtn{text-decoration:underline;text-underline-offset:4px}
-html[data-qs] .dq-keys{opacity:.95;font-size:15px}
-html[data-qs] .vq-why{background:#fff;color:#12204A;border:0;border-radius:14px}
-html[data-qs] .vq-go,html[data-qs] .btn.primary.vq-go{background:#fff;color:#B33509;border:0;border-radius:16px;min-height:60px;font-size:20px;font-weight:600;box-shadow:0 14px 28px -14px rgba(12,16,54,.7)}
-html[data-qs] .vq-go[disabled]{background:rgba(255,255,255,.35);color:#fff;box-shadow:none}
-html[data-qs] .vq-reg{background:rgba(255,255,255,.96);color:#12204A;border-radius:16px;padding:16px;margin-top:14px}
+html[data-qs] .vq-opts.cards .vq-o,html[data-qs] .vq-opts.multi .vq-o{flex-direction:column;justify-content:center;text-align:center;min-height:116px;padding:38px 14px 18px}
+html[data-qs] .vq-opts.scale .vq-o{justify-content:center;text-align:center;min-height:64px}
+html[data-qs] .vq-opts.chips .vq-o{min-height:52px}
+html[data-qs] .vq-opts.guess .vq-o{justify-content:center;min-height:60px;font-size:20px}
+html[data-qs] .vq-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#EEF2FA;color:var(--vq-ink);flex:none}
+html[data-qs] .vq-ic svg{width:24px;height:24px}
+html[data-qs] .vq-ic.big{width:56px;height:56px}html[data-qs] .vq-ic.big svg{width:30px;height:30px}
+html[data-qs] .vq-o.vq-sel .vq-ic{background:rgba(255,255,255,.14);color:var(--vq-sel-ink)}
+html[data-qs] .vq-k{position:absolute;top:10px;inset-inline-end:12px;font:700 14px var(--head);color:var(--vq-ink-2)}
+html[data-qs] .vq-o.vq-sel .vq-k{color:var(--vq-sel-ink)}
+html[data-qs] .vq-opts.chips .vq-k,html[data-qs] .vq-opts.scale .vq-k{display:none}
+@media(hover:none),(pointer:coarse){html[data-qs] .vq-k,html[data-qs] .dq-keys{display:none}}
+@media(max-width:600px){html[data-qs] .vq-opts.cards .vq-o,html[data-qs] .vq-opts.multi .vq-o{min-height:120px;padding:38px 10px 14px;font-size:17px}html[data-qs] .vq-opts.cards .vq-ic,html[data-qs] .vq-opts.multi .vq-ic{width:42px;height:42px}}
+/* ---- the primary button: one component on every screen (start, continue, to the results, the day card) ---- */
+html[data-qs] .vq-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:60px;padding:0 32px;border:0;border-radius:var(--vq-r);background:var(--vq-cta);color:var(--vq-cta-ink);font:700 20px/1 var(--head);box-shadow:0 12px 24px -12px rgba(12,16,54,.7);cursor:pointer;transition:transform .18s var(--ease-out,ease),box-shadow .18s,background-color .15s}
+html[data-qs] .vq-cta:hover{background:var(--vq-cta-hov);transform:translateY(-2px)}
+html[data-qs] .vq-cta:active{transform:none}
+html[data-qs] .vq-cta[disabled]{background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.75);cursor:not-allowed;opacity:1;transform:none}
+html[data-qs] .vq-go{display:flex;width:100%;margin-top:22px}
+html[data-qs] .vq-inter .vq-cta{margin-top:18px}
+html[data-qs] .qi .btn.qi-alt{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.85)}
+/* ---- one focus ring for every control: a dark ring against the control, a gap, a white ring against the page (each at 3:1 or better against what it touches) ---- */
+html[data-qs] :focus-visible{outline-color:var(--vq-focus-out)}
+html[data-qs] #app :is(button,a[href],summary,[role=radio],[role=checkbox]):focus-visible{outline:3px solid var(--vq-focus-out);outline-offset:4px;box-shadow:0 0 0 2px var(--vq-focus-in)}
+html[data-qs] [tabindex="-1"]:focus-visible{outline:none}
+/* ---- the foot, the explanation, the region box ---- */
+html[data-qs] .vq-foot .linkbtn{color:#fff;text-decoration:underline;text-underline-offset:4px;font-weight:600;min-height:48px}
+html[data-qs] .dq-keys{color:#fff;font-size:15px}
+html[data-qs] .vq-why{margin:6px 0 0;padding:12px 14px;border-radius:14px;background:var(--vq-card);color:var(--vq-ink);font-size:var(--fs-2);line-height:1.6}
+html[data-qs] .vq-reg{background:var(--vq-card);color:var(--vq-ink);border-radius:var(--vq-r);padding:16px;margin-top:14px}
+/* ---- the guess screen: its own pairs on the dark ---- */
+html[data-qs] .vq-think i{background:#fff}
+html[data-qs] .vq-world{color:#fff}
+html[data-qs] .vq-gocc{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 10px}
+html[data-qs] .vq-gocc span{background:var(--vq-card);color:var(--vq-ink);border-radius:999px;padding:8px 16px;font-weight:600}
+html[data-qs] .dq-ask{margin:12px 0 4px;color:#fff;font-size:20px;font-weight:600}
 /* ---- the arrival card between the parts ---- */
 html[data-qs] .vq-inter{text-align:center;color:#fff}
-html[data-qs] .vq-inter .dq-badge{background:#fff;color:#12204A}
+html[data-qs] .vq-inter .dq-badge{background:#fff;color:var(--vq-ink)}
 html[data-qs] .vq-inter .vq-t,html[data-qs] .vq-inter .dq-ask{color:#fff}
-html[data-qs] .vq-card.vq-inter button.btn.primary{background:#fff;color:#B33509;border:0;border-radius:16px;min-height:60px;font-weight:600;box-shadow:0 14px 28px -14px rgba(12,16,54,.7)}
-/* ---- three work days: each its own colour; the background answers the pointer and the choice ---- */
-html[data-qs] .vq-day{--da:#FFC53D;background:#fff;border:2.5px solid transparent;border-radius:20px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 22px 36px -22px rgba(12,16,54,.7);position:relative;overflow:hidden}
+/* ---- three work days: white cards, each with its own coloured bar; the chosen one gets a dark edge, a ring and a ticked button ---- */
+html[data-qs] .vq-day{--da:#FFC53D;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:20px 20px 18px;background:var(--vq-card);color:var(--vq-ink);border:3px solid transparent;border-radius:20px;box-shadow:var(--vq-sh);transition:transform .2s,box-shadow .2s,border-color .2s}
 html[data-qs] .vq-day::before{content:'';position:absolute;inset:0 0 auto 0;height:8px;background:var(--da)}
 html[data-qs] .vq-day:nth-child(2){--da:#2FD08A}html[data-qs] .vq-day:nth-child(3){--da:#6EB6FF}
-html[data-qs] .vq-day:hover{border-color:var(--da);box-shadow:0 2px 0 rgba(0,0,0,.08),0 28px 40px -22px rgba(12,16,54,.75)}
-html[data-qs] .vq-day.vq-sel{border-color:var(--da);box-shadow:0 0 0 3px var(--da),0 26px 40px -20px rgba(12,16,54,.75)}
+html[data-qs] .vq-day:hover{border-color:var(--vq-ink);transform:translateY(-3px)}
+html[data-qs] .vq-day.vq-sel{border-color:var(--vq-ink);box-shadow:0 0 0 4px var(--da),0 26px 40px -20px rgba(12,16,54,.75);animation:vdPop .42s var(--ease-pop) both}
+html[data-qs] .vq-day.vq-nv{background:#E9ECF4;border-style:dashed}
 html[data-qs] .vq-day .vd-row::before{background:var(--da);box-shadow:0 0 0 3px rgba(18,32,74,.12)}
-html[data-qs] .vq-day .vd-i{background:color-mix(in srgb,var(--da) 24%,#fff);color:#12204A}
-html[data-qs] .vq-day .btn.primary{background:var(--da);color:#12204A;border:0}
-html[data-qs] .vq-day .btn.soft{border:2px solid var(--da);background:#fff;color:#12204A}
-html[data-qs] .vq-day.vq-sel .vq-dact .btn::after{content:''}
-html[data-qs="day"]:has(.vq-day:nth-child(1):hover),html[data-qs="day"]:has(.vq-day:nth-child(1).vq-sel){--q1:#8A4A06;--q2:#5A2F6B}
-html[data-qs="day"]:has(.vq-day:nth-child(2):hover),html[data-qs="day"]:has(.vq-day:nth-child(2).vq-sel){--q1:#0A7A52;--q2:#173C77}
-html[data-qs="day"]:has(.vq-day:nth-child(3):hover),html[data-qs="day"]:has(.vq-day:nth-child(3).vq-sel){--q1:#1F55C2;--q2:#3B2C8C}
+html[data-qs] .vq-day .vd-i{background:color-mix(in srgb,var(--da) 24%,#fff);color:var(--vq-ink)}
+html[data-qs] .vq-day .vq-cta{min-height:48px;padding:0 20px;font-size:17px}
+html[data-qs] .vq-day .btn.soft{border:2px solid var(--vq-ink);background:#fff;color:var(--vq-ink)}
+/* ---- keep every answer and button clear of the floating buttons; the helper's speech bubble stays closed here (its button is still there) ---- */
+html[data-qs] .dirq,html[data-qs] .qi{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+html[data-qs] .vb-tip{display:none!important}
+/*@@/VQ-TOKENS@@*/
 /* ---- the celebration before the results ---- */
 #vqCele{position:fixed;inset:0;z-index:120;display:grid;place-items:center;pointer-events:none;background:radial-gradient(900px 600px at 50% 40%,#2F3A9A 0,#12204A 70%);opacity:0;animation:vcIn .35s ease both;overflow:hidden}
 #vqCele.out{animation:vcOut .5s ease both}
@@ -11657,9 +11622,9 @@ function vqDemoCard(){
 const vqDeco=g=>`<div class="qd qd-${g}" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
 function vqIntro(){
   vqLoad();const n=VQU.answers.length,part=n>0&&!VQU.done,rec=VQU.done&&Date.now()-VQU.done>30*864e5;
-  const cta=part?`<button class="btn xl qi-go" data-vqresume>להמשיך מאיפה שעצרתי</button><button class="btn xl qi-alt" data-vqstart>להתחיל מחדש</button>`
-    :VQU.done?`<button class="btn xl qi-go" data-vqres>לתוצאות שלי</button><button class="btn xl qi-alt" data-vqstart>לענות שוב</button>`
-    :`<button class="btn xl qi-go" data-vqstart>יאללה</button>`;
+  const cta=part?`<button class="btn xl vq-cta qi-go" data-vqresume>להמשיך מאיפה שעצרתי</button><button class="btn xl qi-alt" data-vqstart>להתחיל מחדש</button>`
+    :VQU.done?`<button class="btn xl vq-cta qi-go" data-vqres>לתוצאות שלי</button><button class="btn xl qi-alt" data-vqstart>לענות שוב</button>`
+    :`<button class="btn xl vq-cta qi-go" data-vqstart>יאללה</button>`;
   return `<section class="qi">${vqDeco('intro')}<div class="wrap qi-w">
     <div class="qi-t">${BACK}<h1 class="qi-h" id="vqH">${vqT('בוא/י נמצא את הכיוון שלך')}</h1><p class="qi-l">כ-4 דקות, והכיוון אצלך.</p>
       <div class="qi-cta">${cta}</div>
@@ -11671,7 +11636,7 @@ function vqIntro(){
   </div></section>`;
 }
 /* the mood of the screen: the part of the questionnaire I am in (a..e) and how far I am; the background colour moves along the macaw palette as the questions go by */
-const QS_PAL=[[0,[201,65,13]],[.22,[190,58,46]],[.45,[168,50,94]],[.7,[91,63,181]],[.88,[47,58,154]],[1,[27,42,107]]];
+const QS_PAL=[[0,[176,60,16]],[.22,[168,54,52]],[.45,[146,48,98]],[.7,[86,62,172]],[.88,[47,58,154]],[1,[27,42,107]]];
 const qsCol=p=>{p=Math.max(0,Math.min(1,p));let i=1;while(i<QS_PAL.length-1&&QS_PAL[i][0]<p)i++;const a=QS_PAL[i-1],b=QS_PAL[i],t=(p-a[0])/((b[0]-a[0])||1);return 'rgb('+a[1].map((v,k)=>Math.round(v+(b[1][k]-v)*t)).join(',')+')'};
 function vqGroup(){
   const m=VQU.mode;if(m==='day')return 'e';
@@ -11683,7 +11648,7 @@ function vqTheme(r,html){ /* the colour follows the screen that was drawn, where
   let p=0;
   if(VQU.mode!=='intro'){const st=vqSt(),nx=VQU.cur||VQE.next(st),n=st.asked.length;p=n/(n+vqLeft(st,nx))}
   de.dataset.qs=VQU.mode;de.dataset.qg=VQU.mode==='intro'?'i':vqGroup();
-  de.style.setProperty('--qb1',VQU.mode==='intro'?'#D14610':qsCol(p));de.style.setProperty('--qb2',VQU.mode==='intro'?'#B93A0C':qsCol(Math.min(1,p+.2))); /* the base colours of this screen; the CSS can bend them (a day card under the pointer) */
+  de.style.setProperty('--qb1',VQU.mode==='intro'?'#B03C10':qsCol(p));de.style.setProperty('--qb2',VQU.mode==='intro'?'#A2350D':qsCol(Math.min(1,p+.2))); /* the base colours of this screen; the CSS can bend them (a day card under the pointer) */
 }
 /* the short arrival between the last answer and the result: the colour settles into the deep navy of the results */
 function vqCele(){
@@ -11694,7 +11659,7 @@ function vqCele(){
 function vqTrans(){
   const st=vqSt(),nx=VQE.next(st),t=VQU.pre==='afterOpen'?'מעניין. זה כבר מצמצם לנו את המפה.':'עכשיו כמה שאלות פרקטיות, ואנחנו כמעט שם.';
   return `<section class="dirq">${vqDeco(vqGroup())}<div class="wrap">${vqBar(st,nx)}<div class="vq-stage"><div class="vq-card vq-inter in"><span class="dq-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
-    <h2 class="vq-t" id="vqH">${t}</h2><p class="dq-ask">${VQU.pre==='afterOpen'?'עוד כמה שאלות ממוקדות.':'ארבע עד שש שאלות, והתוצאה מוכנה.'}</p><button class="btn primary xl" data-vqcont>להמשיך</button></div></div></div></section>`;
+    <h2 class="vq-t" id="vqH">${t}</h2><p class="dq-ask">${VQU.pre==='afterOpen'?'עוד כמה שאלות ממוקדות.':'ארבע עד שש שאלות, והתוצאה מוכנה.'}</p><button class="btn xl vq-cta" data-vqcont>להמשיך</button></div></div></div></section>`;
 }
 function vqQuestion(){
   const st=vqSt(),nx=VQU.cur,q=VQE.Q[nx.id],multi=q.maxPick>1,exclusive=q.options.find(o=>o.set&&o.set.redline===null);
@@ -11710,7 +11675,7 @@ function vqQuestion(){
     ${q.hint?`<p class="dq-h">${esc(vqT(q.hint))}</p>`:''}</div>
     <div class="vq-opts ${q.fmt}" ${q.fmt==='chips'?'':'role="'+(multi?'group':'radiogroup')+'"'} aria-label="${esc(q.title)}">${opts}</div>
     ${reg}
-    ${(multi||q.fmt==='chips')?`<button class="btn primary xl vq-go" data-vqnext${can?'':' disabled'}>המשך</button>`:''}
+    ${(multi||q.fmt==='chips')?`<button class="btn xl vq-cta vq-go" data-vqnext${can?'':' disabled'}>המשך</button>`:''}
     <div class="vq-foot">${skipOk?`<button class="linkbtn" data-vqskip>${vqT('לא יודע/ת')}</button>`:''}<button class="linkbtn" data-vqwhy aria-expanded="${VQU.why}">למה שואלים?</button></div>
     ${VQU.why?`<p class="vq-why" role="note">${esc(vqT(q.why))}</p>`:''}
   </div><p class="dq-keys">אפשר לענות גם במקלדת, במקשים 1 עד 9${multi||q.fmt==='chips'?', ו-Enter להמשך':''}</p></div></div></section>`;
@@ -11774,13 +11739,13 @@ function vqDay(){
       ${rev?`<p class="vq-rvn"><b>${esc(o.n)}</b>${o.sal?`<small>שכר ממוצע ${shek(o.sal)}</small>`:''}${occHot(o)?'<small class="hotc">חם בשוק</small>':''}${why?`<small class="vd-why">${esc(vqWhyTxt(why))}</small>`:''}</p>`:''}
       ${vdTimeline(c,open)}
       ${open&&c.tags.length?`<p class="vq-tags">${c.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}
-      <div class="vq-dact"><button type="button" class="btn ${on?'primary':'soft'}" data-vqday="${c.occ}" aria-pressed="${on}">${on?'זה אני ✓':vqT('זה אני')}</button>
+      <div class="vq-dact"><button type="button" class="btn ${on?'vq-cta':'soft'}" data-vqday="${c.occ}" aria-pressed="${on}">${on?'זה אני ✓':vqT('זה אני')}</button>
       <button type="button" class="linkbtn" data-vqnever="${c.occ}" aria-pressed="${nv}">${nv?'בשום אופן לא ✓':'בשום אופן לא'}</button></div></article>`};
   return `<section class="dirq">${vqDeco('e')}<div class="wrap">${vqBar(st,nx)}<div class="vq-stage wide"><div class="vq-card in">
     <div class="vq-qband"><span class="dq-sec">${esc(q.title)}</span><h2 class="vq-t" id="vqH">${esc(vqT(q.q))}</h2>
     <p class="dq-h">${rev?'אלה המקצועות שמאחורי הכרטיסים. אפשר לשנות בחירה.':'שמות המקצועות מוסתרים, כדי שהבחירה תהיה לפי התוכן. המשימות הן מהנתונים הרשמיים של עבודאטה, והסדר בתוך היום להמחשה.'}</p></div>
     <div class="vq-days" role="list">${C.map(card).join('')}</div>
-    <button class="btn primary xl vq-go" data-vqnext${d.pick?'':' disabled'}>לתוצאות</button>
+    <button class="btn xl vq-cta vq-go" data-vqnext${d.pick?'':' disabled'}>לתוצאות</button>
     <div class="vq-foot"><button class="linkbtn" data-vqskip>${vqT('לא יודע/ת')}</button><button class="linkbtn" data-vqwhy aria-expanded="${VQU.why}">למה שואלים?</button></div>
     ${VQU.why?`<p class="vq-why" role="note">${esc(vqT(q.why))}</p>`:''}
   </div></div></div></section>`;

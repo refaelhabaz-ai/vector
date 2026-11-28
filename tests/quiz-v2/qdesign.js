@@ -60,9 +60,10 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
     ok(S0.demo && S0.demo === S0.bank && S0.opts === 3, 'the sample card shows a real question from the bank with three of its answers');
     ok(/gradient/.test(S0.bg) && S0.qs === 'intro', 'the start screen has a smooth gradient, not a flat colour');
     const c1 = parse(S0.q1), c2 = parse(S0.q2);
-    ok(c1.length === 3 && c1[0] > 180 && c1[1] < 100 && c1[2] < 40, 'a deep macaw orange (' + S0.q1 + ')');
-    ok(contrastWhite(c1) >= 4.5 && contrastWhite(c2) >= 4.5, `white text on the orange reaches 4.5:1 (${contrastWhite(c1).toFixed(2)} and ${contrastWhite(c2).toFixed(2)})`);
-    ok(parse(S0.goBg).join() === '255,255,255' && contrastWhite(parse(S0.goCol)) >= 4.5, 'the start button is white with orange text, readable');
+    ok(c1.length === 3 && c1[0] > 170 && c1[1] < 100 && c1[2] < 40, 'a deep macaw orange (' + S0.q1 + ')');
+    ok(contrastWhite(c1) >= 5 && contrastWhite(c2) >= 5, `white text on the orange reaches 5:1, so it keeps 4.5:1 under the soft highlight (${contrastWhite(c1).toFixed(2)} and ${contrastWhite(c2).toFixed(2)})`);
+    const ratioOf = (x, y) => { const l = c => lum(c) + .05, p1 = l(x), p2 = l(y); return Math.max(p1, p2) / Math.min(p1, p2); };
+    ok(parse(S0.goBg).join() === '255,197,61' && ratioOf(parse(S0.goCol), parse(S0.goBg)) >= 4.5, 'the start button is the one primary button of the questionnaire: yellow with dark ink, readable (' + S0.goBg + ' / ' + S0.goCol + ')');
     ok(S0.shapes >= 3 && !!S0.quiet && S0.hdr && S0.rail === 5, 'organic shapes, the quiet line, the site header and the journey rail are all there');
     ok(w > 700 || S0.goRect < S0.vh, '@' + w + ': the start button is visible without scrolling (' + Math.round(S0.goRect) + ' of ' + S0.vh + ')');
     ok(await noScroll(p), 'no sideways scroll on the start screen');

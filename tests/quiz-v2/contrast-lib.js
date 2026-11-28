@@ -149,9 +149,10 @@ function judge(img, data, ctx) {
       /* the outermost layer must stand out from the page, the innermost from the control; a one-layer ring has to do both */
       const outerC = c.outline ? c.outline.c : c.ring.c, innerC = c.ring && c.outline ? c.ring.c : (c.outline ? c.outline.c : c.ring.c);
       const ob = best(() => outerC);
-      let ki = 99; if (c.fill) for (const px of inside.slice(0, 40)) { const f = over(c.fill.c, c.fill.a, px); ki = Math.min(ki, ratio(innerC, f)); }
+      const edge = c.border && c.border.a > .9 && c.border.w >= 2 ? { c: c.border.c, a: 1 } : c.fill;   /* what touches the inner ring */
+      let ki = 99; if (edge) for (const px of inside.slice(0, 40)) { const f = over(edge.c, edge.a, px); ki = Math.min(ki, ratio(innerC, f)); }
       if (ob < 3) push({ type: 'focus-ring-vs-page', where: c.where, el: c.el, text: c.text, ratio: +ob.toFixed(2), need: 3 });
-      if (c.fill && ki < 3) push({ type: 'focus-ring-vs-control', where: c.where, el: c.el, text: c.text, ratio: +ki.toFixed(2), need: 3 });
+      if (edge && ki < 3) push({ type: 'focus-ring-vs-control', where: c.where, el: c.el, text: c.text, ratio: +ki.toFixed(2), need: 3 });
     } else if (c.focused) push({ type: 'focus-ring-missing', where: c.where, el: c.el, text: c.text, ratio: 0, need: 3 });
     /* the fill of the progress bar against its track */
     if (cls === 'progress' && !/vq-pg$/.test(c.el)) { const tr = data.comps.find(x => /vq-pg$/.test(x.el)); if (tr && c.fill && tr.fill) { const k = ratio(c.fill.c, over(tr.fill.c, tr.fill.a, out[0])); if (k < 3) push({ type: 'progress-fill-vs-track', where: c.where, el: c.el, ratio: +k.toFixed(2), need: 3 }); } }
@@ -162,14 +163,14 @@ function judge(img, data, ctx) {
 /* ---------- driving the page ---------- */
 /* the photograph is taken with the text, shadows and outlines switched off. The selector is made heavier than any class-based rule of the page (three :not(#id) count as three ids), so that even an !important rule of the page cannot bring them back */
 const H = 'html:not(#_a):not(#_b):not(#_c)';
-const AUDIT_CSS = `${H} .vb-tip{display:none!important}${H} *,${H} *::before,${H} *::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;box-shadow:none!important;outline:none!important;transition:none!important;animation:none!important}${H} svg *{stroke:transparent!important}`;
+const AUDIT_CSS = `${H} .vb-tip,${H} .vb,${H} .a11y-fab,${H} .to-top,${H} .qa-fab,${H} #vcheer,${H} #vfx{visibility:hidden!important}${H} *,${H} *::before,${H} *::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;caret-color:transparent!important;box-shadow:none!important;outline:none!important;transition:none!important;animation:none!important}${H} svg *{stroke:transparent!important}`;
 const COLLECT_CSS = '*,*::before,*::after{transition:none!important;animation:none!important}';
 const GROUPS = ['a', 'b', 'c'];
 const STOPS = [0, .22, .45, .7, .88, 1], MIDS = [.11, .335, .575, .79, .94];
 
 async function sweepScreen(page, screen, o, report) {
   const T0 = Date.now(); if (process.env.CONTRAST_DEBUG) console.log('  sweeping', screen, page.viewportSize().width);
-  const pts = o.full ? [...STOPS, ...MIDS].sort((a, b) => a - b) : STOPS;
+  const pts = o.fast ? [0, .45, 1] : o.full ? [...STOPS, ...MIDS].sort((a, b) => a - b) : STOPS;
   const vp = page.viewportSize(), baseH = vp.height;
   await page.addStyleTag({ content: COLLECT_CSS }).catch(() => {});
   const docH = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -195,9 +196,10 @@ async function sweepScreen(page, screen, o, report) {
   const intro = screen === 'intro';
   for (const g of intro ? ['i'] : GROUPS) for (const p of intro ? [0] : pts) for (const [label, setup] of states) {
     /* selected states are the only ones that read the accent: the other states are measured once per point, on accent a */
-    if (!intro && g !== 'a' && !/selected|default/.test(label)) continue;
+    if (!intro && g !== 'a' && !/selected/.test(label) && !(label === 'default' && !o.fast)) continue;
     /* reset: keyboard focus, hover, classes, disabled flags */
     await page.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); document.querySelectorAll('.vq-sel').forEach(e => { e.classList.remove('vq-sel'); e.setAttribute('aria-checked', 'false'); }); });
+    await page.evaluate(() => window.scrollTo(0, 0));   /* the photograph and the rectangles must share one origin */
     await page.mouse.move(2, 2);
     await page.evaluate(([g, p, intro, dis, pr]) => { const de = document.documentElement; if (!intro) { de.dataset.qg = g; de.style.setProperty('--qb1', qsCol(p)); de.style.setProperty('--qb2', qsCol(Math.min(1, p + .2))); }
       const b = document.querySelector(pr); if (b) { if (dis) b.setAttribute('disabled', ''); else b.removeAttribute('disabled'); } }, [g, p, intro, goDisabledNow, primary]);
@@ -213,27 +215,38 @@ async function sweepScreen(page, screen, o, report) {
     report.violations.push(...judge(img, data, ctx));
   }
   await page.evaluate(([dis, pr]) => { const b = document.querySelector(pr); if (b) { if (dis) b.setAttribute('disabled', ''); else b.removeAttribute('disabled'); } }, [goDisabledNow, primary]);
-  /* clipping by fixed things (the helper bubble, the floating buttons), measured at the real viewport and scrolled to the top and to the bottom */
+  /* reachability: every answer and button can be scrolled to the middle of the screen and is then not covered by the helper's button, the accessibility button or the speech bubble */
   await page.setViewportSize(vp); await page.waitForTimeout(250);
   await page.evaluate(() => { document.activeElement && document.activeElement.blur && document.activeElement.blur(); });
   if (o.tipWait !== 0) await page.waitForSelector('.vb-tip.show', { timeout: o.tipWait == null ? 4000 : o.tipWait }).catch(() => {});   /* the helper's speech bubble opens a second or two after the page */
-  for (const at of ['top', 'bottom']) {
-    await page.evaluate(a => window.scrollTo(0, a === 'top' ? 0 : document.documentElement.scrollHeight), at); await page.waitForTimeout(120);
-    const d = await page.evaluate(PAGE_COLLECT);
-    for (const f of d.fixed) for (const b of d.blockers) {
-      const ix = Math.min(f.rect.x + f.rect.w, b.rect.x + b.rect.w) - Math.max(f.rect.x, b.rect.x), iy = Math.min(f.rect.y + f.rect.h, b.rect.y + b.rect.h) - Math.max(f.rect.y, b.rect.y);
-      if (ix > 4 && iy > 4 && b.rect.y < baseH && b.rect.y + b.rect.h > 0) report.violations.push({ screen, w: vp.width, group: '-', point: '-', state: 'scroll-' + at, type: 'covered-by-fixed', where: 'overlay', el: f.el + ' over ' + b.el, ratio: 0, need: 0, overlapPx: Math.round(ix) + 'x' + Math.round(iy) });
+  const covered = await page.evaluate(() => {
+    const sel = '.vq-o,.vq-go,.vq-cta,.vq-day,.vq-foot .linkbtn,.qi-go,.qi-alt,[data-vqcont],.back', out = [];
+    for (const e of document.querySelectorAll(sel)) {
+      if (!e.offsetParent) continue; e.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const r = e.getBoundingClientRect(); if (r.width < 4) continue;
+      for (const [fx, fy] of [[.5, .5], [.15, .5], [.85, .5], [.5, .2], [.5, .8]]) {
+        const t = document.elementFromPoint(r.left + r.width * fx, r.top + r.height * fy);
+        if (t && !e.contains(t) && !t.contains(e)) { const c = (t.className && t.className.toString().split(/\s+/)[0]) || t.tagName.toLowerCase(); out.push((e.className.toString().split(/\s+/).slice(0, 2).join('.') || e.tagName) + ' under ' + t.tagName.toLowerCase() + '.' + c); break; }
+      }
     }
-  }
+    return out;
+  });
+  for (const c of covered) report.violations.push({ screen, w: vp.width, group: '-', point: '-', state: 'scrolled-to-middle', type: 'covered-by-fixed', where: 'overlay', el: c, ratio: 0, need: 0 });
   await page.evaluate(() => window.scrollTo(0, 0));
   if (process.env.CONTRAST_DEBUG) console.log('  done', screen, ((Date.now() - T0) / 1000).toFixed(1) + 's', 'photos so far', report.shots);
 }
 
 /* walk the questionnaire with the real UI and sweep each new screen type once */
 async function run(browser, o) {
-  o = o || {}; const URL = o.url, report = { violations: [], shots: 0, screens: [] };
-  for (const w of o.widths || [390, 1280]) {
-    const cx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 844 : 900 }, deviceScaleFactor: 1 }), page = await cx.newPage();
+  o = o || {}; const report = { violations: [], shots: 0, screens: [] };
+  await Promise.all((o.widths || [390, 1280]).map(w => runWidth(browser, o, w, report)));
+  report.violations.sort((x, y) => String(x.screen + x.w + x.state).localeCompare(String(y.screen + y.w + y.state)));
+  return report;
+}
+async function runWidth(browser, o, w, report) {
+  const URL = o.url;
+  {
+    const cx = await browser.newContext({ viewport: { width: w, height: w === 360 ? 640 : w < 500 ? 844 : 900 }, deviceScaleFactor: 1 }), page = await cx.newPage();
     page.setDefaultTimeout(8000); page.errs = []; page.on('pageerror', e => page.errs.push(String(e)));
     await page.addInitScript(() => { try { localStorage.setItem('kivun3.jrn', JSON.stringify({ p: 1 })); localStorage.setItem('kivun3.seenProf', 'true'); localStorage.setItem('kivun3.jnTip', '1'); localStorage.setItem('kivun3.prof', JSON.stringify({ bag: 'full', psy: 'has', heb: 'he', reg: 'c', stage: 'g12' })); localStorage.setItem('kivun3.scores', JSON.stringify({ b: 92, p: 640 })); } catch (e) {} });
     await page.goto(URL + '#dir'); await page.waitForTimeout(800);
@@ -252,6 +265,5 @@ async function run(browser, o) {
     if (page.errs.length) report.violations.push({ screen: '-', w, type: 'page-error', el: page.errs[0].slice(0, 120), ratio: 0, need: 0 });
     await cx.close();
   }
-  return report;
 }
 module.exports = { run, judge, decodePng, ratio, STOPS, MIDS };
