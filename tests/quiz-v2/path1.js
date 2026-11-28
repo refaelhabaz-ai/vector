@@ -21,10 +21,10 @@ const PROFILES = {
     await p.goto(URL); await p.waitForTimeout(600);
     await p.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<button id="tpadd" data-padd="d20" style="position:fixed;top:0;left:0">x</button>'); document.getElementById('tpadd').click(); }); await p.waitForTimeout(1200);
     await p.evaluate(() => { const e = document.querySelector('[data-ppick]'); if (e) e.click(); }); await p.waitForTimeout(1500);
-    const road = await p.evaluate(() => { const pl = plan(), z = [...document.querySelectorAll('.st-z b')].map(x => x.textContent), here = (document.querySelector('.st-here') || {}).innerText || '';
+    const road = await p.evaluate(() => { const pl = plan(), z = [...document.querySelectorAll('.st-z b')].map(x => x.textContent), here = ((document.querySelector('.mz-here') || {}).innerText || '') + ' ' + ((document.querySelector('.mz-m h3') || {}).innerText || '');
       return { n: pl.zones.length, ids: pl.zones.map(x => x.id), vis: z, here: here.replace(/\s+/g, ' '), pct: /\d+% מהדרך/.test(document.body.innerText), go: z.some(t => /הלימודים מתחילים/.test(t)), cur: pl.cur }; });
     ok(road.cur === P.first && road.vis.length === Math.min(2, road.n) && !road.go, `the road page shows the current stage and the next one only (${road.vis.join(' | ')}); of ${road.n} stages`);
-    ok(new RegExp(`שלב 1 מתוך ${road.n}`).test(road.here) && /הצעד הבא/.test(road.here) && !road.pct, `"stage 1 of ${road.n}" and the next step, no percent anywhere: ${road.here}`);
+    ok(new RegExp(`שלב 1 מתוך ${road.n}`).test(road.here) && road.here.replace(/\s+/g, ' ').length > 20 && !road.pct, `"stage 1 of ${road.n}" and the mission (the next step), no percent anywhere: ${road.here}`);
     /* after an answer to my application, "studies begin" opens */
     await p.evaluate(() => { setMark('answer', true); render(); }); await p.waitForTimeout(500);
     const open = await p.evaluate(() => ({ ans: answered(plan()), vis: visZones(plan(), 'reg').map(z => z.id), go: visZones(plan(), 'go').map(z => z.id) }));

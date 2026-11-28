@@ -266,4 +266,4 @@ async function runWidth(browser, o, w, report) {
     await cx.close();
   }
 }
-module.exports = { run, judge, decodePng, ratio, STOPS, MIDS };
+module.exports = { run, judge, decodePng, ratio, STOPS, MIDS, PAGE_COLLECT, AUDIT_CSS };

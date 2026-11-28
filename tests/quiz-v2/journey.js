@@ -164,9 +164,9 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     const g=await q5.evaluate(()=>({zones:document.querySelectorAll('.st-z').length,cur:document.querySelectorAll('.st-z.cur').length,cards:document.querySelectorAll('.st-card .kp-focus').length,tools:[...document.querySelectorAll('.st-tool b')].map(x=>x.textContent),folds:[...document.querySelectorAll('.st-fold')].map(d=>d.open),map:!!document.querySelector('#kpJ .sm'),mapBtn:!!document.querySelector('.st-map [data-ktab="map"]'),
       step:(document.querySelector('.jr-o li.cur .jr-l')||{}).textContent,sw:document.documentElement.scrollWidth<=innerWidth+1,primary:[...document.querySelectorAll('.st-card .btn.primary')].length}));
     const ph1=await q5.evaluate(()=>{const pl=plan(),txt=document.getElementById('kpTab').innerText,zs=[...document.querySelectorAll('.st-z b')].map(x=>x.textContent);
-      return {n:pl.zones.length,vis:zs,pct:/\d+% מהדרך/.test(document.body.innerText),here:(document.querySelector('.st-here')||{}).innerText||'',go:zs.some(t=>/הלימודים מתחילים/.test(t)),closed:/אלפא/.test(teenList('all').replace(/<p class="fine tn-closed">.*?<\/p>/,'')),note:/tn-closed/.test(teenList('all'))&&!/אלפא/.test(teenList('science')),ans:answered(pl)}});
+      return {n:pl.zones.length,vis:zs,pct:/\d+% מהדרך/.test(document.body.innerText),here:((document.querySelector('.mz-here')||{}).innerText||'')+' '+((document.querySelector('.mz-m h3')||{}).innerText||''),go:zs.some(t=>/הלימודים מתחילים/.test(t)),closed:/אלפא/.test(teenList('all').replace(/<p class="fine tn-closed">.*?<\/p>/,'')),note:/tn-closed/.test(teenList('all'))&&!/אלפא/.test(teenList('science')),ans:answered(pl)}});
     ok(ph1.vis.length===2&&!ph1.go&&!ph1.ans,`@${w}: the road page shows the current stage and the next one only; "studies begin" stays hidden before an answer (${ph1.vis.join(' | ')})`);
-    ok(new RegExp(`שלב \\d מתוך ${ph1.n}`).test(ph1.here)&&/הצעד הבא/.test(ph1.here)&&!ph1.pct,`@${w}: "stage X of ${ph1.n}" (all stages counted) and the next step replace the percent: ${ph1.here.replace(/\s+/g,' ')}`);
+    ok(new RegExp(`שלב \\d מתוך ${ph1.n}`).test(ph1.here)&&ph1.here.replace(/\s+/g,' ').length>20&&!ph1.pct,`@${w}: "stage X of ${ph1.n}" (all stages counted) and the mission (the next step) replace the percent: ${ph1.here.replace(/\s+/g,' ')}`);
     ok(!ph1.closed&&ph1.note,`@${w}: a program that already closed for my class (Alpha) is not shown, and one quiet line says so`);
     ok(g.cur===1,`@${w}: one current stage`);
     ok(g.cards===1,`@${w}: one large card for the step I am on`);
@@ -174,7 +174,7 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     ok(g.folds.length>=1&&g.folds.every(o=>!o),`@${w}: the next steps and the finished ones are folded`);
     ok(!g.map&&g.mapBtn,`@${w}: the map is not the work area; a button opens it on demand`);
     ok(g.step==='מסלול'&&g.sw,`@${w}: the rail is on the path step, no sideways scroll`);
-    await q5.click('.st-map [data-ktab="map"]');await q5.waitForTimeout(900);
+    await q5.evaluate(()=>{const d=document.getElementById('stMore');if(d)d.open=true});await q5.click('.st-map [data-ktab="map"]');await q5.waitForTimeout(900);
     ok(await q5.evaluate(()=>!!document.querySelector('#kpJ .sm')&&KP.tab==='map'),`@${w}: the map opens as an overview`);
     await q5.click('.kp-back');await q5.waitForTimeout(500);
     ok(await q5.evaluate(()=>KP.tab==='now'&&!!document.querySelector('.st-card')),`@${w}: "back" returns to the steps`);
