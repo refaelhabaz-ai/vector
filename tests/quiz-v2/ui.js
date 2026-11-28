@@ -21,7 +21,7 @@ async function drive(browser,width,name,sex){
     if(guard===3||id==='G'||id==='DAY'||id==='P4')await shot(id+'-'+guard);
     ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${label}: horizontal scroll on ${id}`);
     ok(await p.evaluate(()=>!!document.activeElement&&document.activeElement.id==='vqH'),`${label}: focus is not on the question ${id}`);
-    if(id==='DAY'){const c=await p.$$('[data-vqday]');await c[0].click();await p.waitForTimeout(100);await shot('DAY-revealed');await p.click('[data-vqnext]');await p.waitForTimeout(300);continue}
+    if(id==='DAY'){const c=await p.$$('[data-vqdaycard]');await c[0].click();await p.waitForTimeout(100);await shot('DAY-revealed');await p.click('[data-vqnext]');await p.waitForTimeout(300);continue}
     if(!s){await p.click('[data-vqskip]');await p.waitForTimeout(150);continue}
     for(const pid of s.picks){await p.click(`[data-vqo="${pid}"]`);await p.waitForTimeout(40)}
     const b=await p.$('[data-vqnext]');if(b&&!(await b.isDisabled()))await b.click();
@@ -66,7 +66,7 @@ async function drive(browser,width,name,sex){
   q.setDefaultTimeout(5000);
   const answerFirst=async()=>{const k=await q.evaluate(()=>{const x=VQE.Q[VQU.cur.id];return x.maxPick>1?x.maxPick:1});const bts=await q.$$('[data-vqo]');for(let i=0;i<k&&i<bts.length;i++)await bts[i].click();const n=await q.$('[data-vqnext]');if(n&&!(await n.isDisabled()))await n.click();await q.waitForTimeout(330)};
   for(let g=0;g<40;g++){const m=await q.evaluate(()=>VQU.mode);if(m==='res')break;if(m==='trans'){await q.click('[data-vqcont]');continue}
-    if(m==='day'){await q.click('[data-vqday]');await q.click('[data-vqnext]');continue}
+    if(m==='day'){await q.click('[data-vqdaycard]');await q.click('[data-vqnext]');continue}
     await answerFirst()}
   const n0=await q.evaluate(()=>VQU.answers.length);await q.click('[data-vqmore]');await q.waitForTimeout(300);
   ok(await q.evaluate(()=>VQU.mode)==='q','"3 more questions" should ask a question');

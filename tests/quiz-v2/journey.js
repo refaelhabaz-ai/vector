@@ -106,13 +106,27 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     ok(info.hidden,`@${w}: the profession names are hidden before the choice`);
     ok(info.real,`@${w}: every task on a card is a task of the occupation behind it (the official data)`);
     ok(info.sw,`@${w}: no sideways scroll on the page`);
-    const more=await d.$('[data-vqdayopen="0"]');
-    if(more){const before=await d.evaluate(()=>document.querySelectorAll('.vq-day')[0].querySelectorAll('.vd-t').length);await more.click();await d.waitForTimeout(200);
-      const after=await d.evaluate(()=>document.querySelectorAll('.vq-day')[0].querySelectorAll('.vd-t').length);ok(after>before,`@${w}: "more from this day" shows more tasks (${before} to ${after})`)}
-    await d.click('[data-vqday]');await d.waitForTimeout(500);
-    const rv=await d.evaluate(()=>({names:[...document.querySelectorAll('.vq-rvn b')].map(x=>x.textContent),why:document.querySelectorAll('.vd-why').length}));
-    ok(rv.names.length===3&&rv.names.every(Boolean),`@${w}: after the choice the three professions are shown: ${rv.names.join(' / ')}`);
-    ok(rv.why===3,`@${w}: each one says why it was in the set`);
+    ok(await d.evaluate(()=>document.querySelectorAll('[data-vqdayopen],[data-vqnever],[data-vqday],.vd-more,.vq-day button,.vq-day .btn').length)===0,`@${w}: no "more from this day", no "no way" and no "that's me" buttons: the card is the control`);
+    await d.waitForTimeout(700); /* the arrival animation of the screen is over */
+    const g0=await d.evaluate(()=>{window.__grp=document.querySelector('.vq-days');return [...document.querySelectorAll('.vq-day')].map(c=>{const r=c.getBoundingClientRect();return [Math.round(r.top+scrollY),Math.round(r.height),Math.round(r.left)]})});
+    ok(await d.evaluate(()=>document.querySelector('.vq-days').getAttribute('role')==='radiogroup'&&[...document.querySelectorAll('.vq-day')].every(c=>c.getAttribute('role')==='radio'&&c.getAttribute('aria-checked')==='false')),`@${w}: a radio group of three cards, none chosen`);
+    ok(await d.evaluate(()=>document.querySelector('[data-vqnext]').disabled),`@${w}: "to the results" is disabled until a card is chosen`);
+    await d.click('.vq-day:nth-child(1)');await d.waitForTimeout(200);
+    const s1=await d.evaluate(()=>({same:window.__grp===document.querySelector('.vq-days')&&document.body.contains(window.__grp),sel:document.querySelectorAll('.vq-day.vq-sel').length,chk:[...document.querySelectorAll('.vq-day')].map(c=>c.getAttribute('aria-checked')).join(),rvn:document.querySelectorAll('.vq-rvn,.vd-why,.vq-tags').length,dis:document.querySelector('[data-vqnext]').disabled,geo:[...document.querySelectorAll('.vq-day')].map(c=>{const r=c.getBoundingClientRect();return [Math.round(r.top+scrollY),Math.round(r.height),Math.round(r.left)]}),tick:getComputedStyle(document.querySelector('.vq-day.vq-sel'),'::after').content}));
+    ok(s1.same,`@${w}: choosing a card does not draw the screen again (the same elements stay)`);
+    ok(s1.sel===1&&s1.chk==='true,false,false'&&!s1.dis,`@${w}: one card chosen (aria-checked ${s1.chk}) and "to the results" is enabled`);
+    ok(s1.rvn===0&&JSON.stringify(s1.geo)===JSON.stringify(g0),`@${w}: no information panel, and nothing moves: every card keeps its place and height`);
+    ok(/✓/.test(s1.tick),`@${w}: the chosen card carries a tick`);
+    await d.click('.vq-day:nth-child(3)');await d.waitForTimeout(100);
+    ok(await d.evaluate(()=>[...document.querySelectorAll('.vq-day')].map(c=>c.getAttribute('aria-checked')).join())==='false,false,true',`@${w}: tapping another card moves the choice`);
+    await d.click('.vq-day:nth-child(3)');await d.waitForTimeout(100);
+    ok(await d.evaluate(()=>document.querySelectorAll('.vq-day.vq-sel').length===0&&document.querySelector('[data-vqnext]').disabled),`@${w}: tapping the chosen card clears it (and the button is disabled again)`);
+    await d.focus('.vq-day:nth-child(1)');await d.keyboard.press('Space');
+    ok(await d.evaluate(()=>VQU.day.pick===VQU.dayCards[0].occ),`@${w}: Space chooses the focused card`);
+    await d.keyboard.press('ArrowLeft');await d.waitForTimeout(80);
+    ok(await d.evaluate(()=>VQU.day.pick===VQU.dayCards[1].occ&&document.activeElement===document.querySelectorAll('.vq-day')[1]),`@${w}: an arrow moves to the next card and chooses it (RTL: left goes on)`);
+    ok(await d.evaluate(()=>{const t=[...document.querySelectorAll('.vq-day')].filter(c=>c.tabIndex===0).length;return t===1&&getComputedStyle(document.querySelector('.vq-day')).cursor==='pointer'}),`@${w}: one tab stop for the group, pointer cursor on the cards`);
+    ok(await d.evaluate(()=>[...document.querySelectorAll('.vq-day')].every(c=>c.getBoundingClientRect().height>=44)),`@${w}: every card is a tap target of 44px or more`);
     if(w===390)ok(await d.evaluate(()=>{const e=document.querySelector('.vq-days');return getComputedStyle(e).overflowX==='auto'&&getComputedStyle(e).scrollSnapType.includes('x')}),'on a phone the three days slide sideways and snap');
     ok(errs3.length===0,`@${w}: no page errors ${errs3[0]||''}`);await ctx3.close()}
   console.log('== phase 4: the results');

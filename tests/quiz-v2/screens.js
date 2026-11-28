@@ -20,7 +20,7 @@ fs.mkdirSync(OUT,{recursive:true});
     const id=await p.evaluate(()=>VQU.cur.id),s=steps[id];
     if(id==='X12'&&!got.q){await shot('2-question');got.q=1}
     if(id==='G'&&!got.g){await p.waitForTimeout(1300);await shot('5-guess');got.g=1}
-    if(id==='DAY'){await hideBar();await shot('6-day-before',true);const c=await p.$$('[data-vqday]');await c[0].click();await p.waitForTimeout(200);await shot('7-day-after-reveal',true);await p.click('[data-vqnext]');await p.waitForTimeout(400);continue}
+    if(id==='DAY'){await hideBar();await shot('6-day-before',true);const c=await p.$$('[data-vqdaycard]');await c[0].click();await p.waitForTimeout(200);await shot('7-day-after-reveal',true);await p.click('[data-vqnext]');await p.waitForTimeout(400);continue}
     for(const pid of s.picks){await p.click(`[data-vqo="${pid}"]`);await p.waitForTimeout(40);
       if(id==='A1'&&!got.m&&pid===s.picks[s.picks.length-1]){await hideBar();await p.evaluate(()=>scrollTo(0,0));await shot('3-multi-select',true);got.m=1}}
     const nb=await p.$('[data-vqnext]');if(nb&&!(await nb.isDisabled()))await nb.click();await p.waitForTimeout(420);
