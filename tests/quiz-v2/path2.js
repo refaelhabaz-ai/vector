@@ -30,11 +30,18 @@ async function open(b, P, w) {
     console.log(`== ${name} @${w}`);
     const p = await open(b, P, w);
     const r = await p.evaluate(() => { const tab = document.getElementById('kpTab'), m = tab.querySelector('.mz-m'), det = document.getElementById('stMore'), q = tab.querySelector('.kp-qc'), now = tab.querySelector('.mz-now');
-      return { now: !!now, h3: tab.querySelectorAll('.mz-m h3').length, prim: tab.querySelectorAll('[data-kmz]').length, status: !!tab.querySelector('.mz-st'), why: /למה עכשיו|דחיתי|כל הצעדים/.test(m ? m.innerText : ''), hz: !!tab.querySelector('.mz-hz'),
+      return { now: !!now, h3: tab.querySelectorAll('.mz-m h3').length, prim: tab.querySelectorAll('[data-kmz]').length, status: !!tab.querySelector('.mz-st'), why: /למה עכשיו|דחיתי|כל הצעדים/.test(m ? m.innerText : ''), hz: (!!tab.querySelector('.mz-hz')) === (mzHorizon(plan()).length > 0) && !tab.querySelector('.mz-none'),
         more: !!det && !det.open, stepIn: !!(det && det.querySelector('#kpStep')), pct: /\d+% מהדרך/.test(document.body.innerText), qAfter: q ? !!(now.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING) : true,
         title: m ? (m.querySelector('h3') || {}).textContent : '', nstg: [...document.querySelectorAll('.nstg')].map(x => x.textContent.replace(/\s+/g, ' ').trim()), ring: document.querySelectorAll('.nring').length, sw: document.documentElement.scrollWidth <= innerWidth + 1 }; });
     ok(r.now && r.h3 === 1 && r.status && r.why, `one mission with its status sentence and "why now": ${r.title}`);
-    ok(r.prim <= 1 && r.hz, 'one primary button for the mission, and the horizon block');
+    ok(r.prim <= 1 && r.hz, 'one primary button for the mission; the horizon block is there only when something is dated');
+    const h = await p.evaluate(() => { const tab = document.getElementById('kpTab'), t = tab.querySelector('.mz-m h3'), st = tab.querySelector('.mz-st'), fs = e => e ? parseFloat(getComputedStyle(e).fontSize) : 0, map = tab.querySelector('.mz-map [data-ktab="map"]'), btn = tab.querySelector('[data-kmz]');
+      return { big: fs(t) > fs(st) + 6 && fs(t) >= 24, labels: [...tab.querySelectorAll('.mz-now h2,.mz-now small')].map(x => x.textContent.trim()).filter(x => /עכשיו/.test(x)).length, map: !!map && !map.closest('details'), stg: /שלבים/.test((tab.querySelector('.mz-stg h2') || {}).textContent || ''), btn: btn ? btn.textContent.trim() : '', gap: (() => { const f = document.querySelector('footer'), m = document.querySelector('.st-more'); return f && m ? Math.round(f.getBoundingClientRect().top - m.getBoundingClientRect().bottom) : 0; })() }; });
+    ok(h.big, 'the mission title is larger than the status sentence');
+    ok(h.labels === 1, 'one label "now" (no duplicate)');
+    ok(h.map && h.stg, 'the map link is under the mission (not inside "more"), and the stage rail has its own heading');
+    ok(!/לפתוח את המשימה/.test(h.btn) && h.btn.length > 6, 'the button names the action: ' + h.btn);
+    ok(w > 600 || h.gap < 120, `no big empty gap above the footer (${h.gap}px)`);
     ok(r.more && r.stepIn, 'everything else is under "more", closed by default (the big step card is inside)');
     ok(!r.pct && r.ring === 0 && r.nstg.every(t => /שלב \d\/\d/.test(t)), `no percent of the way; the nav shows the stage: ${r.nstg.join(' | ')}`);
     ok(r.qAfter && r.sw, 'a micro-question (when there is one) comes after the mission; no sideways scroll');
