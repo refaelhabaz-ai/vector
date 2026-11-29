@@ -34,7 +34,7 @@ const state = p => p.evaluate(() => {
   return { has: !!c, text: c ? c.innerText.replace(/\s+/g, ' ') : '', done: !!document.querySelector('#mzCard [data-kmzdone]'), acts: c ? c.querySelectorAll('button,a[href]').length : 0, id: pk.t ? pk.t.id : '', z: pk.t ? pk.t.z : '', why: pk.why, calm: !!pk.calm, fin: !!pk.fin,
     cur: pl.cur, stop: cur ? cur.getAttribute('data-kmzstop') : '', stage: KP.mzStage || '', left: pl.tasks.filter(t => !mzDoneT(t)).length };
 });
-const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await b.count())) return false; await b.click(); await p.waitForTimeout(120); return true; };
+const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await b.count())) return false; await b.click(); await p.waitForTimeout(40); return true; };
 (async () => {
   const b = await chromium.launch();
   for (const [name, pr] of Object.entries(PROFILES)) {
