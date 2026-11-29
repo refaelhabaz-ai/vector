@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-opqoyWSSsZqitGC3N63GtL400W3Xp1DbqoaPB0ZrfhI=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-t1dP4Wk0pVTofIJGsPKsbuOUMAaHqujW7qeYpuIiBKw=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -5713,6 +5713,13 @@ html .mz-act .btn.primary:active{transform:scale(.98);box-shadow:0 6px 12px -8px
 .mz-s.b .mz-tip{inset-inline-end:calc(100% - var(--x) + var(--r) + 10px);max-width:calc(var(--x) - var(--r) - 14px)}
 .mz-s:has(.mz-tip:not([hidden])) .mz-sb b{visibility:hidden}
 .mz-tip[hidden]{display:none}
+/* phase 3f: the finished / waiting card, the meanwhile actions, the hop, a calmer map bubble */
+.mz-fv{flex:none;width:64px;height:64px;display:block}.mz-fv svg{width:100%;height:100%}
+.mz-acts{display:flex;flex-wrap:wrap;gap:8px}
+.mz-m.fin{background:linear-gradient(180deg,#F1FBF4,#fff 60%)}
+.mz-v.hop{animation:mzHop .8s var(--ease-out,ease)}
+.mz-tip{width:max-content;padding:6px 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
 .mz-s.pop .mz-d{animation:mzPop .7s var(--ease-pop,cubic-bezier(.2,1.5,.4,1))}
 .mz-s:focus-within{z-index:6}
 /* the extras, closed: five rows with a coloured icon tile at the start, the label, and one kind of mark at the end */
@@ -5749,7 +5756,7 @@ html .vx-play .kp-seg button.on,html .kp-seg button.on{background:#12204A;color:
 .mz-rs{font-style:normal;font-weight:600;font-size:var(--fs-1)}.mz-rs.ok{color:#0B6B45}.mz-rs.no{color:#8A3B00}.mz-rs.na{color:#3B4262}
 .mz-src{margin:0;font-size:var(--fs-1);color:#3B4262}
 .calm .mz-m{box-shadow:none}.calm .mz-open,.calm .mz-undo,.calm .mz-vec{animation:none}.calm .mz-s.cur .mz-d::after{animation-duration:5s}
-html.rm .mz-m,html.rg .mz-m,html.rm .mz-open,html.rg .mz-open,html.rm .mz-undo,html.rg .mz-undo,html.rm .mz-line path,html.rg .mz-line path,html.rm .mz-s .mz-d,html.rg .mz-s .mz-d,html.rm .mz-s .mz-d::after,html.rg .mz-s .mz-d::after,html.rm .mz-vec,html.rg .mz-vec{animation:none!important}
+html.rm .mz-m,html.rg .mz-m,html.rm .mz-open,html.rg .mz-open,html.rm .mz-undo,html.rg .mz-undo,html.rm .mz-line path,html.rg .mz-line path,html.rm .mz-s .mz-d,html.rg .mz-s .mz-d,html.rm .mz-s .mz-d::after,html.rg .mz-s .mz-d::after,html.rm .mz-vec,html.rg .mz-vec,html.rm .mz-v,html.rg .mz-v{animation:none!important}
 html.rm .mz-sec,html.rg .mz-sec,html.rm .mz-act .btn,html.rg .mz-act .btn,html.rm .mz-d,html.rg .mz-d{transition:none!important}
 @media(prefers-reduced-motion:reduce){.mz-m,.mz-open,.mz-undo,.mz-line path,.mz-s .mz-d,.mz-s .mz-d::after,.mz-vec{animation:none!important}.mz-sec,.mz-act .btn,.mz-d{transition:none!important}}
 /* the floating buttons never cover the road page on a phone: they sit in their own strip at the bottom, and the page ends above it */
@@ -12909,6 +12916,10 @@ const planKey=()=>{const P=pth();return JSON.stringify([P.active,P.d,P.i,P.auto,
 const stageNo=(pl,zid)=>{const i=pl.zones.findIndex(z=>z.id===(zid||pl.cur));return {i:Math.max(0,i)+1,n:pl.zones.length}};
 const stageTxt=(pl,zid)=>{const g=stageNo(pl,zid);return `שלב ${g.i} מתוך ${g.n}`};
 const answered=pl=>{const a=pl.tasks.find(t=>t.id==='answer');return !!(a&&a.done)};
+/* phase 3f: a step that depends on the real world is never the mission, it only waits: the answer to my application, a milestone ("accepted", "I arrived"), and a step whose official date is more than MZ_FAR days ahead.
+   ("thr", the threshold step, is a milestone too, but it is the step that opens the grade lab, so it can still be the mission.) */
+const MZ_FAR=90;
+const mzWaits=t=>!!(t&&!t.mw&&(t.id==='answer'||(t.ms&&t.id!=='thr')||(t.due&&!t.approx&&t.n>MZ_FAR)));
 const visZones=(pl,zid)=>{const id=zid||pl.cur,i=Math.max(0,pl.zones.findIndex(z=>z.id===id));return pl.zones.filter((z,k)=>(k===i||k===i+1)&&(z.id!=='go'||z.id===id||answered(pl)))};
 /* the nearest step with a date that is still ahead of me (for the goal cards) */
 const soonest=pl=>pl.tasks.filter(t=>t.due&&!t.done&&t.n>=0).sort((a,b)=>a.n-b.n)[0]||null;
@@ -13065,7 +13076,11 @@ function plan(){
   const done=T.filter(t=>t.done).length,total=T.length,part=thrCredit(X,T);
   /* cur: the zone I am in by time. focus: the zone that opens by itself, the first one that still has something to do.
      pct: steps done, plus part of the threshold step when I am close to the threshold */
-  const v={X,zones,tasks:T,cur:seq[0],focus:(zones.find(z=>z.done<z.total)||zones[0]).id,next:nxt,done,total,part,pct:Math.min(100,Math.round(100*(done+part)/total)),stand:standing(X)};
+  /* cur: where I am, by PROGRESS (not by the stage I said I am in): the first stage of my road that still has a step I can do now (not done, not marked by hand, not waiting for the world, not postponed).
+     When no stage has one, the first stage that is not finished; when all are, the last. The map and the missions both read this one value. stated: the stage I said I am in (the start of the road). */
+  const ansDone=!!(T.find(t=>t.id==='answer')||{}).done,can=t=>!(t.done||mdDone(t.id))&&!mzWaits(t)&&!mzSnoozed(t.id),zv=zones.filter(z=>z.id!=='go'||ansDone);
+  const cz=zv.find(z=>z.tasks.some(can))||zones.find(z=>!z.tasks.every(t=>t.done||mdDone(t.id)))||zones[zones.length-1];
+  const v={X,zones,tasks:T,cur:cz.id,stated:seq[0],focus:(zones.find(z=>z.done<z.total)||zones[0]).id,next:nxt,done,total,part,pct:Math.min(100,Math.round(100*(done+part)/total)),stand:standing(X)};
   (PLC||(PLC={}))[PA]={key,v};return v}
 /* the threshold step is not a checkbox: being close to the threshold counts for part of it (never a whole step before I pass).
    Up to 120 psychometric points away counts for something; 0 away is 0.9 of a step */
@@ -13817,18 +13832,50 @@ const mzSnoozed=id=>{const P=pth(),k=mzKey(id);return !!(P&&P.qs&&P.qs[k]&&daysT
 const MD_DAYS=30; /* a mission I marked done by hand stays done for 30 days, so an empty "done" does not bring the same mission straight back */
 const mdDone=id=>{const P=pth(),d=P&&P.md&&P.md[id];return !!d&&daysTo(d)>-MD_DAYS};
 const mzDoneT=t=>!!(t.done||mdDone(t.id));
+/* the meanwhile missions: only features that already exist (the grade lab, another goal to compare, a back-up plan, scholarships, all my goals). They are not steps of the road: they are offered only when nothing on the road can be done now. */
+function mzMW(pl){
+  const P=pth(),L=[],cz=pl.cur,hasB=pl.tasks.some(t=>t.id==='planB');
+  L.push({id:'mw:lab',mw:1,nm:1,z:cz,ic:'chart',t:'לשחק עם הציונים, בלי לחץ',btn:'לפתוח את מעבדת הציונים',s:'מזיזים ציון ורואים מה משתנה. שום דבר לא נשמר.',acts:[['data-vxlab','לשחק עם הציונים']]});
+  if(P&&P.targets.length<MAXT)L.push({id:'mw:add',mw:1,nm:1,z:cz,ic:'compass',t:'להשוות עוד מוסד או תואר',btn:'להוסיף יעד להשוואה',s:'עוד יעד לא מבטל את הקיים: כל היעדים נשארים, ואפשר לראות איפה אני מול כל אחד.',acts:[['data-kadd','להוסיף יעד']]});
+  if(hasB)L.push({id:'mw:planb',mw:1,nm:1,z:cz,ic:'shield',t:'לחשוב על תוכנית גיבוי',btn:'לבדוק תוכנית גיבוי',s:'דרך נוספת שמתאימה לי, למקרה שהראשונה תתעכב.',acts:[['data-stfocus="planB"','לתוכנית הגיבוי']]});
+  L.push({id:'mw:sch',mw:1,nm:1,z:cz,ic:'coin',t:'לבדוק מלגות והטבות',btn:'לראות מלגות והטבות',s:'מה אפשר לקבל, ומה כדאי להכין מראש. הפרטים המחייבים הם אצל הגוף שמעניק.',acts:[['data-go="sch"','למלגות והטבות']]});
+  L.push({id:'mw:goals',mw:1,nm:1,z:cz,ic:'map',t:'להציץ ביעדים האחרים שלי',btn:'לכל היעדים שלי',s:'כל יעד הוא מסלול משלו. אפשר לבדוק איפה אני מול כל אחד.',acts:[['data-khub','לכל היעדים']]});
+  return L}
+const mzAllT=pl=>pl.tasks.concat(mzMW(pl));
+const mzFindT=(pl,id)=>mzAllT(pl).find(t=>t.id===id)||null;
+/* when did I postpone it: the day (older first); the one I postponed just now goes last, so skipping again moves on to the next one */
+const mzSkDay=id=>{const P=pth();return (P&&P.qs&&P.qs[mzKey(id)])||''};
+const mzOldest=L=>L.slice().sort((a,b)=>(mzSkDay(a.id)<mzSkDay(b.id)?-1:mzSkDay(a.id)>mzSkDay(b.id)?1:0)||((a.id===KP.mzLast?1:0)-(b.id===KP.mzLast?1:0)))[0];
+/* what we are really waiting for, said plainly (the first waiting step of the road, with its date when there is one) */
+function mzWaitInfo(pl){
+  const ans=answered(pl),L=pl.tasks.filter(t=>!mzDoneT(t)&&mzWaits(t)&&(t.z!=='go'||ans)).sort((a,b)=>(a.due?a.n:9e9)-(b.due?b.n:9e9));
+  const t=L[0];if(!t)return null;
+  const ln=t.id==='answer'?'מחכים לתשובה מהמוסד על ההרשמה':t.id==='acc'?'מחכים לתשובת הקבלה':t.id==='arrived'?'מחכים ליום הראשון':t.due?`הצעד הבא עם תאריך: ${t.t}`:`מחכים ל"${t.t}"`;
+  return {t,line:ln+(t.due?` (${dShort(t.due)}${dueFt(t)?', '+dueFt(t):''})`:'')}}
 function mzPick(pl,M){
-  const vis=new Set(visZones(pl).map(z=>z.id)),all=pl.tasks.filter(t=>!mzDoneT(t)&&vis.has(t.z)),open=all.filter(t=>!mzSnoozed(t.id)&&!KP.skip.has(t.id));
-  /* a skipped mission I chose to open from the list is the mission now; the one that was shown stays pending and comes back after it */
-  const f=KP.mzFocus&&all.find(t=>t.id===KP.mzFocus);if(f)return {t:f,why:'next'};
-  if(!open.length)return {t:null,snoozed:all.length>0,why:''};
-  const dl=open.filter(t=>t.due&&!t.approx&&t.n>=0&&t.n<=21).sort((a,b)=>a.n-b.n)[0];
-  if(dl)return {t:dl,why:'date'};
-  if(M&&MZ_STATES.includes(M.st)){for(const id of MZ_GAP){const g=open.find(t=>t.id===id);if(g)return {t:g,why:'gap'}}}
-  const nx=pl.next&&open.includes(pl.next)?pl.next:null;
-  if(nx)return {t:nx,why:'next'};
-  return {t:open.find(x=>!x.ms)||open[0],why:'next'}}
-const mzSkipped=pl=>pl.tasks.filter(t=>!mzDoneT(t)&&mzSnoozed(t.id));
+  const ans=answered(pl),vis=t=>t.mw||t.z!=='go'||ans;
+  /* a step I chose to open from a list (or a skipped one) is the mission now; the one that was shown stays pending and comes back after it */
+  const f=KP.mzFocus&&mzAllT(pl).find(t=>t.id===KP.mzFocus&&!mzDoneT(t)&&vis(t));if(f)return {t:f,why:'next'};
+  const pool=pl.tasks.filter(t=>!mzDoneT(t)&&t.z===pl.cur&&vis(t)&&!mzWaits(t)),open=pool.filter(t=>!mzSnoozed(t.id)&&!KP.skip.has(t.id));
+  if(open.length){
+    const dl=open.filter(t=>t.due&&!t.approx&&t.n>=0&&t.n<=21).sort((a,b)=>a.n-b.n)[0];
+    if(dl)return {t:dl,why:'date'};
+    if(M&&MZ_STATES.includes(M.st)){for(const id of MZ_GAP){const g=open.find(t=>t.id===id);if(g)return {t:g,why:'gap'}}}
+    const nx=pl.next&&open.includes(pl.next)?pl.next:null;
+    if(nx)return {t:nx,why:'next'};
+    return {t:open.find(x=>!x.ms)||open[0],why:'next'}}
+  /* nothing in this stage can be done right now. Anything left for later in the road comes first (steps of the next stages), then what I postponed, then the meanwhile missions */
+  const rest=pl.tasks.filter(t=>!mzDoneT(t)&&vis(t)&&!mzWaits(t)&&!KP.skip.has(t.id)),later=rest.filter(t=>!mzSnoozed(t.id));
+  if(later.length)return {t:later[0],why:'next'};
+  const sn=rest.filter(t=>mzSnoozed(t.id)),w=mzWaitInfo(pl);
+  if(sn.length){const o=mzOldest(sn.filter(t=>t.z===pl.cur).length?sn.filter(t=>t.z===pl.cur):sn);return {t:o,why:'back',wait:w}}
+  const left=pl.tasks.some(t=>!mzDoneT(t));
+  if(!left)return {t:null,fin:true,why:''};
+  const mw=mzMW(pl).filter(t=>!mzDoneT(t)),mo=mw.filter(t=>!mzSnoozed(t.id));
+  if(mo.length)return {t:mo[0],why:'mw',wait:w};
+  if(mw.length)return {t:mzOldest(mw),why:'back',wait:w};
+  return {t:null,calm:true,wait:w,why:''}}
+const mzSkipped=pl=>mzAllT(pl).filter(t=>!mzDoneT(t)&&mzSnoozed(t.id));
 /* the effect of this step on the gap, only from the lab's own moves (priced by its own functions); nothing otherwise */
 function mzImpact(t,M){
   if(!M||!MZ_STATES.includes(M.st)||!M.moves||!M.moves.length)return '';
@@ -13837,7 +13884,7 @@ function mzImpact(t,M){
   return mv?mv.fx:''}
 /* the name of the action on the button (not "open the task") */
 const MZ_BTN={numbers:'להזין ציונים',know:'לראות את דרכי הקבלה',eng:'לבדוק את הרמה באנגלית',bagCore:'לבדוק את מקצועות הבגרות',psy:'לתכנן את הפסיכומטרי',thr:'לבדוק את הסף',ext:'להתכונן לראיון',atuda:'לבדוק עתודה אקדמית',openDay:'לתכנן הכרות עם המוסד',planB:'לבחור תוכנית גיבוי',docs:'להכין את המסמכים',story:'לכתוב את הסיפור שלי',schol:'לבדוק מלגות',reg:'לעבור להרשמה',answer:'לסמן את התשובה',svcPlan:'לתכנן שירות ולימודים',svcKeep:'לשמור על הקשר עם הלימודים',svcRights:'לבדוק זכויות ומימון'};
-const mzBtn=t=>MZ_BTN[t.id]||'להתחיל את הצעד';
+const mzBtn=t=>t.btn||MZ_BTN[t.id]||'להתחיל את הצעד';
 const mzLeft=n=>n<=0?'המועד הוא היום':n===1?'נשאר יום אחד':`נשארו ${n} ימים`;
 const mzCut=(t,n)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t};
 /* goals without one computed threshold (published routes, a published threshold in a scale I cannot recompute, past admits, or nothing): what was published, next to my numbers.
@@ -13864,11 +13911,14 @@ const MZ_LINKS=new Set(['know','ext','openDay','docs','reg','answer','planB','sc
 const MZ_CHEER=['יופי, עוד צעד קטן!','כל הכבוד, ממשיכים!','אחלה, זה מתקדם!','עוד אחד מאחורינו!'];
 const mzFirst=(t,n)=>mzCut(String(t||'').split(/(?<=[.!?])\s+/).slice(0,2).join(' '),n||150);
 function mzReason(pl,t,pk,M){
+  if(pk.why==='mw')return `${pk.wait?esc(pk.wait.line)+'. ':''}בינתיים, משהו קטן שאפשר לעשות.`;
+  if(pk.why==='back')return `${pk.wait&&t.mw?esc(pk.wait.line)+'. ':''}חוזרים לצעד שדילגת עליו. אפשר לדלג שוב.`;
   if(pk.why==='date'&&t.due)return `<b class="num">${esc(mzLeft(t.n))}</b>, עד ${esc(dShort(t.due))}${dueFt(t)?` · ${esc(dueFt(t))}`:''}.`;
   const fx=mzImpact(t,M);
   return fx?`${mtMd(mzCut(fx,110))}. הספים משתנים משנה לשנה.`:''}
 function mzHelp(pl,t){
   const X=pl.X,I=X.I,L=[],u=x=>httpUrl(x||'');
+  if(t.mw)return {p:t.s,links:L,acts:t.acts};
   if(t.id==='numbers')return {p:X.real?'מעדכנים את הציונים, והחישוב מתעדכן. אפשר גם הערכה.':'מזינים ממוצע בגרות ופסיכומטרי, גם הערכה. בלי זה אי אפשר לחשב כמה חסר.',nums:true,lab:true,links:L};
   if(t.id==='know'){if(u(I.site))L.push([`אתר ${mtShort(I)}`,u(I.site)]);if(X.q.th&&u(X.q.th.src))L.push(['דף הקבלה של המוסד',u(X.q.th.src)]);
     return {p:'בודקים מה המוסד דורש: דרכי קבלה, ציונים ותנאים נוספים. הנוסח המחייב הוא באתר המוסד.',routes:true,links:L}}
@@ -13882,6 +13932,7 @@ function mzCardHTML(pl,t,pk,M,open){
   if(open){
     const sc=S.sc||{},body=mzNoMark(safe(t.body,''));
     inner=`<div class="mz-open" id="mzOpen"><p>${esc(h.p)}</p>${h.routes?safe(()=>mzRoutes(pl),'')||'':''}
+      ${h.acts&&h.acts.length?`<div class="mz-acts">${h.acts.map(([a,l])=>`<button type="button" class="btn soft" ${a}>${esc(l)}</button>`).join('')}</div>`:''}
       ${h.links.length?`<ul class="mz-links">${h.links.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(l)}</a></li>`).join('')}</ul>`:''}
       ${num?`<form class="mz-form" id="mzNum"><div class="mz-f"><label for="mzB">ממוצע בגרות</label><input id="mzB" type="number" min="55" max="100" step="0.1" inputmode="decimal" placeholder="למשל 92" value="${sc.b?esc(sc.b):''}"></div>
         <div class="mz-f"><label for="mzP">ציון פסיכומטרי</label><input id="mzP" type="number" min="200" max="800" step="1" inputmode="numeric" placeholder="למשל 640" value="${sc.p?esc(sc.p):''}"></div>
@@ -13890,7 +13941,7 @@ function mzCardHTML(pl,t,pk,M,open){
       ${body?`<details class="mz-full"><summary>פרטים מלאים</summary><div>${body}</div></details>`:''}</div>`}
   const main=open?(num?`<button type="submit" form="mzNum" class="btn primary">שמירה</button>`:`<button type="button" class="btn primary" data-kmzopen="${esc(t.id)}" aria-expanded="true" aria-controls="mzOpen">סגירה</button>`)
     :`<button type="button" class="btn primary" data-kmzopen="${esc(t.id)}" aria-expanded="false" aria-controls="mzOpen">${esc(KP.away>=7&&!coachCalm(pth())?'5 דקות: '+mzBtn(t):coachCalm(pth())?'בקטן: '+mzBtn(t):mzBtn(t))}</button>`;
-  const zi=(ZN[t.z]||{}).ic||'target';
+  const zi=t.ic||(ZN[t.z]||{}).ic||'target';
   return `<div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki(zi)}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">${esc(t.t)}</h2>${why?`<p class="mz-why">${why}</p>`:''}</div></div>${inner}
     <div class="mz-act">${main}<span class="mz-two"><button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button><button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button></span></div>`}
 function mzChipHTML(sk){
@@ -13898,23 +13949,28 @@ function mzChipHTML(sk){
   const open=!!KP.mzSkOpen;
   return `<div class="mz-skw"><button type="button" class="mz-sk" id="mzSk" data-kmzsk aria-expanded="${open}" aria-controls="mzSkL">דילגתי על ${sk.length}</button>
     <ul class="mz-skl" id="mzSkL"${open?'':' hidden'} aria-label="משימות שדילגתי עליהן">${sk.map(x=>`<li><button type="button" class="linkbtn" data-kmzpick="${esc(x.id)}">${esc(x.t)}</button></li>`).join('')}</ul></div>`}
+/* the card when no step is left to offer: really everything done (a celebration), or waiting for the world with every meanwhile mission done. Never a dead end: it always carries actions. */
+function mzEndHTML(pl,pk){
+  const P=pth(),addB=P&&P.targets.length<MAXT?'<button type="button" class="mz-sec" data-kadd>'+ki('compass')+'<span>להוסיף יעד</span></button>':'<button type="button" class="mz-sec" data-khub>'+ki('map')+'<span>כל היעדים</span></button>';
+  if(pk.fin)return `<div class="mz-m done fin" id="mzCard" style="--zc:#17874A"><div class="mz-hd"><span class="mz-fv" aria-hidden="true">${vfSVG({decor:true,cls:'vf-idle'})}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">סיימת את כל הצעדים. כל הכבוד!</h2><p class="mz-why">הדרך הזאת מאחוריך. אפשר לגלות עוד תארים, לעדכן את המספרים או לתכנן גיבוי.</p></div></div>
+    <div class="mz-act"><button type="button" class="btn primary" data-go="dir">לגלות עוד תארים</button><span class="mz-two"><button type="button" class="mz-sec" data-vxlab>${ki('chart')}<span>לעדכן ציונים</span></button>${pl.tasks.some(t=>t.id==='planB')?`<button type="button" class="mz-sec" data-stfocus="planB">${ki('shield')}<span>תוכנית גיבוי</span></button>`:addB}</span></div></div>`;
+  const w=pk.wait;
+  return `<div class="mz-m done calm" id="mzCard" style="--zc:${zDark(pl.cur)}"><div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki('cal')}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">הכול מסודר בינתיים</h2><p class="mz-why">${w?esc(w.line)+'. ':''}אפשר להשתמש בזמן הזה למשהו קטן.</p></div></div>
+    <div class="mz-act"><button type="button" class="btn primary" data-vxlab>לשחק עם הציונים</button><span class="mz-two">${addB}<button type="button" class="mz-sec" data-go="sch">${ki('coin')}<span>מלגות והטבות</span></button></span></div></div>`}
 function mzNowHTML(pl){
-  const M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),t=pk.t,sk=mzSkipped(pl),chip=mzChipHTML(sk);
+  const M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),t=pk.t,sk=mzSkipped(pl).filter(x=>!t||x.id!==t.id),chip=mzChipHTML(sk);
   const undo=KP.mzUndo&&Date.now()<KP.mzUndo.until?`<div class="mz-undo" role="status"><span>סימנתי כבוצע.</span><button type="button" class="linkbtn" data-kmzundo>ביטול</button></div>`:'';
-  if(!t){
-    const left=pl.tasks.some(x=>!mzDoneT(x));
-    return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו"><div class="mz-grid"><div class="mz-m done" id="mzCard">${pk.snoozed?`<h2 class="mz-t" id="mzH" tabindex="-1">דילגתי על הכול בינתיים</h2><p class="mz-why">הן יחזרו אחרי ${MZ_DAYS} ימים.</p><div class="mz-act"><button type="button" class="btn primary" data-kmzun>להחזיר את המשימות</button></div>`
-      :`<h2 class="mz-t" id="mzH" tabindex="-1">${ki('cap')} ${left?'סיימת את מה שפתוח עכשיו':'סיימת את כל הצעדים'}. כל הכבוד!</h2><p class="mz-why">${left?'השלב הבא ייפתח כשתשובה על ההרשמה תסומן.':'אפשר לחזור מתי שרוצים.'}</p>`}</div>${chip}</div>${undo}</section>`}
+  if(!t)return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו"><div class="mz-grid">${mzEndHTML(pl,pk)}${chip}</div>${undo}</section>`;
   const open=KP.mzOpen===t.id;
   return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו"><div class="mz-grid"><div class="mz-m${open?' open':''}" id="mzCard" data-mz="${esc(t.id)}" style="--zc:${zDark(t.z)};--zt:${(ZTH[t.z]||ZTH.g10).bg}">${mzCardHTML(pl,t,pk,M,open)}</div>${chip}</div>${undo}</section>`}
 /* the map: every stage of my road, a friendly trail. The stop I am on is lit (Vecti sits on it), finished stops have a soft tick, the rest are simple stops with a name. Nothing else: no counts, no lists. */
-const zoneDone=z=>z.tasks.length>0&&z.tasks.every(mzDoneT);
+const zoneDone=z=>z.tasks.every(mzDoneT);
 /* a darker twin of each stage colour: white on it is 4.3:1 or better, so a white tick or icon on a filled stop reads well; the light colours stay for tints */
 const ZDK={g10:'#17874A',g11:'#3B5BDB',g12:'#D9480F',svc:'#4F7A16',prep:'#7048E8',reg:'#0A7487',go:'#B45F06'};
 const zDark=id=>ZDK[id]||ZDK.g10;
 function mzStops(pl){
-  const Z=pl.zones;let ci=Z.findIndex(z=>!zoneDone(z));if(ci<0)ci=Z.length-1;
-  return Z.map((z,i)=>({z,st:i<ci||(ci===Z.length-1&&zoneDone(z))?'done':i===ci?'cur':'next'}))}
+  const Z=pl.zones,ci=Math.max(0,Z.findIndex(z=>z.id===pl.cur)),all=Z.every(zoneDone);
+  return Z.map((z,i)=>({z,st:all||i<ci?'done':i===ci?'cur':'next'}))}
 function mzMapHTML(pl){
   const S0=mzStops(pl),n=S0.length,ci=Math.max(0,S0.findIndex(x=>x.st==='cur')),RH=76,CH=108,W=100;
   /* the centre of every stop (y in pixels, x in percent from the start side): they alternate, and the trail is one smooth thick line through them */
@@ -13926,9 +13982,13 @@ function mzMapHTML(pl){
     <div class="mz-trail" style="height:${H}px"><svg class="mz-line" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" focusable="false">${lines.join('')}</svg>
     <ol class="mz-stops">${S0.map((x,i)=>{const z=x.z,dk=zDark(z.id),pop=KP.mzStage===z.id?' pop':'',side=i%2?'b':'a',P0=pts[i];
       return `<li class="mz-s ${x.st} ${side}${pop}" style="--zc:${dk};--zb:${(ZTH[z.id]||ZTH.g10).bg};--x:${P0.c[0]}%;top:${P0.top}px;height:${P0.h}px"${x.st==='cur'?' aria-current="step"':''}><button type="button" class="mz-sb" data-kmzstop="${esc(z.id)}" data-st="${x.st}"><span class="mz-d">${x.st==='done'?CK:ki(z.ic||'flag')}${x.st==='cur'?`<span class="mz-v" aria-hidden="true">${vfSVG({decor:true,cls:'vf-perch vf-idle'})}</span>`:''}</span><b>${esc(z.t)}</b></button><p class="mz-tip" hidden></p></li>`}).join('')}</ol></div></section>`}
+/* "the next steps": what is left in this stage and the next, and everything that waits for the world or for a date far ahead (with its date), so a waiting step is never lost */
+function mzUpTasks(pl,cur){
+  const vis=new Set(visZones(pl).map(z=>z.id)),ans=answered(pl);
+  return pl.tasks.filter(x=>!mzDoneT(x)&&x.id!==cur&&(x.z!=='go'||ans)&&(vis.has(x.z)||mzWaits(x))).sort((a,b)=>(mzWaits(a)?1:0)-(mzWaits(b)?1:0)).slice(0,14)}
 function mzBottomHTML(pl){
-  const hs=/^g1[012]$/.test(pl.X.stg),vis=new Set(visZones(pl).map(z=>z.id)),M0=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M0).t||{}).id;
-  const up=pl.tasks.filter(x=>!mzDoneT(x)&&vis.has(x.z)&&x.id!==cur),dn=pl.tasks.filter(mzDoneT);
+  const hs=/^g1[012]$/.test(pl.X.stg),M0=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M0).t||{}).id;
+  const up=mzUpTasks(pl,cur),dn=pl.tasks.filter(mzDoneT);
   const li=x=>`<li><button type="button" class="linkbtn" data-stfocus="${esc(x.id)}">${esc(x.t)}</button>${x.due&&!x.done?` <small class="num">${esc(dueN(x))}</small>`:''}</li>`;
   const tile=(c,ic)=>`<span class="mz-ri ${c}" aria-hidden="true">${ki(ic)}</span>`;
   const row=(id,c,ic,title,inner)=>`<details class="mz-acc" id="${id}"><summary>${tile(c,ic)}<span class="mz-rl">${title}</span></summary><div class="mz-accb">${inner}</div></details>`;
@@ -13943,20 +14003,20 @@ function mzRefresh(o){
   o=o||{};const pl=plan();if(!pl)return;const y=scrollY;
   const now=$('#mzNow');if(now)now.outerHTML=mzNowHTML(pl);
   const map=$('#mzMap');if(map)map.outerHTML=mzMapHTML(pl);
-  const vis=new Set(visZones(pl).map(z=>z.id)),M0=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M0).t||{}).id,nl=$('#mzNextL'),dl=$('#mzDoneL');
-  if(nl)nl.innerHTML=pl.tasks.filter(x=>!mzDoneT(x)&&vis.has(x.z)&&x.id!==cur).map(x=>`<li><button type="button" class="linkbtn" data-stfocus="${esc(x.id)}">${esc(x.t)}</button>${x.due&&!x.done?` <small class="num">${esc(dueN(x))}</small>`:''}</li>`).join('')||'<li class="mz-none">אין עוד צעדים פתוחים.</li>';
+  const hero=$('#mzHero');if(hero){hero.outerHTML=mzHeroHTML(pl);if(o.hop&&!RM()&&!coachCalm(pth())){const v=$('#mzHero .mz-vec'),m=$('.mz-s.cur .mz-v');if(v)v.classList.add('hop');if(m)m.classList.add('hop')}}
+  const M0=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M0).t||{}).id,nl=$('#mzNextL'),dl=$('#mzDoneL');
+  if(nl)nl.innerHTML=mzUpTasks(pl,cur).map(x=>`<li><button type="button" class="linkbtn" data-stfocus="${esc(x.id)}">${esc(x.t)}</button>${x.due&&!x.done?` <small class="num">${esc(dueN(x))}</small>`:''}</li>`).join('')||'<li class="mz-none">אין עוד צעדים פתוחים.</li>';
   if(dl)dl.innerHTML=pl.tasks.filter(mzDoneT).map(x=>`<li>${esc(x.t)}</li>`).join('')||'<li class="mz-none">עוד אין. הצעד הראשון קרוב.</li>';
   safe(()=>paint(['hero']));safe(updateRing);
   window.scrollTo({top:y,behavior:'instant'});
   if(o.focus){const h=$('#mzH');if(h)h.focus({preventScroll:true})}
   if(o.undoTimer){clearTimeout(KP.mzUT);KP.mzUT=setTimeout(()=>{KP.mzUndo=null;const u=$('.mz-undo');if(u)u.remove()},6100)}}
 function mzComplete(id,data){
-  const P=pth(),pl0=plan(),t=pl0&&pl0.tasks.find(x=>x.id===id);if(!P||!t)return;
-  const before=new Set(pl0.zones.filter(zoneDone).map(z=>z.id));
+  const P=pth(),pl0=plan(),t=pl0&&mzFindT(pl0,id);if(!P||!t)return;
   P.md[id]=todayISO();if(!t.nm)setMark(id,Date.now());logAct();pthSave();PLC=null;
   KP.fid='';KP.mzFocus='';KP.mzOpen='';KP.mzSkOpen=false;KP.mzUndo={id,until:Date.now()+6000,mark:!t.nm};
-  const pl1=plan(),fin=pl1.zones.find(z=>zoneDone(z)&&!before.has(z.id));KP.mzStage=fin?fin.id:'';
-  mzRefresh({focus:true,undoTimer:true});
+  const pl1=plan(),zi=z=>pl1.zones.findIndex(x=>x.id===z),fin=pl1.cur!==pl0.cur&&zi(pl1.cur)>zi(pl0.cur)?pl1.zones[zi(pl0.cur)]:null;KP.mzStage=fin?fin.id:'';KP.mzLast='';
+  mzRefresh({focus:true,undoTimer:true,hop:!!fin});
   const c=$('#mzCard');if(c&&!RM()){c.classList.add('pop');setTimeout(()=>c.classList.remove('pop'),700)}
   if(!RM()&&!coachCalm(P)){celebrate($('#mzNow'),fin?70:24);if(fin)safe(()=>vfCheer(MZ_CHEER[Math.floor(Math.random()*MZ_CHEER.length)]))}
   if(fin&&!RM())setTimeout(()=>{KP.mzStage=''},1500)}
@@ -13966,7 +14026,7 @@ function mzUndo(){
   mzRefresh({focus:true})}
 function mzSkip(id){
   const P=pth();if(!P)return;
-  P.qs[mzKey(id)]=todayISO();pthSave();PLC=null;KP.fid='';KP.mzFocus='';KP.mzOpen='';KP.mzSkOpen=false;KP.mzUndo=null;
+  P.qs[mzKey(id)]=todayISO();KP.mzLast=id;pthSave();PLC=null;KP.fid='';KP.mzFocus='';KP.mzOpen='';KP.mzSkOpen=false;KP.mzUndo=null;
   mzRefresh({focus:true})}
 function mzSaveNums(){
   const b=parseFloat(($('#mzB')||{}).value),p=Math.round(+(($('#mzP')||{}).value)),est=!!($('#mzE')||{}).checked,hb=b>=55&&b<=100,hp=p>=200&&p<=800;
@@ -13992,7 +14052,7 @@ document.addEventListener('click',e=>{
     const li=a.closest('.mz-s'),tip=li&&li.querySelector('.mz-tip'),z=(plan()||{zones:[]}).zones.find(z=>z.id===d.kmzstop);if(!li||!z)return;
     if(a.dataset.st==='cur'){const n=$('#mzNow');if(n)n.scrollIntoView({block:'start',behavior:RM()?'instant':'smooth'});const h=$('#mzH');if(h)h.focus({preventScroll:true});return}
     const was=!tip.hidden;document.querySelectorAll('.mz-tip').forEach(x=>x.hidden=true);
-    tip.textContent=(a.dataset.st==='done'?'סיימת: ':'בשלב הזה: ')+(ZN[z.id]||{}).s;tip.hidden=was}});
+    const nd=z.tasks.filter(t=>!mzDoneT(t)&&t.due&&t.n>=0).sort((a,b)=>a.n-b.n)[0];tip.textContent=(a.dataset.st==='done'?'סיימת: ':'בשלב הזה: ')+(ZN[z.id]||{}).s+(nd&&a.dataset.st!=='done'?` · ${nd.t}: ${dShort(nd.due)}`:'');tip.hidden=was}});
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!KP.mzSkOpen&&KP.mzOpen&&!KP.labOpen&&e.target.closest&&e.target.closest('#mzCard')){e.preventDefault();KP.mzOpen='';const pl=plan(),M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),c=$('#mzCard');if(c&&pk.t){c.classList.remove('open');c.innerHTML=mzCardHTML(pl,pk.t,pk,M,false);const f=$('#mzCard [data-kmzopen]');if(f)f.focus({preventScroll:true})}return}
   if(e.key!=='Escape'||!KP.mzSkOpen)return;e.preventDefault();KP.mzSkOpen=false;const l=$('#mzSkL'),b=$('#mzSk');if(l)l.hidden=true;if(b){b.setAttribute('aria-expanded','false');b.focus()}});
