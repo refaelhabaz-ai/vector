@@ -24,6 +24,7 @@ const T=[
   ['journey: the rail, the profile as step 1 (page)','journey.js',120],
   ['road page phase 1: stages instead of percent, hidden future stages and closed programs, goal cards, map tab (page)','path1.js',200],
   ['road page phase 2: the Now block, horizon, more, rules, no percent of steps (page)','path2.js',400],
+  ['coach: weekly check-in, calm mode, week away, new grades, one card at a time, goals without a computed threshold (page)','coach.js',400],
   ['road page contrast: the Now block, horizon, more bar, stage chip (page)','contrast-road.js',200],
   ['forum: my activity area (page)','forum.js',120],
   ['photos: every page has a photo that exists, is small and is credited (page)','photos.js',60],

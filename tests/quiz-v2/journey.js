@@ -161,7 +161,7 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     ok(hub.cards===2&&hub.soon>=1&&hub.add,`@${w}: the home of my goals has the goal cards, "what is coming" (${hub.soon}) and "add a goal"`);
     ok(hub.step==='יעדים'&&hub.sw,`@${w}: the rail is on the goals step, no sideways scroll`);
     await q5.evaluate(()=>{const P=pth();loadT(P,P.targets[0]);KP.wiz.active=false;KP.view='road';KP.tab='now';render()});await q5.waitForTimeout(700);
-    const g=await q5.evaluate(()=>({zones:document.querySelectorAll('.st-z').length,cur:document.querySelectorAll('.st-z.cur').length,cards:document.querySelectorAll('.st-card .kp-focus').length,tools:[...document.querySelectorAll('.st-tool b')].map(x=>x.textContent),folds:[...document.querySelectorAll('.st-fold')].map(d=>d.open),map:!!document.querySelector('#kpJ .sm'),mapBtn:!!document.querySelector('.st-map [data-ktab="map"]'),
+    const g=await q5.evaluate(()=>({zones:document.querySelectorAll('.st-z').length,cur:document.querySelectorAll('.st-z.cur').length,cards:document.querySelectorAll('.st-card .kp-focus').length,tools:[...document.querySelectorAll('.st-tool b')].map(x=>x.textContent),folds:[...document.querySelectorAll('.st-fold')].map(d=>d.open),map:!!document.querySelector('#kpJ .sm'),mapBtn:!!document.querySelector('.mz-map [data-ktab="map"]'),
       step:(document.querySelector('.jr-o li.cur .jr-l')||{}).textContent,sw:document.documentElement.scrollWidth<=innerWidth+1,primary:[...document.querySelectorAll('.st-card .btn.primary')].length}));
     const ph1=await q5.evaluate(()=>{const pl=plan(),txt=document.getElementById('kpTab').innerText,zs=[...document.querySelectorAll('.st-z b')].map(x=>x.textContent);
       return {n:pl.zones.length,vis:zs,pct:/\d+% מהדרך/.test(document.body.innerText),here:((document.querySelector('.mz-here')||{}).innerText||'')+' '+((document.querySelector('.mz-m h3')||{}).innerText||''),go:zs.some(t=>/הלימודים מתחילים/.test(t)),closed:/אלפא/.test(teenList('all').replace(/<p class="fine tn-closed">.*?<\/p>/,'')),note:/tn-closed/.test(teenList('all'))&&!/אלפא/.test(teenList('science')),ans:answered(pl)}});
@@ -174,12 +174,12 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     ok(g.folds.length>=1&&g.folds.every(o=>!o),`@${w}: the next steps and the finished ones are folded`);
     ok(!g.map&&g.mapBtn,`@${w}: the map is not the work area; a button opens it on demand`);
     ok(g.step==='מסלול'&&g.sw,`@${w}: the rail is on the path step, no sideways scroll`);
-    await q5.evaluate(()=>{const d=document.getElementById('stMore');if(d)d.open=true});await q5.click('.st-map [data-ktab="map"]');await q5.waitForTimeout(900);
+    await q5.click('.mz-map [data-ktab="map"]');await q5.waitForTimeout(900);
     ok(await q5.evaluate(()=>!!document.querySelector('#kpJ .sm')&&KP.tab==='map'),`@${w}: the map opens as an overview`);
     await q5.click('.kp-back');await q5.waitForTimeout(500);
     ok(await q5.evaluate(()=>KP.tab==='now'&&!!document.querySelector('.st-card')),`@${w}: "back" returns to the steps`);
     if(w===1440){const k=await q5.evaluate(()=>{const f=document.querySelector('.st-card [data-kmark]');return f?f.dataset.kmark:null});
-      if(k){const before=await q5.evaluate(()=>plan().done);await q5.click(`.st-card [data-kmark="${k}"]`);await q5.waitForTimeout(500);const after=await q5.evaluate(()=>plan().done);ok(after>before,`@${w}: "done" marks the step and the page moves on in place (${before} to ${after})`)}}
+      if(k){const before=await q5.evaluate(()=>plan().done);await q5.evaluate(()=>{const d=document.getElementById('stMore');if(d)d.open=true});await q5.click(`.st-card [data-kmark="${k}"]`);await q5.waitForTimeout(500);const after=await q5.evaluate(()=>plan().done);ok(after>before,`@${w}: "done" marks the step and the page moves on in place (${before} to ${after})`)}}
     ok(errs5.length===0,`@${w}: no page errors ${errs5[0]||''}`);await ctx5.close()}
   console.log('== results screen: compact bar, readable cards, a clear fold');
   for(const w of [1440,390]){

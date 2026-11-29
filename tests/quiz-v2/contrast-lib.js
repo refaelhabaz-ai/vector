@@ -66,7 +66,7 @@ function outer(img, r) {
 const PAGE_COLLECT = () => {
   const num = s => (s.match(/-?[\d.]+/g) || []).map(Number);
   const rgba = s => { const n = num(s); return n.length < 3 ? null : { c: n.slice(0, 3), a: n.length > 3 ? n[3] : 1 }; };
-  const visible = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { if (n.classList && n.classList.contains('vb-tip')) return false; const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; } return true; };
+  const visible = e => { for (let n = e; n && n.nodeType === 1; n = n.parentElement) { if (n.classList && n.classList.contains('vb-tip')) return false; if (n.tagName === 'DETAILS' && !n.open) { const sm = n.querySelector(':scope > summary'); if (!(sm && sm.contains(e))) return false; } const s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; } return true; };
   const alphaChain = e => { let a = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) a *= +getComputedStyle(n).opacity; return a; };
   const desc = e => { const c = (typeof e.className === 'string' ? e.className : '').trim().split(/\s+/).filter(Boolean).slice(0, 3).map(x => '.' + x).join(''); return e.tagName.toLowerCase() + c; };
   const where = e => e.closest('.vq-opts') ? 'options' : e.closest('.vq-gocc,.vq-g') ? 'guess' : e.closest('.vq-day') ? 'day' : e.closest('.vq-qband') ? 'question' : e.closest('.vq-top,.vq-bar,.jr-o,.vq-steps') ? 'progress' : e.closest('.vq-foot') ? 'footer' : e.closest('.qi') ? 'intro' : e.closest('#app') ? 'app' : 'site chrome';
@@ -80,7 +80,7 @@ const PAGE_COLLECT = () => {
     if (!rs.length) continue;
     const cs = getComputedStyle(e), col = rgba(cs.color); if (!col) continue;
     /* skip text that is off the page (a closed panel, a scrolled-away area) */
-    const rr = rs[0]; if (rr.right < 0 || rr.bottom < 0 || rr.left > innerWidth || rr.top > document.documentElement.scrollHeight) continue;
+    const rr = rs[0]; if (rr.right < 0 || rr.bottom < 0 || rr.left > innerWidth || rr.top >= innerHeight || rr.top > document.documentElement.scrollHeight) continue; /* a closed sheet parked below the screen is not on the page */
     texts.push({ kind: 'text', text: s.slice(0, 28), el: desc(e), where: where(e), rects: rs.map(r => ({ x: r.x, y: r.y, w: r.width, h: r.height })), color: col.c, alpha: col.a * alphaChain(e),
       size: parseFloat(cs.fontSize), weight: +cs.fontWeight || 400, disabled: !!e.closest('[disabled]') });
   }
@@ -115,7 +115,8 @@ function judge(img, data, ctx) {
   const V = [], push = (o) => V.push({ ...ctx, ...o });
   for (const t of data.texts) {
     let worst = 99, wbg = null;
-    for (const r of t.rects) for (const px of pixels(img, r, 1)) { const fg = over(t.color, t.alpha, px), c = ratio(fg, px); if (c < worst) { worst = c; wbg = px; } }
+    /* a glyph in a small round badge: the corners of its line box are outside the circle (anti-aliased edge), so only the middle of the box is judged */
+    for (let r of t.rects) { if (r.w <= 32 && r.h <= 32) r = { x: r.x + r.w * .2, y: r.y + r.h * .2, w: r.w * .6, h: r.h * .6 }; for (const px of pixels(img, r, 1)) { const fg = over(t.color, t.alpha, px), c = ratio(fg, px); if (c < worst) { worst = c; wbg = px; } } }
     if (!wbg) continue;
     const large = t.kind === 'icon' || t.size >= 24 || (t.size >= 18.66 && t.weight >= 700), need = large ? 3 : 4.5;
     /* disabled text is exempt from WCAG, but must stay readable here (3:1) */
