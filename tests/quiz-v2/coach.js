@@ -21,7 +21,7 @@ async function open(b, w, o) {
   p.cx = cx; return p;
 }
 const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'now'; render(); }).then(() => p.waitForTimeout(350));
-const cards = p => p.evaluate(() => ({ co: document.querySelectorAll('.mz-co').length, q: document.querySelectorAll('.kp-qc:not(.mz-co)').length, wel: document.querySelectorAll('.kp-wel:not(.kp-sn)').length, ci: !!document.querySelector('[data-kci]'), score: !!document.querySelector('.mz-co[role=status]'), lost: !!document.querySelector('[data-kcadd]'), hz: !!document.querySelector('.mz-hz'), soft: !!document.querySelector('.mz-soft'), btn: (document.querySelector('[data-kmz]') || {}).textContent || '' }));
+const cards = p => p.evaluate(() => ({ co: document.querySelectorAll('.mz-co').length, q: document.querySelectorAll('.kp-qc:not(.mz-co)').length, wel: document.querySelectorAll('.kp-wel:not(.kp-sn)').length, ci: !!document.querySelector('[data-kci]'), score: !!document.querySelector('.mz-co[role=status]'), lost: !!document.querySelector('[data-kcadd]'), hz: !!document.querySelector('.mz-hz'), soft: !!document.querySelector('.mz-soft'), btn: (document.querySelector('#mzCard .mz-act .btn.primary') || {}).textContent || '' }));
 const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
 (async () => {
   const b = await chromium.launch();
@@ -45,15 +45,15 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
     console.log('== calm mode ("tense") @' + w);
     await p.click('[data-kci="t"]'); await p.waitForTimeout(400);
     c = await cards(p);
-    ok(!c.hz && c.q === 0 && c.soft && /^להתחיל בקטן/.test(c.btn), `only the mission: no horizon, no small question, a softer line, a smaller start ("${c.btn.slice(0, 30)}")`);
+    ok(c.q === 0 && /^בקטן/.test(c.btn) && await p.evaluate(() => !!document.querySelector('.mz-page.calm')), `calm mode: only the mission, no small question, a smaller start ("${c.btn.slice(0, 30)}"), quieter motion`);
     await p.evaluate(() => { const d = new Date(Date.now() - 8 * 864e5); pth().ci.d = isoOf(d.getFullYear(), d.getMonth() + 1, d.getDate()); pthSave(); }); await redraw(p);
-    ok(!(await cards(p)).soft, 'after 7 days the calm mode is over');
+    ok(await p.evaluate(() => !document.querySelector('.mz-page.calm')), 'after 7 days the calm mode is over');
 
     console.log('== "lost" @' + w);
     await p.evaluate(() => { pth().ci = null; delete pth().qs.ci; pthSave(); }); await redraw(p);
     await p.click('[data-kci="l"]'); await p.waitForTimeout(400);
     c = await cards(p);
-    ok(c.lost && await p.evaluate(() => !!document.querySelector('.mz-co [data-go="dir"]')) && await p.evaluate(() => !!document.querySelector('.mz-m [data-kmz]')), 'a kind message with "back to the direction questionnaire" and "choose another goal"; the mission is still there');
+    ok(c.lost && await p.evaluate(() => !!document.querySelector('.mz-co [data-go="dir"]')) && await p.evaluate(() => !!document.querySelector('#mzCard [data-kmzopen]')), 'a kind message with "back to the direction questionnaire" and "choose another goal"; the mission is still there');
     await p.click('[data-kcadd]'); await p.waitForTimeout(500);
     ok(await p.evaluate(() => KP.wiz.active === true), '"choose another goal" opens the goal wizard');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
@@ -64,7 +64,7 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
     const p = await open(b, 390);
     await p.evaluate(() => { const d = new Date(Date.now() - 2 * 864e5); pth().ci = { d: isoOf(d.getFullYear(), d.getMonth() + 1, d.getDate()), v: 'c' }; pthSave(); KP.away = 10; KP.wbDone = false; }); await redraw(p);
     let c = await cards(p);
-    ok(c.wel === 1 && c.co === 0 && /^5 דקות בלבד/.test(c.btn), `after a week away: the welcome-back card, and the mission shrinks to its smallest start ("${c.btn.slice(0, 30)}")`);
+    ok(c.wel === 1 && c.co === 0 && /^5 דקות/.test(c.btn), `after a week away: the welcome-back card, and the mission shrinks to its smallest start ("${c.btn.slice(0, 30)}")`);
     ok(!/רצף|הפסדת|איבדת/.test(await p.evaluate(() => document.getElementById('kpTab').innerText)), 'no streaks and no "you lost progress"');
     /* new grades: said once; closed gap: celebrated once */
     await p.evaluate(() => { const P = pth(); P.sg = { b: 70, p: 500, g: null, ok: false, t: P.active }; pthSave(); KP.wbDone = false; KP.cmsg = null; }); await redraw(p);
@@ -93,7 +93,7 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
     await p.evaluate(() => { const x = JSON.parse(localStorage.getItem('kivun3.path')); delete x.ci; delete x.sg; delete x.cc; localStorage.setItem('kivun3.path', JSON.stringify(x)); });
     await p.reload(); await p.waitForTimeout(900);
     await p.evaluate(() => { KP.first = false; KP.view = 'road'; KP.tab = 'now'; render(); }); await p.waitForTimeout(400);
-    const r = await p.evaluate(() => { const P = pth(); return { ci: P.ci, sg: !!P.sg, cc: P.cc, mission: !!document.querySelector('.mz-m h3') }; });
+    const r = await p.evaluate(() => { const P = pth(); return { ci: P.ci, sg: !!P.sg, cc: P.cc, mission: !!document.querySelector('#mzCard .mz-t') }; });
     ok(r.ci === null && r.cc === '' && r.mission, 'a path saved before phase 3a loads: no check-in yet, a mission, no errors');
     await p.evaluate(() => { const P = pth(); P.ci = { d: 'garbage', v: 'x' }; P.sg = { b: 'x', p: 9999 }; pthSave(); PTH = null; });
     ok(await p.evaluate(() => { const P = pth(); return P.ci === null && (P.sg === null || (P.sg.b === null && P.sg.p === null)); }), 'damaged coach fields are cleaned on load');
@@ -105,7 +105,7 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
     const p = await open(b, w);
     const r = await p.evaluate(() => {
       const fixed = [...document.querySelectorAll('.vb-launch,.a11y-fab,.vb-tip')].filter(e => getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden').map(e => e.getBoundingClientRect());
-      const bad = [], sel = '.mz-m h3,.mz-m [data-kmz],.mz-m .linkbtn,.mz-map button,.st-more>summary,.mz-here';
+      const bad = [], sel = '#mzCard .mz-t,#mzCard .btn,#mzCard .linkbtn,.mz-sb,.mz-bot summary,.mz-rowb';
       for (const e of document.querySelectorAll(sel)) { if (!e.offsetParent) continue; e.scrollIntoView({ block: 'start', behavior: 'instant' }); const r = e.getBoundingClientRect(); if (fixed.some(f => { const q = [...document.querySelectorAll('.vb-launch,.a11y-fab')].map(x => x.getBoundingClientRect()); return q.some(f2 => Math.min(r.right, f2.right) - Math.max(r.left, f2.left) > 2 && Math.min(r.bottom, f2.bottom) - Math.max(r.top, f2.top) > 2); })) bad.push(e.className || e.tagName); }
       const q = [...document.querySelectorAll('.vb-launch,.a11y-fab')].map(x => Math.round(innerHeight - x.getBoundingClientRect().top));
       return { bad, strip: q, pad: parseFloat(getComputedStyle(document.body).paddingBottom), tip: [...document.querySelectorAll('.vb-tip')].every(e => getComputedStyle(e).display === 'none') };
@@ -117,8 +117,10 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
   console.log('== a goal with no computed threshold');
   {
     const p = await open(b, 390, { inst: 'העברית' });
-    const a = await p.evaluate(() => { const pl = plan(), m = document.querySelector('.mz-m'); return { tier: pl.X.q.tier, routes: !!m.querySelector('.mz-routes'), txt: m.innerText.replace(/\s+/g, ' '), btn: (m.querySelector('[data-kmz]') || {}).textContent, dead: /אין לנו חישוב אוטומטי/.test(document.getElementById('kpTab').innerText) }; });
-    ok(a.tier >= 2 && a.routes && !a.dead, 'a published threshold is shown in the mission card itself (no dead end sentence): ' + a.txt.slice(0, 110));
+    const pre = await p.evaluate(() => (document.querySelector('#mzCard .mz-act .btn.primary') || {}).textContent || '');
+    await p.click('#mzCard [data-kmzopen]'); await p.waitForTimeout(400);
+    const a = await p.evaluate(pre => { const pl = plan(), m = document.getElementById('mzCard'); return { tier: pl.X.q.tier, routes: !!m.querySelector('.mz-routes'), txt: m.innerText.replace(/\s+/g, ' '), btn: pre, dead: /אין לנו חישוב אוטומטי/.test(document.getElementById('kpTab').innerText) }; }, pre);
+    ok(a.tier >= 2 && a.routes && !a.dead, 'a published threshold is shown in the opened mission card (no dead end sentence): ' + a.txt.slice(0, 110));
     ok(/הספים משתנים משנה לשנה/.test(a.txt) && /מקור/.test(a.txt) && !/undefined|NaN/.test(a.txt), 'with the "thresholds change" wording and the source');
     ok(/לראות את דרכי הקבלה/.test(a.btn), 'the button names the action: ' + a.btn);
     /* all four shapes, on real data */
@@ -138,7 +140,7 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
   }
   {
     const p = await open(b, 390, { noScores: true, inst: 'העברית' });
-    const a = await p.evaluate(() => ({ t: document.querySelector('.mz-m h3').textContent, btn: document.querySelector('[data-kmz]').textContent, routes: !!document.querySelector('.mz-routes') }));
+    const a = await p.evaluate(() => ({ t: document.querySelector('#mzCard .mz-t').textContent, btn: document.querySelector('#mzCard .mz-act .btn.primary').textContent, routes: !!document.querySelector('.mz-routes') }));
     ok(/ציונים/.test(a.t) && /להזין ציונים/.test(a.btn) && !a.routes, 'no numbers: the mission stays "enter grades": ' + a.t);
     await p.cx.close();
   }

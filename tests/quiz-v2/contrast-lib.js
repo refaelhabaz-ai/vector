@@ -75,14 +75,14 @@ const PAGE_COLLECT = () => {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let t; (t = walker.nextNode());) {
     const e = t.parentElement, s = t.nodeValue.replace(/\s+/g, ' ').trim();
-    if (!s || !e || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) || !visible(e)) continue;
+    if (!s || !e || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) || e.closest('.sr') || !visible(e)) continue;
     const rg = document.createRange(); rg.selectNodeContents(t); const rs = [...rg.getClientRects()].filter(r => r.width > 1 && r.height > 1);
     if (!rs.length) continue;
     const cs = getComputedStyle(e), col = rgba(cs.color); if (!col) continue;
     /* skip text that is off the page (a closed panel, a scrolled-away area) */
     const rr = rs[0]; if (rr.right < 0 || rr.bottom < 0 || rr.left > innerWidth || rr.top >= innerHeight || rr.top > document.documentElement.scrollHeight) continue; /* a closed sheet parked below the screen is not on the page */
     texts.push({ kind: 'text', text: s.slice(0, 28), el: desc(e), where: where(e), rects: rs.map(r => ({ x: r.x, y: r.y, w: r.width, h: r.height })), color: col.c, alpha: col.a * alphaChain(e),
-      size: parseFloat(cs.fontSize), weight: +cs.fontWeight || 400, disabled: !!e.closest('[disabled]') });
+      size: parseFloat(cs.fontSize), weight: +cs.fontWeight || 400, disabled: !!e.closest('[disabled]'), dlg: !!e.closest('#vxSheet') });
   }
   /* icons are not judged: each one sits beside the text that says the same thing (decoration); the tick that marks a selection is information and is judged below */
   /* the pseudo-element tick on a selected card: its own colour on its own badge */
@@ -97,7 +97,7 @@ const PAGE_COLLECT = () => {
     const cs = getComputedStyle(e), bg = rgba(cs.backgroundColor), bd = rgba(cs.borderTopColor), ol = rgba(cs.outlineColor);
     const sh = []; (cs.boxShadow || '').replace(/(rgba?\([^)]+\))\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+([\d.]+)px(?:\s+(-?[\d.]+)px)?/g, (m, c, x, y, b, sp) => { if (+b === 0 && +sp > 0) sh.push({ c: rgba(c), w: +sp }); });
     const bgImg = cs.backgroundImage !== 'none';
-    comps.push({ kind: 'control', el: desc(e), where: where(e), text: (e.textContent || '').trim().slice(0, 20), rect: R(e), fill: bg && bg.a > 0 ? bg : null, fillImage: bgImg, border: bd && parseFloat(cs.borderTopWidth) > 0 && bd.a > 0 ? { c: bd.c, a: bd.a, w: parseFloat(cs.borderTopWidth) } : null,
+    comps.push({ kind: 'control', dlg: !!e.closest('#vxSheet'), el: desc(e), where: where(e), text: (e.textContent || '').trim().slice(0, 20), rect: R(e), fill: bg && bg.a > 0 ? bg : null, fillImage: bgImg, border: bd && parseFloat(cs.borderTopWidth) > 0 && bd.a > 0 ? { c: bd.c, a: bd.a, w: parseFloat(cs.borderTopWidth) } : null,
       ring: sh[0] ? { c: sh[0].c.c, a: sh[0].c.a, w: sh[0].w } : null, outline: ol && cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) > 0 ? { c: ol.c, w: parseFloat(cs.outlineWidth), off: parseFloat(cs.outlineOffset) || 0 } : null,
       disabled: e.disabled === true || e.getAttribute('aria-disabled') === 'true', sel: e.classList.contains('vq-sel'), focused: document.activeElement === e && e.matches(':focus-visible'), weight: +cs.fontWeight || 400,
       tick: (() => { const a = getComputedStyle(e, '::after'); return a.content !== 'none' && a.content !== 'normal'; })() });
