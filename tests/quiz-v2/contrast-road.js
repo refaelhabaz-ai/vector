@@ -21,7 +21,7 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
       if (more === 'meanwhile' || more === 'calm' || more === 'finished') await p.evaluate(m => {
         for (let i = 0; i < 90; i++) { const pl = plan(), pk = mzPick(pl, mtModel(pl)); if (m === 'finished') break; if (!pk.t || (m === 'meanwhile' && pk.why === 'mw')) break; mzComplete(pk.t.id); }
         if (m === 'finished') { const P = pth(); plan().tasks.forEach(t => { P.md[t.id] = todayISO(); }); pthSave(); PLC = null; }
-        KP.mzUndo = null; mzRefresh(); }, more);
+        KP.mzUndo = null; mzRefresh(); document.querySelectorAll('.burst').forEach(e => e.remove()); }, more); /* the confetti of the completions is not part of the screen */
       if (more === 'lab') await p.evaluate(() => vxLab(true));
       if (more === 'beyond') await p.evaluate(() => { const d = document.getElementById('mzAccBey') || document.getElementById('mzAccNext'); d.open = true; });
       await p.waitForTimeout(400);
