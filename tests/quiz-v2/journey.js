@@ -157,8 +157,8 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     await q5.goto(URL);await q5.evaluate(()=>{localStorage.setItem('kivun3.jrn',JSON.stringify({p:1}));localStorage.setItem('kivun3.prof',JSON.stringify({bag:'full',psy:'has',heb:'he',reg:'c',stage:'g12'}));localStorage.setItem('kivun3.scores',JSON.stringify({b:98.5,p:712}));localStorage.setItem('kivun3.dir2',JSON.stringify({v:2,answers:[],done:Date.now()}))});
     await q5.goto(URL+'#path');await q5.reload();await q5.waitForTimeout(700);
     await q5.evaluate(()=>{KP.wiz.active=false;setGoal('d20',BY['d20'].of[0].i,true);addTarget('d239',BY['d239'].of[0].i,false,true);KP.view='hub';render()});await q5.waitForTimeout(500);
-    const hub=await q5.evaluate(()=>({soon:document.querySelectorAll('.st-soonb').length,cards:document.querySelectorAll('.kp-hc').length,add:!!document.querySelector('[data-kadd]'),step:(document.querySelector('.jr-o li.cur .jr-l')||{}).textContent,sw:document.documentElement.scrollWidth<=innerWidth+1}));
-    ok(hub.cards===2&&hub.soon>=1&&hub.add,`@${w}: the home of my goals has the goal cards, "what is coming" (${hub.soon}) and "add a goal"`);
+    const hub=await q5.evaluate(()=>({soon:document.querySelectorAll('.hb-now').length,cards:document.querySelectorAll('.hb-row').length,add:!!document.querySelector('[data-kadd]'),step:(document.querySelector('.jr-o li.cur .jr-l')||{}).textContent,sw:document.documentElement.scrollWidth<=innerWidth+1}));
+    ok(hub.cards===2&&hub.soon===1&&hub.add,`@${w}: the home of my goals has the path rows (${hub.cards}), the continue card and "add a path"`);
     ok(hub.step==='יעדים'&&hub.sw,`@${w}: the rail is on the goals step, no sideways scroll`);
     await q5.evaluate(()=>{const P=pth();loadT(P,P.targets[0]);KP.wiz.active=false;KP.view='road';KP.tab='now';render()});await q5.waitForTimeout(700);
     const g=await q5.evaluate(()=>({n:plan().zones.length,stops:document.querySelectorAll('.mz-s').length,cur:document.querySelectorAll('.mz-s[aria-current="step"]').length,cards:document.querySelectorAll('#mzCard').length,prim:document.querySelectorAll('#mzCard .mz-act .btn.primary').length,
