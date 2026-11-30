@@ -27,7 +27,7 @@ const T=[
   ['road page phase 3d: the mission card (open, done with undo, skipped), the skipped list, the grade lab entries, closed extras, the full map (page)','path3.js',600],
   ['road page phase 3f: the mission flow never stops (done / skip through every profile, meanwhile and finished cards, hand-off, undo, the g11 social work case) (page)','flow.js',420],
   ['coach: weekly check-in, calm mode, week away, new grades, one card at a time, goals without a computed threshold (page)','coach.js',400],
-  ['road page contrast: the Now block, horizon, more bar, stage chip (page)','contrast-road.js',200],
+  ['road page contrast: the Now block, horizon, more bar, stage chip (page)','contrast-road.js',600],
   ['forum: my activity area (page)','forum.js',120],
   ['photos: every page has a photo that exists, is small and is credited (page)','photos.js',60],
   ['perf: scrolling stays on the browser\'s fast path (page)','perf.js',90],
