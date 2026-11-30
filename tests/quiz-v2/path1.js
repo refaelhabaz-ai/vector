@@ -36,9 +36,10 @@ const PROFILES = {
     ok(map.tab === 'now' && map.n === road.n && map.dup === 0 && !map.pct, 'the map tab leads to the main screen, whose map is the only map (nothing repeated)');
     /* the goal card */
     await p.evaluate(() => { KP.view = 'hub'; render(); }); await p.waitForTimeout(800);
-    const card = await p.evaluate(() => { const c = document.querySelector('.kp-hc'); return c ? { ring: !!c.querySelector('.kp-ring,.kp-lane'), txt: c.innerText.replace(/\s+/g, ' '), btn: c.querySelector('.kp-hcm').getAttribute('aria-label') } : null; });
-    ok(card && !card.ring && /שלב \d מתוך \d/.test(card.txt) && !/\d+%/.test(card.txt), `the goal card has no ring and no percent: ${card && card.txt.slice(0, 120)}`);
-    ok(card && /הצעד הבא|הדרך הושלמה/.test(card.txt) && /(הסף|סף|דרכי קבלה|תנאי קבלה|ציונים|פער)/.test(card.txt), 'the goal card says where I stand against the threshold (or that there is no numeric threshold) and the next step');
+    const card = await p.evaluate(() => { const c = document.querySelector('.hb-row'); return c ? { ring: !!c.querySelector('.kp-ring,.kp-lane'), txt: c.innerText.replace(/\s+/g, ' '), btn: c.querySelector('.hb-open').getAttribute('aria-label') } : null; });
+    /* phase 3h: the home shows only where I am (one stage chip) and the one line of what is next; the numbers and thresholds live inside the path */
+    ok(card && !card.ring && !/\d+%/.test(card.txt), `the path row on the home has no ring and no percent: ${card && card.txt.slice(0, 120)}`);
+    ok(card && /(כיתה|שירות|הכנה|הרשמה|הלימודים)/.test(card.txt) && card.txt.split(' ').length > 6 && /^להמשיך במסלול/.test(card.btn), 'the path row says the stage and the next mission (or what we wait for), and opens the path');
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no sideways scroll');
     ok(errs.length === 0, 'no page errors ' + (errs[0] || ''));
     await cx.close();
