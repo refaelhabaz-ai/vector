@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-t1dP4Wk0pVTofIJGsPKsbuOUMAaHqujW7qeYpuIiBKw=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-A4iD+lAbcUfjP6LJWqHKPeh+YsE6tMBaw3GNN8gAP2g=' 'sha256-VTM3Q+dMuAiJhVyGZ/BBRRx5XL79Eyl4BybeKTRW+ik='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -5718,6 +5718,7 @@ html .mz-act .btn.primary:active{transform:scale(.98);box-shadow:0 6px 12px -8px
 .mz-acts{display:flex;flex-wrap:wrap;gap:8px}
 .mz-m.fin{background:linear-gradient(180deg,#F1FBF4,#fff 60%)}
 .mz-v.hop{animation:mzHop .8s var(--ease-out,ease)}
+.mz-ch{display:grid;gap:10px}.mz-ch .mz-sec{min-height:52px;font-size:var(--fs-3);justify-content:flex-start;padding-inline:18px}
 .mz-tip{width:max-content;padding:6px 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .mz-s.pop .mz-d{animation:mzPop .7s var(--ease-pop,cubic-bezier(.2,1.5,.4,1))}
@@ -12915,7 +12916,8 @@ const planKey=()=>{const P=pth();return JSON.stringify([P.active,P.d,P.i,P.auto,
    The road page shows my stage and the next one; "studies begin" stays hidden until an answer to my application exists (the step "answer", marked done). */
 const stageNo=(pl,zid)=>{const i=pl.zones.findIndex(z=>z.id===(zid||pl.cur));return {i:Math.max(0,i)+1,n:pl.zones.length}};
 const stageTxt=(pl,zid)=>{const g=stageNo(pl,zid);return `שלב ${g.i} מתוך ${g.n}`};
-const answered=pl=>{const a=pl.tasks.find(t=>t.id==='answer');return !!(a&&a.done)};
+const ansOut=()=>{const P=pth(),m=(P&&P.marks)||{};return m.ansN?'no':m.ansW?'wl':'yes'};
+const answered=pl=>{const a=pl.tasks.find(t=>t.id==='answer');return !!(a&&a.done)&&ansOut()==='yes'}; /* the stage "studies begin" opens only when the answer is "accepted" (an old save with just "answer" marked counts as accepted) */
 /* phase 3f: a step that depends on the real world is never the mission, it only waits: the answer to my application, a milestone ("accepted", "I arrived"), and a step whose official date is more than MZ_FAR days ahead.
    ("thr", the threshold step, is a milestone too, but it is the step that opens the grade lab, so it can still be the mission.) */
 const MZ_FAR=90;
@@ -13078,7 +13080,7 @@ function plan(){
      pct: steps done, plus part of the threshold step when I am close to the threshold */
   /* cur: where I am, by PROGRESS (not by the stage I said I am in): the first stage of my road that still has a step I can do now (not done, not marked by hand, not waiting for the world, not postponed).
      When no stage has one, the first stage that is not finished; when all are, the last. The map and the missions both read this one value. stated: the stage I said I am in (the start of the road). */
-  const ansDone=!!(T.find(t=>t.id==='answer')||{}).done,can=t=>!(t.done||mdDone(t.id))&&!mzWaits(t)&&!mzSnoozed(t.id),zv=zones.filter(z=>z.id!=='go'||ansDone);
+  const ansDone=!!(T.find(t=>t.id==='answer')||{}).done&&ansOut()==='yes',can=t=>!(t.done||mdDone(t.id))&&!mzWaits(t)&&!mzSnoozed(t.id),zv=zones.filter(z=>z.id!=='go'||ansDone);
   const cz=zv.find(z=>z.tasks.some(can))||zones.find(z=>!z.tasks.every(t=>t.done||mdDone(t.id)))||zones[zones.length-1];
   const v={X,zones,tasks:T,cur:cz.id,stated:seq[0],focus:(zones.find(z=>z.done<z.total)||zones[0]).id,next:nxt,done,total,part,pct:Math.min(100,Math.round(100*(done+part)/total)),stand:standing(X)};
   (PLC||(PLC={}))[PA]={key,v};return v}
@@ -13841,21 +13843,42 @@ function mzMW(pl){
   L.push({id:'mw:sch',mw:1,nm:1,z:cz,ic:'coin',t:'לבדוק מלגות והטבות',btn:'לראות מלגות והטבות',s:'מה אפשר לקבל, ומה כדאי להכין מראש. הפרטים המחייבים הם אצל הגוף שמעניק.',acts:[['data-go="sch"','למלגות והטבות']]});
   L.push({id:'mw:goals',mw:1,nm:1,z:cz,ic:'map',t:'להציץ ביעדים האחרים שלי',btn:'לכל היעדים שלי',s:'כל יעד הוא מסלול משלו. אפשר לבדוק איפה אני מול כל אחד.',acts:[['data-khub','לכל היעדים']]});
   return L}
-const mzAllT=pl=>pl.tasks.concat(mzMW(pl));
+const mzAllT=pl=>pl.tasks.concat(mzMW(pl),mzOutMW(pl));
 const mzFindT=(pl,id)=>mzAllT(pl).find(t=>t.id===id)||null;
 /* when did I postpone it: the day (older first); the one I postponed just now goes last, so skipping again moves on to the next one */
 const mzSkDay=id=>{const P=pth();return (P&&P.qs&&P.qs[mzKey(id)])||''};
 const mzOldest=L=>L.slice().sort((a,b)=>(mzSkDay(a.id)<mzSkDay(b.id)?-1:mzSkDay(a.id)>mzSkDay(b.id)?1:0)||((a.id===KP.mzLast?1:0)-(b.id===KP.mzLast?1:0)))[0];
-/* what we are really waiting for, said plainly (the first waiting step of the road, with its date when there is one) */
-function mzWaitInfo(pl){
-  const ans=answered(pl),L=pl.tasks.filter(t=>!mzDoneT(t)&&mzWaits(t)&&(t.z!=='go'||ans)).sort((a,b)=>(a.due?a.n:9e9)-(b.due?b.n:9e9));
-  const t=L[0];if(!t)return null;
-  const ln=t.id==='answer'?'מחכים לתשובה מהמוסד על ההרשמה':t.id==='acc'?'מחכים לתשובת הקבלה':t.id==='arrived'?'מחכים ליום הראשון':t.due?`הצעד הבא עם תאריך: ${t.t}`:`מחכים ל"${t.t}"`;
-  return {t,line:ln+(t.due?` (${dShort(t.due)}${dueFt(t)?', '+dueFt(t):''})`:'')}}
+/* what the road is waiting for, said plainly, and the one tap that says it happened. The first of: the answer to my application (three outcomes), the outcome when it is a waiting list or "not this time",
+   "accepted" (an old save), "I arrived", and a step with a date far ahead (only its date, nothing to report). Nobody but me can know, so the card only asks. */
+const mzOff=t=>ansOut()==='no'&&pth()&&pth().marks.answer&&(t.id==='acc'||t.z==='go'); /* after "not this time" the acceptance and the first-day stage do not apply */
+function mzWaitItem(pl){
+  const ans=answered(pl),a=pl.tasks.find(t=>t.id==='answer'),out=ansOut(),z=pl.cur;
+  const mk=(kind,t,line)=>({kind,t:{id:'wt:'+kind,wt:1,nm:1,z,ic:kind==='date'?'cal':kind==='arrived'?'flag':'chat',t:line,real:t},line,report:kind!=='date'});
+  if(a&&!a.done)return mk('answer',a,'מחכים לתשובה מהמוסד על ההרשמה');
+  if(a&&a.done&&out==='wl')return mk('wl',a,'ברשימת המתנה');
+  if(a&&a.done&&out==='no')return mk('no',a,'לא התקבלתי הפעם');
+  const acc=pl.tasks.find(t=>t.id==='acc'),arr=pl.tasks.find(t=>t.id==='arrived');
+  if(acc&&!mzDoneT(acc))return mk('acc',acc,'מחכים לתשובת הקבלה');
+  if(ans&&arr&&!mzDoneT(arr))return mk('arrived',arr,'מחכים ליום הראשון');
+  const d=pl.tasks.filter(t=>!mzDoneT(t)&&mzWaits(t)&&t.due&&!mzOff(t)&&(t.z!=='go'||ans)).sort((x,y)=>x.n-y.n)[0];
+  return d?mk('date',d,`הצעד הבא עם תאריך: ${d.t} (${dShort(d.due)}${dueFt(d)?', '+dueFt(d):''})`):null}
+const mzWaitInfo=pl=>mzWaitItem(pl);
+/* what I can do after a waiting list or "not this time": only paths that the answer step itself names (a waiting list, a similar program, improving and applying again) and features that already exist */
+function mzOutMW(pl){
+  const out=ansOut(),a=pl.tasks.find(t=>t.id==='answer'),z=pl.cur,hasB=pl.tasks.some(t=>t.id==='planB');
+  if(!a||!a.done||out==='yes')return [];
+  const L=[],P=pth(),add=(id,ic,t,btn,sd,acts)=>L.push({id:'mw:'+id,mw:1,out:1,nm:1,z,ic,t,btn,s:sd,acts});
+  if(out==='wl')add('wl','cal','לבדוק איך רשימת ההמתנה עובדת','לבדוק מול המוסד','כדאי לשאול את משרד הקבלה איך רשימת ההמתנה עובדת ומתי אפשר לצפות לעדכון. הם מי שקובעים.',[]);
+  if(P&&P.targets.length<MAXT)add('sim','compass','לבדוק מסלול דומה','להוסיף מסלול דומה','אותו תחום במוסד אחר, או תואר קרוב. כל היעדים נשארים, ואפשר להשוות.',[['data-kadd','להוסיף יעד']]);
+  add('imp','chart','לשפר ולהגיש מחדש','לפתוח את מעבדת הציונים','בודקים מה אפשר לשפר ואיפה זה עומד מול הסף. הספים משתנים משנה לשנה.',[['data-vxlab','לשחק עם הציונים']]);
+  if(hasB)add('pb','shield','לחשוב על תוכנית גיבוי','לבדוק תוכנית גיבוי','דרך נוספת שמתאימה לי, בלי לוותר על הראשונה.',[['data-stfocus="planB"','לתוכנית הגיבוי']]);
+  add('more','map','מה עוד אפשר?','לראות עוד אפשרויות','כיוונים נוספים שקרובים למה שבחרתי.',[['data-kbey','לעוד אפשרויות']]);
+  return L}
 function mzPick(pl,M){
-  const ans=answered(pl),vis=t=>t.mw||t.z!=='go'||ans;
-  /* a step I chose to open from a list (or a skipped one) is the mission now; the one that was shown stays pending and comes back after it */
-  const f=KP.mzFocus&&mzAllT(pl).find(t=>t.id===KP.mzFocus&&!mzDoneT(t)&&vis(t));if(f)return {t:f,why:'next'};
+  const ans=answered(pl),vis=t=>t.mw||t.wt||(t.z!=='go'||ans)&&!mzOff(t);
+  /* a step I chose to open from a list (or a skipped one, or the answer card to change my answer) is the mission now; the one that was shown stays pending and comes back after it */
+  if(KP.mzFocus==='wt:answer'){const w=mzWaitItem(pl),a=pl.tasks.find(t=>t.id==='answer');if(a)return {t:{id:'wt:answer',wt:1,nm:1,z:pl.cur,ic:'chat',t:'מה התשובה?',real:a},why:'wait',wait:w||{kind:'answer',line:''}}}
+  const f=KP.mzFocus&&mzAllT(pl).find(t=>t.id===KP.mzFocus&&!mzDoneT(t)&&vis(t));if(f)return {t:f,why:f.mw&&!f.out?'mw':'next',wait:f.mw?mzWaitItem(pl):null};
   const pool=pl.tasks.filter(t=>!mzDoneT(t)&&t.z===pl.cur&&vis(t)&&!mzWaits(t)),open=pool.filter(t=>!mzSnoozed(t.id)&&!KP.skip.has(t.id));
   if(open.length){
     const dl=open.filter(t=>t.due&&!t.approx&&t.n>=0&&t.n<=21).sort((a,b)=>a.n-b.n)[0];
@@ -13864,12 +13887,15 @@ function mzPick(pl,M){
     const nx=pl.next&&open.includes(pl.next)?pl.next:null;
     if(nx)return {t:nx,why:'next'};
     return {t:open.find(x=>!x.ms)||open[0],why:'next'}}
-  /* nothing in this stage can be done right now. Anything left for later in the road comes first (steps of the next stages), then what I postponed, then the meanwhile missions */
+  /* nothing in this stage can be done right now. Steps of later stages come first, then what I postponed, then what the road waits for (with its one tap), then the rest */
   const rest=pl.tasks.filter(t=>!mzDoneT(t)&&vis(t)&&!mzWaits(t)&&!KP.skip.has(t.id)),later=rest.filter(t=>!mzSnoozed(t.id));
   if(later.length)return {t:later[0],why:'next'};
-  const sn=rest.filter(t=>mzSnoozed(t.id)),w=mzWaitInfo(pl);
+  const sn=rest.filter(t=>mzSnoozed(t.id)),w=mzWaitItem(pl);
   if(sn.length){const o=mzOldest(sn.filter(t=>t.z===pl.cur).length?sn.filter(t=>t.z===pl.cur):sn);return {t:o,why:'back',wait:w}}
-  const left=pl.tasks.some(t=>!mzDoneT(t));
+  if(w&&(w.kind==='wl'||w.kind==='no')){const o=mzOutMW(pl).filter(t=>!mzDoneT(t)),oo=o.filter(t=>!mzSnoozed(t.id));
+    if(oo.length)return {t:oo[0],why:'out',wait:w};if(o.length)return {t:mzOldest(o),why:'back',wait:w}}
+  if(w)return {t:w.t,why:'wait',wait:w};
+  const left=pl.tasks.some(t=>!mzDoneT(t)&&!mzOff(t));
   if(!left)return {t:null,fin:true,why:''};
   const mw=mzMW(pl).filter(t=>!mzDoneT(t)),mo=mw.filter(t=>!mzSnoozed(t.id));
   if(mo.length)return {t:mo[0],why:'mw',wait:w};
@@ -13911,6 +13937,7 @@ const MZ_LINKS=new Set(['know','ext','openDay','docs','reg','answer','planB','sc
 const MZ_CHEER=['יופי, עוד צעד קטן!','כל הכבוד, ממשיכים!','אחלה, זה מתקדם!','עוד אחד מאחורינו!'];
 const mzFirst=(t,n)=>mzCut(String(t||'').split(/(?<=[.!?])\s+/).slice(0,2).join(' '),n||150);
 function mzReason(pl,t,pk,M){
+  if(pk.why==='out')return ansOut()==='wl'?'ברשימת המתנה. יש כמה כיוונים שאפשר להמשיך בהם.':'זו תשובה על הציון של היום, לא עליי. יש כמה דרכים קדימה.';
   if(pk.why==='mw')return `${pk.wait?esc(pk.wait.line)+'. ':''}בינתיים, משהו קטן שאפשר לעשות.`;
   if(pk.why==='back')return `${pk.wait&&t.mw?esc(pk.wait.line)+'. ':''}חוזרים לצעד שדילגת עליו. אפשר לדלג שוב.`;
   if(pk.why==='date'&&t.due)return `<b class="num">${esc(mzLeft(t.n))}</b>, עד ${esc(dShort(t.due))}${dueFt(t)?` · ${esc(dueFt(t))}`:''}.`;
@@ -13926,7 +13953,20 @@ function mzHelp(pl,t){
   else if(MZ_LINKS.has(t.id)&&u(I.site))L.push([`אתר ${mtShort(I)}`,u(I.site)]);
   return {p:t.s?mzFirst(t.s,170):'מסמנים כשמסיימים.',links:L}}
 const mzNoMark=b=>String(b||'').replace(/<button[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/button>/g,'').replace(/<button[^>]*data-kmark[^>]*>[\s\S]*?<\/button>/g,'').replace(/<button[^>]*data-kf(?:skip|next|sib)[^>]*>[\s\S]*?<\/button>/g,'');
+/* the waiting card: what we wait for, the one tap that says it happened (the answer opens in place with three plain choices), and something small to do meanwhile */
+function mzWaitInner(pl,t,pk,open){
+  const w=pk.wait||{kind:'answer',line:''},k=t.id==='wt:answer'&&w.kind!=='answer'?'change':w.kind,P=pth(),tgt=P&&P.targets.length<MAXT;
+  const ttl=k==='answer'?'מחכים לתשובה מהמוסד':k==='change'?'מה התשובה?':k==='wl'?'ברשימת המתנה':k==='no'?'לא התקבלתי הפעם':k==='acc'?'מחכים לתשובת הקבלה':k==='arrived'?'מחכים ליום הראשון':w.line;
+  const why=k==='answer'?gx('רק אתה יודע','רק את יודעת','רק את/ה יודע/ת')+' מתי היא מגיעה. בינתיים אפשר להמשיך בקצב שלך.':k==='change'?'המצב השתנה? בוחרים מה שמתאים עכשיו.':k==='wl'?'זה לא סופי. אפשר להמשיך בכמה כיוונים.':k==='no'?'זו תשובה על הציון של היום, לא עליי. יש כמה דרכים קדימה.':k==='acc'||k==='arrived'?'כשזה קורה, מסמנים כאן. עד אז אפשר להמשיך.':'אפשר להשתמש בזמן הזה למשהו קטן.';
+  const ch=open&&(k==='answer'||k==='change'||k==='wl'||k==='no')?`<div class="mz-open" id="mzOpen"><div class="mz-ch"><button type="button" class="mz-sec" data-kans="yes">התקבלתי</button><button type="button" class="mz-sec" data-kans="wl">ברשימת המתנה</button><button type="button" class="mz-sec" data-kans="no">לא התקבלתי הפעם</button></div></div>`:'';
+  const ask=(lbl,exp)=>exp?`<button type="button" class="btn primary" data-kmzopen="wt:answer" aria-expanded="${open}" aria-controls="mzOpen">${open?'סגירה':lbl}</button>`:'';
+  const main=k==='answer'||k==='change'?ask('קיבלתי תשובה',1):k==='arrived'?'<button type="button" class="btn primary" data-kans="arrived">הגעתי</button>':k==='acc'||k==='wl'?'<button type="button" class="btn primary" data-kans="yes">התקבלתי!</button>':k==='no'?(tgt?'<button type="button" class="btn primary" data-kadd>להוסיף מסלול דומה</button>':'<button type="button" class="btn primary" data-khub>לכל המסלולים שלי</button>'):'<button type="button" class="btn primary" data-vxlab>לשחק עם הציונים</button>';
+  const hasMW=mzMW(pl).some(x=>!mzDoneT(x)),sec2=k==='wl'||k==='no'?`<button type="button" class="mz-sec" data-kmzpick="wt:answer">${ki('chat')}<span>התשובה השתנתה</span></button>`:`<button type="button" class="mz-sec" data-go="sch">${ki('coin')}<span>מלגות והטבות</span></button>`;
+  const sec1=hasMW&&k!=='wl'&&k!=='no'?`<button type="button" class="mz-sec" data-kmw>${ki('star')}<span>משהו קטן בינתיים</span></button>`:`<button type="button" class="mz-sec" data-vxlab>${ki('chart')}<span>לשחק עם הציונים</span></button>`;
+  return `<div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki(k==='no'||k==='wl'?'compass':'cal')}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">${esc(ttl)}</h2><p class="mz-why">${why}</p></div></div>${ch}
+    <div class="mz-act">${main}<span class="mz-two">${sec1}${sec2}</span></div>`}
 function mzCardHTML(pl,t,pk,M,open){
+  if(t.wt)return mzWaitInner(pl,t,pk,open);
   const why=mzReason(pl,t,pk,M),h=open?mzHelp(pl,t):null,num=!!(h&&h.nums);
   let inner='';
   if(open){
@@ -13959,7 +13999,7 @@ function mzEndHTML(pl,pk){
     <div class="mz-act"><button type="button" class="btn primary" data-vxlab>לשחק עם הציונים</button><span class="mz-two">${addB}<button type="button" class="mz-sec" data-go="sch">${ki('coin')}<span>מלגות והטבות</span></button></span></div></div>`}
 function mzNowHTML(pl){
   const M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),t=pk.t,sk=mzSkipped(pl).filter(x=>!t||x.id!==t.id),chip=mzChipHTML(sk);
-  const undo=KP.mzUndo&&Date.now()<KP.mzUndo.until?`<div class="mz-undo" role="status"><span>סימנתי כבוצע.</span><button type="button" class="linkbtn" data-kmzundo>ביטול</button></div>`:'';
+  const undo=KP.mzUndo&&Date.now()<KP.mzUndo.until?`<div class="mz-undo" role="status"><span>${esc(KP.mzUndo.txt||'סימנתי כבוצע.')}</span><button type="button" class="linkbtn" data-kmzundo>ביטול</button></div>`:'';
   if(!t)return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו"><div class="mz-grid">${mzEndHTML(pl,pk)}${chip}</div>${undo}</section>`;
   const open=KP.mzOpen===t.id;
   return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו"><div class="mz-grid"><div class="mz-m${open?' open':''}" id="mzCard" data-mz="${esc(t.id)}" style="--zc:${zDark(t.z)};--zt:${(ZTH[t.z]||ZTH.g10).bg}">${mzCardHTML(pl,t,pk,M,open)}</div>${chip}</div>${undo}</section>`}
@@ -13985,7 +14025,7 @@ function mzMapHTML(pl){
 /* "the next steps": what is left in this stage and the next, and everything that waits for the world or for a date far ahead (with its date), so a waiting step is never lost */
 function mzUpTasks(pl,cur){
   const vis=new Set(visZones(pl).map(z=>z.id)),ans=answered(pl);
-  return pl.tasks.filter(x=>!mzDoneT(x)&&x.id!==cur&&(x.z!=='go'||ans)&&(vis.has(x.z)||mzWaits(x))).sort((a,b)=>(mzWaits(a)?1:0)-(mzWaits(b)?1:0)).slice(0,14)}
+  return pl.tasks.filter(x=>!mzDoneT(x)&&x.id!==cur&&!mzOff(x)&&(x.z!=='go'||ans)&&(vis.has(x.z)||mzWaits(x))).sort((a,b)=>(mzWaits(a)?1:0)-(mzWaits(b)?1:0)).slice(0,14)}
 function mzBottomHTML(pl){
   const hs=/^g1[012]$/.test(pl.X.stg),M0=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M0).t||{}).id;
   const up=mzUpTasks(pl,cur),dn=pl.tasks.filter(mzDoneT);
@@ -14022,12 +14062,30 @@ function mzComplete(id,data){
   if(fin&&!RM())setTimeout(()=>{KP.mzStage=''},1500)}
 function mzUndo(){
   const u=KP.mzUndo,P=pth();if(!u||!P)return;
+  if(u.snap){Object.keys(u.snap).forEach(k=>setMark(k,u.snap[k]||0));pthSave();PLC=null;KP.mzUndo=null;KP.mzStage='';KP.mzFocus='';KP.mzOpen='';mzRefresh({focus:true});return}
   delete P.md[u.id];if(u.mark)setMark(u.id,0);pthSave();PLC=null;KP.mzUndo=null;KP.mzStage='';KP.mzFocus=u.id;
   mzRefresh({focus:true})}
 function mzSkip(id){
   const P=pth();if(!P)return;
   P.qs[mzKey(id)]=todayISO();KP.mzLast=id;pthSave();PLC=null;KP.fid='';KP.mzFocus='';KP.mzOpen='';KP.mzSkOpen=false;KP.mzUndo=null;
   mzRefresh({focus:true})}
+/* the answer to my application, said by me: accepted (the stage "studies begin" opens), a waiting list, or "not this time"; or "I arrived". Two small marks per goal, undo for 6 seconds. */
+function mzAnswer(k){
+  const P=pth(),pl=plan();if(!P||!pl)return;
+  const K=['answer','acc','arrived','ansW','ansN'],snap={};K.forEach(x=>{snap[x]=P.marks[x]||0});const now=Date.now(),cur0=pl.cur;
+  if(k==='arrived')setMark('arrived',now);
+  else{setMark('answer',now);setMark('ansW',k==='wl'?now:0);setMark('ansN',k==='no'?now:0);setMark('acc',k==='yes'?now:0)}
+  logAct();pthSave();PLC=null;KP.mzFocus='';KP.mzOpen='';KP.mzSkOpen=false;
+  KP.mzUndo={snap,until:Date.now()+6000,txt:k==='yes'?'סימנתי: התקבלתי.':k==='wl'?'סימנתי: ברשימת המתנה.':k==='no'?'סימנתי: לא התקבלתי הפעם.':'סימנתי: הגעתי.'};
+  const pl1=plan(),moved=pl1.cur!==cur0;KP.mzStage=moved?cur0:'';
+  mzRefresh({focus:true,undoTimer:true,hop:moved||k==='yes'});
+  if(!RM()&&!coachCalm(P)&&(k==='yes'||k==='arrived')){celebrate($('#mzNow'),70);safe(()=>vfCheer(k==='yes'?'מזל טוב! ממשיכים ללימודים':'הגעת! כל הכבוד'))}
+  if(moved&&!RM())setTimeout(()=>{KP.mzStage=''},1500)}
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('[data-kans],[data-kmw],[data-kbey]');if(!a)return;const d=a.dataset;
+  if(d.kans!==undefined){mzAnswer(d.kans);return}
+  if(d.kmw!==undefined){const pl=plan(),x=pl&&mzMW(pl).filter(t=>!mzDoneT(t)).sort((p,q)=>(mzSnoozed(p.id)?1:0)-(mzSnoozed(q.id)?1:0))[0];if(x){KP.mzFocus=x.id;KP.mzOpen=x.id;mzRefresh({focus:true})}return}
+  if(d.kbey!==undefined){const b=$('#mzAccBey');if(b){b.open=true;b.scrollIntoView({block:'center',behavior:RM()?'instant':'smooth'})}else{const k=$('[data-kadd]');if(k)k.click()}}});
 function mzSaveNums(){
   const b=parseFloat(($('#mzB')||{}).value),p=Math.round(+(($('#mzP')||{}).value)),est=!!($('#mzE')||{}).checked,hb=b>=55&&b<=100,hp=p>=200&&p<=800;
   if(!hb&&!hp){toast('כותבים ממוצע בין 55 ל-100 או פסיכומטרי בין 200 ל-800, או לוחצים "סיימתי"');return}
