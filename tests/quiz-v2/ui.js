@@ -31,7 +31,7 @@ async function drive(browser,width,name,sex){
   await p.waitForTimeout(300);await shot('res');
   const R=await p.evaluate(()=>({n:VQU.answers.length,order:VQU.answers.map(a=>a.q),dirs:[...document.querySelectorAll('.rs-c h3')].map(b=>b.textContent),h1:document.querySelector('#vqH').textContent,saved:JSON.parse(localStorage.getItem('kivun3.dir2')||'null'),sw:document.documentElement.scrollWidth<=innerWidth+1,text:document.body.innerText}));
   console.log(`${label}: ${R.n} questions · ${R.h1} · ${R.dirs.join(' / ')}`);
-  ok(R.n>=10&&R.n<=14,label+': between 10 and 14 questions expected, got '+R.n);ok(R.sw,label+': horizontal scroll on the results');
+  ok(R.n>=14&&R.n<=20,label+': between 14 and 20 questions expected, got '+R.n);ok(R.sw,label+': horizontal scroll on the results');
   ok(R.saved&&R.saved.v===2&&R.saved.answers.length===R.n&&R.saved.done&&R.saved.ts,label+': dir2 was not saved as {v,answers,ctx,done,ts}');
   ok(R.dirs.length>=3,label+': degree and profession suggestions expected');
   if(sex)ok(!/[א-ת]+\/[א-ת]+/.test(R.text.replace(/\n[^\n]*(מתמטיקה\/פיזיקה)[^\n]*/g,'')),label+': a double form is left in the text for a known gender');
@@ -64,7 +64,7 @@ async function drive(browser,width,name,sex){
   await q.goto(URL);await q.evaluate(()=>{localStorage.setItem('kivun3.seenProf','true')});await q.goto(URL+'#dir');await q.reload();await q.waitForTimeout(600);
   await q.click('[data-vqstart]');
   q.setDefaultTimeout(5000);
-  const answerFirst=async()=>{const k=await q.evaluate(()=>{const x=VQE.Q[VQU.cur.id];return x.maxPick>1?x.maxPick:1});const bts=await q.$$('[data-vqo]');for(let i=0;i<k&&i<bts.length;i++)await bts[i].click();const n=await q.$('[data-vqnext]');if(n&&!(await n.isDisabled()))await n.click();await q.waitForTimeout(330)};
+  const answerFirst=async()=>{const k=await q.evaluate(()=>{const x=VQE.Q[VQU.cur.id];return x.maxPick>1?Math.min(x.maxPick,x.fmt==='multi'||x.fmt==='chips'?x.maxPick:2):1});const bts=await q.$$('[data-vqo]');for(let i=0;i<k&&i<bts.length;i++)await bts[i].click();const n=await q.$('[data-vqnext]');if(n&&!(await n.isDisabled()))await n.click();await q.waitForTimeout(330)};
   for(let g=0;g<40;g++){const m=await q.evaluate(()=>VQU.mode);if(m==='res')break;if(m==='trans'){await q.click('[data-vqcont]');continue}
     if(m==='day'){await q.click('[data-vqdaycard]');await q.click('[data-vqnext]');continue}
     await answerFirst()}
