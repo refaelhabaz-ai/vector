@@ -70,7 +70,7 @@ async function open(b, w, n, qdone) {
   ok(A2.n === 1 && A2.act !== act && A2.has, 'deleting the open path moves to the one that is left');
   /* the last one: a friendly empty state */
   const lastId = A2.act; await p.click(`.hb-row[data-id="${lastId}"] .hb-del`); await p.waitForTimeout(300); await p.click('[data-hbdelok]'); await p.waitForTimeout(700);
-  const E = await p.evaluate(() => ({ e: !!document.querySelector('.hb-empty'), btn: (document.querySelector('.hb-empty .btn.primary') || {}).textContent, vec: !!document.querySelector('.hb-empty .mz-fv svg'), n: pth() ? pth().targets.length : 0, q: !!VQU.done }));
+  const E = await p.evaluate(() => ({ e: !!document.querySelector('.hb-empty'), btn: (document.querySelector('.hb-empty .btn.primary') || {}).textContent, vec: !!document.querySelector('.hb-hero .mz-vec svg'), n: pth() ? pth().targets.length : 0, q: !!VQU.done }));
   ok(E.e && E.btn === 'לבחור יעד' && E.vec && E.n === 0 && E.q, 'deleting the last path shows the empty state with Vecti and "לבחור יעד"; the questionnaire stays');
   await p.click('.hb-empty [data-kadd]'); await p.waitForTimeout(600);
   ok(await p.evaluate(() => KP.wiz.active), '"לבחור יעד" starts choosing a goal');
