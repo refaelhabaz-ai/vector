@@ -53,8 +53,8 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     /* done, undo */
     const t0 = await title(p);
     await p.click('#mzCard [data-kmzdone]'); await p.waitForTimeout(500);
-    const d = await p.evaluate(t => ({ now: (document.querySelector('#mzCard .mz-t') || {}).textContent, undo: !!document.querySelector('.mz-undo [data-kmzundo]'), inList: document.getElementById('mzDoneL').textContent.includes(t), open: !!document.getElementById('mzOpen'), md: Object.keys(pth().md || {}).length }), t0);
-    ok(d.now !== t0 && d.undo && d.inList && !d.open && d.md >= 1, `"done" moves to the next mission (${(d.now || '').slice(0, 24)}), shows an undo, and the item is under "what I did"`);
+    const d = await p.evaluate(t => ({ now: (document.querySelector('#mzCard .mz-t') || {}).textContent, undo: !!document.querySelector('.mz-undo [data-kmzundo]'), open: !!document.getElementById('mzOpen'), md: Object.keys(pth().md || {}).length }), t0);
+    ok(d.now !== t0 && d.undo && !d.open && d.md >= 1, `"done" moves to the next mission (${(d.now || '').slice(0, 24)}) and shows an undo`);
     await p.click('[data-kmzundo]'); await p.waitForTimeout(400);
     ok(await title(p) === t0 && await p.evaluate(() => !document.querySelector('.mz-undo')), 'undo brings the mission back');
     /* skip, the skipped list */
@@ -80,10 +80,8 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     /* the old map tab */
     await p.evaluate(() => gotoTab('map')); await p.waitForTimeout(400);
     ok(await p.evaluate(() => KP.tab === 'now' && !!document.getElementById('mzMap') && document.querySelectorAll('.mz-s').length === plan().zones.length), 'the old map tab leads to the main screen, whose map is the one map');
-    /* the bottom rows: one at a time, not remembered */
-    await p.evaluate(() => { document.getElementById('mzAccDone').open = true; }); await p.waitForTimeout(150);
-    await p.evaluate(() => { document.getElementById('mzAccNext').open = true; }); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => [...document.querySelectorAll('.mz-acc')].filter(x => x.open).map(x => x.id).join() === 'mzAccNext'), 'the bottom rows open one at a time');
+    /* phase 4: "next steps" and "what I did" are gone; the calendar card is in their place */
+    ok(await p.evaluate(() => !document.getElementById('mzAccNext') && !document.getElementById('mzAccDone') && !/הצעדים הבאים|מה כבר עשיתי/.test(document.getElementById('mzBot').innerText) && !!document.getElementById('mzCal')), 'the rows "next steps" and "what I already did" are removed, and the calendar card is on the page');
     await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { KP.first = false; KP.view = 'road'; KP.tab = 'now'; render(); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => [...document.querySelectorAll('.mz-acc')].every(x => !x.open) && !document.getElementById('mzOpen') && document.getElementById('mzSkL') ? document.getElementById('mzSkL').hidden : true), 'on the next visit everything is closed again (nothing is remembered open)');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));

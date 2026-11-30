@@ -98,12 +98,12 @@ async function open(b, w, n, qdone) {
   await p.evaluate(() => { const P = pth(); removeTarget(P.targets[0].id); KP.view = 'hub'; render(); }); await p.waitForTimeout(400);
   ok(await p.evaluate(() => !!document.querySelector('.hb-add[data-kadd]')), 'below the maximum the add button is back');
   await cx.close();
-  /* 1280: two columns, no sideways scroll; 360 and 390: no sideways scroll; AA */
+  /* 1280: one centered column, no sideways scroll; 360 and 390: no sideways scroll; AA */
   for (const [n, q] of [[1, false], [3, true]]) for (const w of [360, 390, 1280]) {
     ({ cx, p } = await open(b, w, n, q));
-    const L = await p.evaluate(() => { const a = document.querySelector('.hb-a').getBoundingClientRect(), c = document.querySelector('.hb-b').getBoundingClientRect(); return { two: Math.abs(a.left - c.left) > 300 && Math.abs(a.top - c.top) < 120, sw: document.documentElement.scrollWidth <= innerWidth + 1, clip: [...document.querySelectorAll('.hb-page *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).length }; });
+    const L = await p.evaluate(() => { const a = document.querySelector('.hb-a').getBoundingClientRect(), c = document.querySelector('.hb-b').getBoundingClientRect(); return { two: Math.abs(a.left - c.left) < 4 && a.top > c.top, centered: Math.abs((document.querySelector('.hb-page').getBoundingClientRect().left + document.querySelector('.hb-page').getBoundingClientRect().right) / 2 - innerWidth / 2) < 3 && document.querySelector('footer').getBoundingClientRect().top >= innerHeight - 2, sw: document.documentElement.scrollWidth <= innerWidth + 1, clip: [...document.querySelectorAll('.hb-page *')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); }).length }; });
     ok(L.sw && L.clip === 0, `${n} path(s), questionnaire ${q ? 'done' : 'new'} @${w}: nothing overflows the screen`);
-    if (w === 1280) ok(L.two, `@1280 the paths and the questionnaire sit in two columns`);
+    if (w === 1280) ok(L.two && L.centered, `@1280 phase 4: one centered column (paths, then the questionnaire), and the white footer starts below the first screen`);
     if (w !== 360) {
       await p.addStyleTag({ content: '*{transition:none!important;animation:none!important}.vb,.vb-tip,.a11y-fab,.to-top,#toast{display:none!important}' });
       const Hh = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: w, height: Math.min(6000, Hh) }); await p.waitForTimeout(300);

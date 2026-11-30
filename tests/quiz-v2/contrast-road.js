@@ -27,7 +27,7 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
         if (m === 'waiting-list') mzAnswer('wl'); if (m === 'not-this-time') mzAnswer('no'); if (m === 'answer-open') { KP.mzOpen = 'wt:answer'; }
         KP.mzUndo = null; mzRefresh(); document.querySelectorAll('.burst').forEach(e => e.remove()); }, more);
       if (more === 'lab') await p.evaluate(() => vxLab(true));
-      if (more === 'beyond') await p.evaluate(() => { const d = document.getElementById('mzAccBey') || document.getElementById('mzAccNext'); d.open = true; });
+      if (more === 'beyond') await p.evaluate(() => { const d = document.getElementById('mzAccBey'); if (d) d.open = true; });
       await p.waitForTimeout(400);
       await p.addStyleTag({ content: '*{transition:none!important;animation:none!important}.vb,.vb-tip,.a11y-fab,.to-top,#toast{display:none!important}' });
       const H = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: w, height: Math.min(6000, H) }); await p.waitForTimeout(300);
