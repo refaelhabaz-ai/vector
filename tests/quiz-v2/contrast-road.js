@@ -9,7 +9,7 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
 (async () => {
   const b = await chromium.launch();
   for (const [name, P] of [['grades 92 / 640', { prof: { bag: 'full', psy: 'has', heb: 'he', reg: 'c', stage: 'g12' }, sc: { b: 92, p: 640 } }], ['no grades', { prof: { bag: 'full', psy: 'plan', heb: 'he', reg: 'c', stage: 'g12' }, sc: null }]])
-    for (const w of [390, 1280]) for (const more of ['closed', 'open', 'skipped', 'lab', 'beyond', 'meanwhile', 'calm', 'finished']) {
+    for (const w of [390, 1280]) for (const more of ['closed', 'open', 'skipped', 'lab', 'beyond', 'meanwhile', 'calm', 'finished', 'waiting', 'answer-open', 'waiting-list', 'not-this-time']) {
       const cx = await b.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 }), p = await cx.newPage();
       await p.addInitScript(([P]) => { try { localStorage.setItem('kivun3.jrn', '{"p":1}'); localStorage.setItem('kivun3.seenProf', 'true'); localStorage.setItem('kivun3.jnTip', '1'); localStorage.setItem('kivun3.prof', JSON.stringify(P.prof)); if (P.sc) localStorage.setItem('kivun3.scores', JSON.stringify(P.sc)); } catch (e) {} }, [P]);
       await p.goto(URL); await p.waitForTimeout(600);
@@ -22,6 +22,10 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
         for (let i = 0; i < 90; i++) { const pl = plan(), pk = mzPick(pl, mtModel(pl)); if (m === 'finished') break; if (!pk.t || (m === 'meanwhile' && pk.why === 'mw')) break; mzComplete(pk.t.id); }
         if (m === 'finished') { const P = pth(); plan().tasks.forEach(t => { P.md[t.id] = todayISO(); }); pthSave(); PLC = null; }
         KP.mzUndo = null; mzRefresh(); document.querySelectorAll('.burst').forEach(e => e.remove()); }, more); /* the confetti of the completions is not part of the screen */
+      if (more === 'waiting' || more === 'answer-open' || more === 'waiting-list' || more === 'not-this-time') await p.evaluate(m => {
+        for (let i = 0; i < 90; i++) { const pl = plan(), pk = mzPick(pl, mtModel(pl)); if (!pk.t || pk.t.wt || pk.t.mw) break; mzComplete(pk.t.id); }
+        if (m === 'waiting-list') mzAnswer('wl'); if (m === 'not-this-time') mzAnswer('no'); if (m === 'answer-open') { KP.mzOpen = 'wt:answer'; }
+        KP.mzUndo = null; mzRefresh(); document.querySelectorAll('.burst').forEach(e => e.remove()); }, more);
       if (more === 'lab') await p.evaluate(() => vxLab(true));
       if (more === 'beyond') await p.evaluate(() => { const d = document.getElementById('mzAccBey') || document.getElementById('mzAccNext'); d.open = true; });
       await p.waitForTimeout(400);
