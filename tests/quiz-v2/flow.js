@@ -79,6 +79,35 @@ const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await 
     ok(k >= 8 || seen.size >= 3, 'skipping goes on through several missions before it comes back');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || '')); await cx.close();
   }
+  /* the answer to my application: the waiting card has the one tap; each outcome leads somewhere; undo restores the waiting card */
+  for (const name of ['g12 (computer science, Hebrew University, grades)', 'g11 (social work, Hebrew University)', 'service', 'after service, no certificate']) for (const out of ['yes', 'wl', 'no']) {
+    console.log(`== answer "${out}": ${name}`);
+    const o = await open(b, 390, PROFILES[name]), p = o.p;
+    await p.evaluate(() => { for (let i = 0; i < 80; i++) { const pl = plan(), pk = mzPick(pl, mtModel(pl)); if (!pk.t || pk.t.wt || pk.t.mw) break; mzComplete(pk.t.id); } KP.mzUndo = null; mzRefresh(); });
+    let s0 = await state(p);
+    ok(s0.id === 'wt:answer' && await p.locator('#mzCard [data-kmzopen="wt:answer"]').count() === 1, `waiting for the answer: the card has "${(await p.locator('#mzCard [data-kmzopen]').first().innerText()).trim()}" (${s0.id})`);
+    await p.click('#mzCard [data-kmzopen="wt:answer"]'); await p.waitForTimeout(150);
+    ok(await p.locator('#mzCard [data-kans]').count() === 3, 'opened in place: three plain choices');
+    await p.click(`#mzCard [data-kans="${out}"]`); await p.waitForTimeout(250);
+    const s1 = await p.evaluate(() => { const pl = plan(), pk = mzPick(pl, mtModel(pl)), st = document.querySelector('.mz-s.cur .mz-sb'), c = document.getElementById('mzCard'); return { cur: pl.cur, z: pk.t && pk.t.z, id: pk.t ? pk.t.id : '', why: pk.why, stop: st ? st.dataset.kmzstop : '', acts: c ? c.querySelectorAll('button,a[href]').length : 0, mission: !!document.querySelector('#mzCard [data-kmzdone]'), undo: !!document.querySelector('[data-kmzundo]'), ans: answered(pl), goVis: pl.tasks.filter(t => t.z === 'go').some(t => mzUpTasks(pl, '').includes(t)), chg: !!document.querySelector('#mzCard [data-kmzpick="wt:answer"],#mzCard [data-kans]'), accUp: mzUpTasks(pl, '').some(t => t.id === 'acc') }; });
+    if (out === 'yes') ok(s1.cur === 'go' && s1.z === 'go' && s1.stop === 'go' && s1.ans && s1.mission, `accepted: the first-day stage opens by itself (cur ${s1.cur}, mission ${s1.id}, map ${s1.stop})`);
+    else ok(!s1.ans && s1.z !== 'go' && s1.acts >= 1 && (s1.mission || s1.chg), `${out === 'wl' ? 'waiting list' : 'not this time'}: missions or actions, the first-day stage stays hidden (${s1.id}, ${s1.why}, ${s1.acts} actions)`);
+    if (out === 'no') ok(!s1.accUp, '"not this time": the acceptance step is not listed');
+    ok(s1.undo, 'undo is offered');
+    await p.click('[data-kmzundo]'); await p.waitForTimeout(250);
+    const s2 = await state(p); ok(s2.id === 'wt:answer' && s2.cur === s0.cur, 'undo restores the waiting card');
+    if (out !== 'yes') {
+      /* the way back: from the outcome the answer can be changed, and "accepted" opens the first-day stage */
+      await p.click('#mzCard [data-kmzopen="wt:answer"]'); await p.waitForTimeout(100); await p.click(`#mzCard [data-kans="${out}"]`); await p.waitForTimeout(250);
+      const s3 = await state(p); let ch = await p.locator('#mzCard [data-kmzpick="wt:answer"],#mzCard [data-kans="yes"]').count();
+      if (!ch && s3.done) { /* an outcome mission: its card carries the way to change the answer */ ch = await p.locator('#mzCard [data-kmzpick="wt:answer"]').count(); }
+      ok(ch >= 1 || s3.acts >= 1, 'the answer can be changed later');
+      await p.evaluate(() => { KP.mzFocus = 'wt:answer'; KP.mzOpen = 'wt:answer'; mzRefresh(); }); await p.waitForTimeout(100);
+      await p.click('#mzCard [data-kans="yes"]'); await p.waitForTimeout(250);
+      const s4 = await state(p); ok(s4.cur === 'go' && s4.z === 'go', 'changing the answer to accepted opens the first-day stage');
+    }
+    ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || '')); await o.cx.close();
+  }
   /* the reproduced case: 11th grade, social work: after g11 and g12 the next mission is from the service stage and the map agrees */
   console.log('== regression: g11, social work, Hebrew University');
   let { cx, p } = await open(b, 390, PROFILES['g11 (social work, Hebrew University)']);
