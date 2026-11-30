@@ -128,10 +128,10 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     await p.click('.vx-sh-x'); await p.waitForTimeout(250);
     /* "done" with empty fields: nothing is invented, the mission does not come straight back */
     await p.click('#mzCard [data-kmzdone]'); await p.waitForTimeout(400);
-    const e = await p.evaluate(() => ({ sc: S.sc, real: plan().X.real, id: (mzPick(plan(), null).t || {}).id, md: !!pth().md.numbers, gap: plan().X.gap }));
+    const e = await p.evaluate(() => ({ sc: S.sc, real: plan().X.real, id: (mzPick(plan(), null).t || {}).id, md: !!pth().md[mdk('numbers')], gap: plan().X.gap }));
     ok(!e.sc && e.real === false && e.gap == null && e.md && e.id !== 'numbers', 'done with empty fields: no number is created, the gap stays unavailable, and the mission is not proposed again');
     await redraw(p); ok(await p.evaluate(() => (mzPick(plan(), null).t || {}).id !== 'numbers'), 'also after a new visit (it stays quiet for ' + 30 + ' days)');
-    await p.evaluate(() => { pth().md.numbers = isoOf(...(d => [d.getFullYear(), d.getMonth() + 1, d.getDate()])(new Date(Date.now() - 31 * 864e5))); pthSave(); PLC = null; });
+    await p.evaluate(() => { pth().md[mdk('numbers')] = isoOf(...(d => [d.getFullYear(), d.getMonth() + 1, d.getDate()])(new Date(Date.now() - 31 * 864e5))); pthSave(); PLC = null; });
     ok(await p.evaluate(() => (mzPick(plan(), null).t || {}).id === 'numbers'), 'after 30 days with the data still missing, it can come back');
     /* real numbers complete it */
     await p.evaluate(() => { KP.mzFocus = 'numbers'; KP.mzOpen = 'numbers'; mzRefresh(); });
