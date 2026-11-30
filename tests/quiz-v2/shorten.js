@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Phase 2 of the journey: a shorter questionnaire that gives the same answer as the long one.
+/* Phase 2 of the journey, tuned in phase 4 for precision over speed (about 18 questions, every question takes several answers, a mirror step before the three days).
    Two copies of the engine run on the same 1,200 simulated users (100 per world, 15% noise, the owner's answer model from run.js). One copy has the parameters of the long
    questionnaire (LEGACY, the numbers of the document), the other the parameters in index.html. Every simulated answer depends only on the user and the question, so a user gives the
    same answer to the same question in both copies and the two runs differ only in which questions were asked and when the engine stopped.
@@ -18,10 +18,11 @@ function runUser(c,w,u,noise){
     const pool=opts.slice(),out=[];while(out.length<k&&pool.length){const ws=pool.map(o=>Math.pow(0.3+(o.aff[w]||0),1.6)),tot=ws.reduce((a,b)=>a+b,0);let x=r()*tot,i=0;while(i<pool.length-1&&x>ws[i]){x-=ws[i];i++}out.push(pool.splice(i,1)[0].id)}return out};
   return VQE.run((q,nx)=>{
     if(q.id==='DAY')return {picks:['DAY_pick'],occ:null};
+    if(q.id==='M')return {picks:nx.shown.includes(w)?['M_'+w]:['M_none'],shown:nx.shown};
     const r=R(q);
     if(q.id==='G'){return {picks:[nx.w===w?(r()<.6?'G_1':'G_2'):(r()<.7?'G_4':'G_3')]}}
     if(q.id==='HB'){return {picks:[nx.w===w?(r()<.6?'HB_1':'HB_2'):(r()<.5?'HB_3':'HB_2')]}}
-    const k=Math.min(q.maxPick,q.fmt==='chips'?1:q.maxPick);return {picks:draw(q,k)}},{profile:{}})}
+    let k=Math.min(q.maxPick,q.fmt==='chips'?1:q.maxPick);if(q.phase!=='practical'&&q.maxPick>2){const x=r();k=x<.5?1:x<.85?2:3}return {picks:draw(q,k)}},{profile:{}})}
 function compare(perWorld,noise){
   const L=build(true),S=build(false),out={n:0,qL:0,qS:0,maxS:0,minS:0,top1S:0,top3S:0,top1L:0,top3L:0,agree1:0,jac:0,dist:{}};out.minS=99;
   for(const w of S.VQE.W)for(let u=0;u<perWorld;u++){
@@ -38,8 +39,8 @@ console.log(`  long run : ${(r.qL/n).toFixed(1)} questions on average · right w
 console.log(`  short run: ${(r.qS/n).toFixed(1)} questions on average (min ${r.minS}, max ${r.maxS}) · right world first ${pc(r.top1S,n)} · in the top 3 ${pc(r.top3S,n)}`);
 console.log(`  the two runs agree on the top world for ${pc(r.agree1,n)}; the top three share ${(100*r.jac/n).toFixed(1)}% of their worlds`);
 console.log('  length of the short run: '+Object.keys(r.dist).sort((a,b)=>a-b).map(k=>`${k}:${r.dist[k]}`).join(' '));
-ok(r.qS/n<=14,'the short run needs 14 questions or fewer on average (with the last one)');
-ok(r.maxS<=14,'no run is longer than 14');
+ok(r.qS/n<=19,'the run needs 19 questions or fewer on average (the mirror and the three work days included)');
+ok(r.maxS<=20,'no run is longer than 20');
 ok(r.top1S/n>=.94,'the right world is first for 94% or more');
 ok(r.top3S/n>=.985,'the right world is in the top 3 for 98.5% or more');
 ok(r.agree1/n>=.94,'the short run and the long run agree on the top world for 94% or more');

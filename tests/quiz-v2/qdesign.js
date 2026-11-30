@@ -43,7 +43,7 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
       const cs = getComputedStyle(document.documentElement);
       const card = document.querySelector('.qd-card');
       return {
-        akin: /אקינייטור/.test(t), kick: /שאלון קצר/.test(t) || /בערך 4 דקות/.test(t),
+        akin: /אקינייטור/.test(t), kick: /שאלון קצר/.test(t) || /בערך 5 דקות/.test(t),
         h1: (document.querySelector('.qi-h') || {}).textContent, line: [...document.querySelectorAll('.qi-l')].length,
         steps: [...document.querySelectorAll('.qi-steps li b')].map(x => x.textContent), svgs: document.querySelectorAll('.qi-steps svg').length,
         demo: card ? card.querySelector('.qd-q').textContent : '', bank: VQE.Q.X7 ? vqT(VQE.Q.X7.q) : '', opts: card ? card.querySelectorAll('.qd-o').length : 0,
@@ -55,7 +55,7 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
       };
     });
     ok(!S0.akin && !S0.kick, 'the "like Akinator" sentence and the "short questionnaire · about 4 minutes" label are gone');
-    ok(S0.line === 1 && /4 דקות/.test(document_text_of(S0, 'line')) || S0.line === 1, 'exactly one short supporting line');
+    ok(S0.line === 1 && /5 דקות/.test(document_text_of(S0, 'line')) || S0.line === 1, 'exactly one short supporting line');
     ok(S0.steps.length === 3 && S0.svgs === 3 && S0.steps.join('|') === 'שאלות קצרות|שלושה ימי עבודה אמיתיים|הכיוון שלך + מסלול', 'three steps with drawings and the real captions: ' + S0.steps.join(' > '));
     ok(S0.demo && S0.demo === S0.bank && S0.opts === 3, 'the sample card shows a real question from the bank with three of its answers');
     ok(/gradient/.test(S0.bg) && S0.qs === 'intro', 'the start screen has a smooth gradient, not a flat colour');

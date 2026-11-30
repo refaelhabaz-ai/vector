@@ -16,7 +16,7 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     await p.goto(URL);await p.evaluate(s=>{localStorage.setItem('kivun3.seenProf','true');localStorage.setItem('kivun3.prof',JSON.stringify({bag:'full',psy:'plan',heb:'he',sex:s,reg:'c'}))},sex);
     await p.goto(URL+'#dir');await p.reload();await p.waitForTimeout(600);p.errs=errs;
     /* a saved run that stops right before the last screen (the day in the life) */
-    await p.evaluate(P=>{const st=VQE.init({}),ans=[];for(const s of P.steps.slice(0,-1)){const a={q:s.q,picks:s.picks};if(s.q==='G'||s.q==='HB')a.w=VQE.rank(st.p)[0];VQE.apply(st,a);ans.push(a)}localStorage.setItem('kivun3.dir2',JSON.stringify({v:2,answers:ans,ts:Date.now()}))},personas.noa);
+    await p.evaluate(P=>{const st=VQE.init({}),ans=[];for(const s of P.steps.slice(0,-1)){const a={q:s.q,picks:s.picks};if(s.q==='G'||s.q==='HB')a.w=VQE.rank(st.p)[0];VQE.apply(st,a);ans.push(a)}const nx=VQE.next(st);if(nx.id==='M'){const a={q:'M',picks:['M_'+nx.shown[0]],shown:nx.shown};VQE.apply(st,a);ans.push(a)} /* phase 4: the mirror step comes before the day */localStorage.setItem('kivun3.dir2',JSON.stringify({v:2,answers:ans,ts:Date.now()}))},personas.noa);
     await p.reload();await p.waitForTimeout(600);await p.click('[data-vqresume]');await p.waitForTimeout(400);
     for(let g=0;g<3&&(await p.evaluate(()=>VQU.mode))==='trans';g++){await p.click('[data-vqcont]');await p.waitForTimeout(200)}
     return p};

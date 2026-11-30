@@ -68,9 +68,11 @@ function simulate(perWorld,noise,seed){
     for(let u=0;u<perWorld;u++){
       const st=VQE.run((q,nx,s)=>{
         if(q.id==='DAY')return {picks:['DAY_pick'],occ:null};
+        if(q.id==='M'){return {picks:nx.shown.includes(w)?['M_'+w]:['M_none'],shown:nx.shown}} /* the user of world w says yes to his own world when it is shown */
         if(q.id==='G'){const tw=nx.w;return {picks:[tw===w?(R()<.6?'G_1':'G_2'):(R()<.7?'G_4':'G_3')]}}
         if(q.id==='HB'){const tw=nx.w;return {picks:[tw===w?(R()<.6?'HB_1':'HB_2'):(R()<.5?'HB_3':'HB_2')]}}
-        const k=Math.min(q.maxPick,q.fmt==='chips'?1:q.maxPick);
+        let k=Math.min(q.maxPick,q.fmt==='chips'?1:q.maxPick);
+        if(q.phase!=='practical'&&q.maxPick>2){const r=R();k=r<.5?1:r<.85?2:3} /* every question takes as many answers as fit me: a person picks one (50%), two (35%) or three (15%) */
         return {picks:draw(w,q,q.phase==='practical'?Math.min(k,q.maxPick):k)}},{profile:{}});
       const rk=VQE.rank(st.p),n=st.asked.length;
       inv(st,'sim '+w+'#'+u);
