@@ -75,7 +75,7 @@ async function open(b, w, n, qdone) {
   ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || '')); await cx.close();
   /* a finished path: a green chip, the finished card with two actions, the map with every stop done; it never is the one I land on after deleting another */
   ({ cx, p } = await open(b, 390, 3, true));
-  const F = await p.evaluate(() => { const P = pth(), ids = P.targets.map(t => t.id); const fin = t => withTarget(t, () => { plan().tasks.forEach(x => { P.md[mdk(x.id)] = todayISO(); }); }); fin(P.targets[0]); fin(P.targets[1]); pthSave(); PLC = null; activate(ids[0]); KP.view = 'hub'; render(); return ids; }); await p.waitForTimeout(600);
+  const F = await p.evaluate(() => { const P = pth(), ids = P.targets.map(t => t.id); const fin = t => withTarget(t, () => { plan().tasks.forEach(x => { P.md[mdk(x.id)] = todayISO(); setMark(x.id, Date.now()); }); }); fin(P.targets[0]); fin(P.targets[1]); pthSave(); PLC = null; activate(ids[0]); KP.view = 'hub'; render(); return ids; }); await p.waitForTimeout(600);
   const C = await p.evaluate(() => [...document.querySelectorAll('.hb-row')].map(r => ({ id: r.dataset.id, chip: r.querySelector('.hb-chip').textContent.trim(), cls: r.querySelector('.hb-chip').className, ln: r.querySelector('.hb-ln').innerText.replace(/\s+/g, ' ') })));
   ok(C[0].chip === '✓ הושלם' && /fin/.test(C[0].cls) && /סיימתי את המסלול/.test(C[0].ln) && C[1].chip === '✓ הושלם' && C[2].chip !== '✓ הושלם', `finished paths show "✓ הושלם" and "סיימתי את המסלול"; the unfinished one shows its stage (${C.map(c => c.chip).join(' | ')})`);
   await p.click(`.hb-row[data-id="${F[0]}"] .hb-open`); await p.waitForTimeout(700);

@@ -112,7 +112,7 @@ const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await 
   for (const name of ['g12 (computer science, Hebrew University, grades)', 'service']) {
     console.log('== finished: ' + name);
     const o = await open(b, 390, PROFILES[name]), p = o.p;
-    await p.evaluate(() => { const P = pth(); plan().tasks.forEach(t => { P.md[mdk(t.id)] = todayISO(); }); pthSave(); PLC = null; KP.mzUndo = null; mzRefresh(); });
+    await p.evaluate(() => { const P = pth(); plan().tasks.forEach(t => { P.md[mdk(t.id)] = todayISO(); setMark(t.id, Date.now()); }); pthSave(); PLC = null; KP.mzUndo = null; mzRefresh(); });
     const f = await p.evaluate(() => { const c = document.getElementById('mzCard'), pk = mzPick(plan(), mtModel(plan())); return { fin: !!pk.fin, cls: c && c.classList.contains('fin'), go: !!c.querySelector('[data-go="degrees"].btn.primary'), back: !!c.querySelector('[data-khub]'), n: c.querySelectorAll('button,a[href]').length, txt: c.innerText.replace(/\s+/g, ' '), done: document.querySelectorAll('.mz-s.done').length === document.querySelectorAll('.mz-s').length }; });
     ok(f.fin && f.cls && f.go && f.back && f.n === 2 && f.done && !/מחכים|ברשימת המתנה|לא התקבלתי/.test(f.txt), 'the finished card: two actions, all stops done, no waiting copy');
     await o.cx.close();
