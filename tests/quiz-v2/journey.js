@@ -162,12 +162,12 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
     ok(hub.step==='יעדים'&&hub.sw,`@${w}: the rail is on the goals step, no sideways scroll`);
     await q5.evaluate(()=>{const P=pth();loadT(P,P.targets[0]);KP.wiz.active=false;KP.view='road';KP.tab='now';render()});await q5.waitForTimeout(700);
     const g=await q5.evaluate(()=>({n:plan().zones.length,stops:document.querySelectorAll('.mz-s').length,cur:document.querySelectorAll('.mz-s[aria-current="step"]').length,cards:document.querySelectorAll('#mzCard').length,prim:document.querySelectorAll('#mzCard .mz-act .btn.primary').length,
-      acc:[...document.querySelectorAll('.mz-acc')].filter(d=>d.open).length,step:(document.querySelector('.jr-o li.cur .jr-l')||{}).textContent,sw:document.documentElement.scrollWidth<=innerWidth+1,mapOnScreen:!!document.getElementById('mzMap')&&!document.getElementById('mzMap').closest('details'),
+      acc:[...document.querySelectorAll('.mz-acc')].filter(d=>d.open).length,step:(document.querySelector('.jr-o li.cur .jr-l')||{}).textContent,sw:document.documentElement.scrollWidth<=innerWidth+1,mapOnScreen:!!document.getElementById('mzMap')&&!!document.getElementById('rvt-map'),
       closed:/אלפא/.test(teenList('all').replace(/<p class="fine tn-closed">.*?<\/p>/,'')),note:/tn-closed/.test(teenList('all'))&&!/אלפא/.test(teenList('science')),pct:/\d+% מהדרך/.test(document.body.innerText)}));
     ok(g.stops===g.n&&g.cur===1,`@${w}: the map shows every stage of the road (${g.stops} of ${g.n}) with one current stop`);
     ok(g.cards===1&&g.prim===1,`@${w}: one mission card with one primary button`);
     ok(g.acc===0,`@${w}: the extras at the bottom are all closed`);
-    ok(g.mapOnScreen,`@${w}: the map is on the main screen, not behind a button`);
+    ok(g.mapOnScreen,`@${w}: the map has its own tab on the road page (phase 8), one tap away`);
     ok(!g.pct,`@${w}: no percent of the way anywhere`);
     ok(!g.closed&&g.note,`@${w}: a program that already closed for my class (Alpha) is not shown, and one quiet line says so`);
     ok(g.step==='מסלול'&&g.sw,`@${w}: the rail is on the path step, no sideways scroll`);
