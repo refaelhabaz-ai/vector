@@ -28,6 +28,23 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
     ok(await p.evaluate(id => !pth().pick.includes(id) && !pth().dates.some(d => d.id === 'my-bp-math'), first), `@${w} picking it again takes it out of the calendar`);
     await p.click('[data-bpt="math"]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().bp.length === 0), `@${w} taking the subject out empties the plan`);
+    /* phase 5: the psychometric plan, the journey card, the tips, the week line */
+    await p.evaluate(() => { S.sc = { b: 86 }; store.set('sc', S.sc); S.prof = { ...S.prof, psy: 'plan' }; store.set('prof', S.prof); PLC = null; KP.mzFocus = 'prep'; KP.mzOpen = 'prep'; mzRefresh({}); }); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => document.querySelectorAll('[data-pse]').length >= 2 && !!document.querySelector('[data-psg]') && document.querySelectorAll('[data-psn]').length === 3), `@${w} the psychometric plan offers the sittings, a target and a weekly rhythm`);
+    ok(await p.evaluate(() => document.querySelector('[data-psbuild]').disabled), `@${w} the schedule cannot be built before a sitting is chosen`);
+    await p.evaluate(() => document.querySelectorAll('[data-pse]')[1].click()); await p.waitForTimeout(200);
+    await p.click('[data-psn="2"]'); await p.waitForTimeout(150); await p.click('[data-psbuild]'); await p.waitForTimeout(300);
+    const pp = await p.evaluate(() => { const L = pth().dates.filter(d => d.id.startsWith('my-pp-')); return { n: L.length, sess: !!pth().sess, all: L.every(d => d.kind === 'study' && d.d >= todayISO()), first: L[0] && L[0].t, last: L[L.length - 1].d, ex: PSYD.find(z => z.id === pth().sess).d, n2: pth().pp.n }; });
+    ok(pp.n >= 8 && pp.n <= 30 && pp.all && /כמותית/.test(pp.first) && pp.last < pp.ex && pp.n2 === 2, `@${w} the preparation schedule is in the calendar (${pp.n} study sessions, two a week, all before the sitting)`);
+    await p.click('[data-psclear]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
+    ok(await p.evaluate(() => /המסע שלי/.test(document.getElementById('mzJc').innerText) && /איפה אני/.test(document.getElementById('mzJc').innerText) && /לאן אני הולך/.test(document.getElementById('mzJc').innerText)), `@${w} the journey card: where I am, what is missing, where I am going`);
+    ok(await p.evaluate(() => document.querySelectorAll('#mzTp li').length >= 1 && /עצה להיום/.test(document.getElementById('mzTp').innerText)), `@${w} tips from my profile and answers`);
+    await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
+    await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
+    ok(await p.evaluate(() => document.getElementById('cuD').value === isoD(new Date(today0().getTime() + 7 * 864e5))), `@${w} the quick date chips fill the date`);
+    await p.evaluate(() => closeOv(true));
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
