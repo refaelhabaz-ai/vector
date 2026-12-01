@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KoLg8z9Qt7eRzxqyjU+EO0Jn069E962QQeLp2iBt0zs=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-n9cXi+x7Iflcj2V8ps0OZVEbsRz6JiD7R7j2DNjULTc=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -5845,6 +5845,42 @@ html .mz-act .btn.primary:active{transform:scale(.98);box-shadow:0 6px 12px -8px
 .wz-bk{margin:6px 0 2px}.wz-bk .linkbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
 .jc h2{display:flex;justify-content:space-between;align-items:center}.jc-p{font:700 var(--fs-3) var(--head);color:#17874A}
 .mc-late{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#FFF6DB;color:#5A3C00;font:600 var(--fs-2) var(--head)}.mc-late svg{width:18px;height:18px;flex:none}
+
+/* ---- phase 8: the road page in three views ---- */
+.rv-wrap{max-width:760px;margin-inline:auto;display:grid;gap:14px}
+.rv-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:24px;background:#fff;box-shadow:var(--sh);border-inline-start:8px solid var(--hz,#3B5BDB)}
+.rv-hi small{display:block;color:var(--ink2);font:600 var(--fs-1) var(--head)}.rv-hi h1{margin:2px 0 2px;font:700 var(--fs-5)/1.2 var(--head)!important;color:var(--ink)}.rv-hi p{margin:0;color:var(--ink2);font:500 var(--fs-2)/1.5 var(--head)}
+.rv-rw{position:relative;flex:none;width:72px;height:72px}.rv-ring{width:100%;height:100%}.rv-rw b{position:absolute;inset:0;display:grid;place-items:center;font:700 17px var(--head);color:var(--ink)}
+.rv-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:18px;background:#D3E6F7;position:sticky;top:calc(var(--hh,72px) + 6px);z-index:8}
+.rv-t{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 8px;border:0;border-radius:14px;background:none;color:var(--ink);font:700 var(--fs-2) var(--head);cursor:pointer}
+.rv-t svg{width:20px;height:20px;flex:none}.rv-t.on{background:#fff;box-shadow:0 2px 8px rgba(18,32,74,.16)}.rv-t:hover:not(.on){background:rgba(255,255,255,.55)}
+@media(max-width:480px){.rv-t{flex-direction:column;gap:2px;font-size:var(--fs-1);min-height:56px}}
+.rv-now,.rv-plan{display:flex;flex-direction:column;gap:16px}.rv-now>*,.rv-plan>*{min-width:0}
+.rg,.rp{background:#fff;border-radius:24px;box-shadow:var(--sh);padding:18px}
+.rg h2,.rp h2{margin:0 0 8px;font:700 var(--fs-4) var(--head)!important;color:var(--ink)}.rg h3,.rm-b h3{margin:16px 0 8px;font:700 var(--fs-2) var(--head)!important;color:var(--ink)!important}
+.rg-w,.rm-why{margin:0;color:var(--ink);font:500 var(--fs-2)/1.75 var(--head)}
+.rg-h{margin:0;padding-inline-start:22px;display:grid;gap:6px;color:var(--ink);font:500 var(--fs-2)/1.6 var(--head)}.rg-h li::marker{color:#3B5BDB;font-weight:700}
+.rg-s,.rm-s{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rg-b,.rm-sb{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border-radius:14px;border:1.5px solid #D9DEEF;background:#fff;font:inherit;color:var(--ink);text-align:start;cursor:pointer}
+.rg-b b,.rm-tt b{display:block;font:700 var(--fs-2) var(--head)}.rg-b small,.rm-tt small{display:block;color:var(--ink2);font:500 var(--fs-1)/1.4 var(--head)}.rg-b em,.rm-sb em{margin-inline-start:auto;flex:none;font:600 var(--fs-1) var(--head);font-style:normal;color:#9A3412}
+.rg-k,.rm-ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #9AA8D6;display:grid;place-items:center;color:#fff;font-size:13px}.rg-k svg,.rm-ck svg{width:15px;height:15px}
+.rg-s .done .rg-k,.rm-st.done .rm-ck{background:#17874A;border-color:#17874A}.rg-s .cur .rg-k,.rm-st.cur .rm-ck{background:#fff;border-color:#B83A0B;color:#B83A0B}
+.rg-s .cur .rg-b,.rm-st.cur .rm-sb{border-color:#D9480F;background:#FFF7F2}.rg-s .done b,.rm-st.done .rm-tt b{color:#3B6B4B}
+.rm-sc{margin-inline-start:auto;flex:none;font:600 var(--fs-1) var(--head);color:var(--ink2)}
+.rg-d{margin:14px 0 0;padding:10px 12px;border-radius:14px;background:#EAF7EF;color:#0F4D2A;font:500 var(--fs-2)/1.6 var(--head)}
+.rm-top{margin:0 4px 4px;color:var(--ink);font:500 var(--fs-2)/1.6 var(--head)}
+.rm{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rm-z{background:#fff;border-radius:22px;box-shadow:var(--sh);border-inline-start:8px solid var(--zc);overflow:hidden}.rm-z.next{opacity:.96}
+.rm-d>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:68px;cursor:pointer;list-style:none}.rm-d>summary::-webkit-details-marker{display:none}
+.rm-i{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--zb);color:var(--zc)}.rm-i svg{width:24px;height:24px}.rm-z.done .rm-i{background:var(--zc);color:#fff}
+.rm-t{display:grid;gap:1px;min-width:0}.rm-t b{font:700 var(--fs-3) var(--head);color:var(--ink)}.rm-t small{color:var(--ink2);font:500 var(--fs-1) var(--head)}
+.rm-c{margin-inline-start:auto;flex:none;padding:3px 12px;border-radius:99px;background:#EEF2FA;color:var(--ink);font:700 var(--fs-1) var(--head)}.rm-z.cur .rm-c{background:#FFE6DA;color:#8A2A12}.rm-z.done .rm-c{background:#CDEFD9;color:#11663A}
+.rm-n{flex:none;color:var(--ink2);font:600 var(--fs-2) var(--head)}
+.rm-b{padding:0 16px 16px}.rm-sx{margin:6px 0 4px;padding:12px 14px;border-radius:14px;background:#F0F7FD;color:var(--ink);font:500 var(--fs-2)/1.7 var(--head)}.rm-sx p{margin:0 0 8px}
+.rm-bd{margin:6px 0}.rm-bd p{margin:0 0 8px}.rm-bd ul{margin:0 0 8px;padding-inline-start:20px}.rm-bd .btn{display:none}
+.rm-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rm-trail{margin-top:6px}.rm-trail>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink2);font:600 var(--fs-2) var(--head)}
+.rp-s{margin:0 0 6px;color:var(--ink2);font:500 var(--fs-2)/1.6 var(--head)}
 /* ---- phase 3i: the home of my paths: the list first, then the questionnaire (same language as the path screen) ---- */
 .hb-page{padding-inline:16px}
 .hb-cols{display:flex;flex-direction:column;gap:16px;padding-top:6px}
@@ -13855,12 +13891,11 @@ document.addEventListener('click',e=>{
 const ST_TOOL={lab:['chart','בדיקת ציונים','כמה חסר לי ואיך סוגרים','data-vxlab'],opt:['compass','מה עוד אפשר?','מוסדות ותארים נוספים לפי הציונים','data-ktab="opt"'],sch:['coin','מלגות','מה מתאים לי ומה המועדים','data-kgoto="sch"'],teen:['star','הרחבת אופקים','תוכניות והתנסויות שמתאימות לי','data-kteen'],map:['map','מבט על המסלול','כל השלבים והצעדים במפה','data-ktab="map"']};
 const ST_BY={g10:['teen','lab'],g11:['teen','lab'],g12:['lab','opt'],svc:['teen','sch'],prep:['lab','opt'],reg:['opt','sch','lab'],go:['sch']};
 function stepsHTML(pl){
-  safe(()=>coachScoreCheck(pl));const kind=safe(()=>coachKind(pl),'');
-  const extra=safe(()=>stepsNoteHTML(),'')+(kind==='wb'?safe(()=>welcomeHTML(pl),''):'');
-  return `<section class="st-sec mz-page${coachCalm(pth())?' calm':''}">
-    <div class="mz-cols">${mzHeroHTML(pl)}<div class="mz-ca">${mzNowHTML(pl)}${extra?`<div class="vx-notes">${extra}</div>`:''}
-    ${kind==='score'?coachScoreHTML():kind==='ci'?ciCardHTML():kind==='lost'?coachLostHTML():kind==='q'?safe(()=>qCardHTML(pl),''):''}
-    <div id="mzJc">${safe(()=>mzJourneyHTML(pl),'')}</div><div id="mzCal">${safe(()=>mzCalHTML(pl),'')}</div><div id="mzTp">${safe(()=>mzTipsHTML(pl),'')}</div>${mzBottomHTML(pl)}</div><div class="mz-cb">${mzMapHTML(pl)}</div></div></section>${labSheetHTML(pl)}`}
+  safe(()=>coachScoreCheck(pl));
+  const rv=['now','map','plan'].includes(KP.rv)?KP.rv:'now';
+  return `<section class="st-sec mz-page rdv${coachCalm(pth())?' calm':''}" data-rv="${rv}"><div class="rv-wrap">
+    <div id="rvHead">${safe(()=>rvHeadHTML(pl),'')}</div>${rvNavHTML(rv)}
+    <div class="rv-body" id="rvBody" role="tabpanel" aria-labelledby="rvt-${rv}">${rv==='map'?safe(()=>rvMapHTML(pl),''):rv==='plan'?safe(()=>rvPlanHTML(pl),''):safe(()=>rvNowHTML(pl),'')}</div></div></section>${labSheetHTML(pl)}`}
 const mzSay=()=>{let t=jrnSay('path');if(t.length>70){const L=['אני כאן אם משהו לא ברור.','צעד קטן ועוד צעד, וזה מתקדם.','אין מירוץ. אפשר בקצב שלך.','אפשר לשאול אותי על כל צעד.','כל צעד קטן נחשב.'];t=L[Math.floor(Date.now()/864e5)%L.length]}return t};
 /* the top band: Vecti, bigger, with his one short line of the day in a speech bubble (the mission card overlaps the bottom edge of the band) */
 function mzHeroHTML(pl){
@@ -14242,7 +14277,7 @@ function mzBottomHTML(pl){
   const row=(id,c,ic,title,inner)=>`<details class="mz-acc" id="${id}"><summary>${tile(c,ic)}<span class="mz-rl">${title}</span></summary><div class="mz-accb">${inner}</div></details>`;
   return `<section class="mz-bot" id="mzBot" aria-label="עוד">
     ${hs?row('mzAccBey','t1','compass','הרחבת אופקים',`<div id="kpBeyond"></div>`):''}
-    <button type="button" class="mz-rowb" data-wzhub>${tile('t3','map')}<span class="mz-rl">התכנון שלי<small>בגרויות, פסיכומטרי, הרשמה, מלגות, מגורים ועוד</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
+    <button type="button" class="mz-rowb" data-rv="plan">${tile('t3','map')}<span class="mz-rl">התכנון והיומן שלי<small>בגרויות, פסיכומטרי, הרשמה, מלגות, מגורים ועוד</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
     <button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">בדיקת ציונים<small>לשחק עם הציונים, בלי לחץ</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
     <button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button></section>`}
 
@@ -14400,7 +14435,7 @@ function mzJourneyHTML(pl){
   const why=q?(match&&match.length?`מהשאלון: ${esc(q.w.n)}. התואר שבחרתי מוביל ל${esc(match[0].n)}, וזה מתאים למה שענית.`:`מהשאלון: ${esc(q.w.n)} (למשל ${esc(q.occs.map(o=>o.n).slice(0,2).join(' או '))}). ${q.day?`ביום העבודה בחרתי את ${esc(q.day.n)}. `:''}שווה לבדוק אם ${esc(X.d.n)} הוא הדרך, או לצד התואר גם <button type="button" class="linkbtn" data-go="dir">לראות שוב את התוצאות</button>.`):'עוד לא עניתי על שאלון הכיוון. <button type="button" class="linkbtn" data-hqstart>חמש דקות, והמסלול נהיה מותאם יותר</button>.';
   return `<section class="jc" aria-labelledby="jcH"><h2 id="jcH">המסע שלי<span class="jc-p num" aria-label="${pl.pct} אחוז מהדרך">${pl.pct}%</span></h2><div class="wz-bar" aria-hidden="true"><i style="width:${pl.pct}%"></i></div>
     <ol class="jc-l"><li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('user')}</span><span><small>איפה אני</small><b>${esc(here)}</b></span></li>
-      <li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('flag')}</span><span><small>מה חסר</small><b>${esc(st.h||'להזין ציונים כדי לדעת')}</b></span></li>
+      <li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('flag')}</span><span><small>מה חסר</small><b>${esc(st.k==='na'?(st.h?st.h+'. ':'')+'אי אפשר לחשב אוטומטית: בודקים במחשבון של המוסד':st.h||'להזין ציונים כדי לדעת')}</b></span></li>
       <li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('cap')}</span><span><small>לאן אני הולך</small><b>${esc(X.d.n)}</b><em>${esc(X.I.n)}</em></span></li></ol>
     <p class="jc-q">${why}</p></section>`}
 /* tips from my own profile and answers; two at a time, they change from day to day */
@@ -14576,13 +14611,92 @@ function wzOpen(k){
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mcmove]');if(!b)return;const P=pth(),pl=safe(plan,null);if(!P||!pl)return;
   const late=cuItems(pl).filter(cuLate),t=isoD(new Date(today0().getTime()+864e5));let n=0;late.forEach(x=>{const c=P.dates.find(c=>c.id===x.id);if(c){c.d=t;n++}});
   logAct();pthSave();PLC=null;const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');toast(n?`הזזתי ${n} לפריטים למחר`:'אין מה להזיז');safe(updateRing)});
+
+/* ================= phase 8: the road page in three clear views =================
+   A header that says where I am (the stage, how far, what the stage is for), and three views: NOW (the step I am on, the stage explained, one tip), THE MAP (every stage and every step, each one explained)
+   and MY PLAN (the planning centre, the calendar, where I am going). The page used to carry all of it at once. */
+const RV_T=[['now','עכשיו','target'],['map','המפה','map'],['plan','התכנון והיומן','cal']];
+/* what each stage is for, how to move through it, and how I know I finished. General guidance in our own words, no numbers: the numbers live in the steps */
+const ZG={
+  g10:X=>({why:'כיתה י היא זמן לגלות ולא להחליט. המטרה: להבין מה מעניין אותך, ולהכיר מוקדם איך נראית הדרך לתואר: בגרויות, פסיכומטרי וההרשמה עצמה. מי שמכיר את הדרך מוקדם, מגיע לי"ב רגוע יותר.',
+    how:['לענות על שאלון הכיוון ולראות אילו תחומים מדברים אליך','לבדוק מה התואר שבחרת דורש, ולהבין מה זה ממוצע בגרות ופסיכומטרי','לדבר עם היועץ/ת על בחירת מקצועות, ובמיוחד על מקצועות ברמה גבוהה','להתנסות בתחום: פעילות, סדנה או שיחה עם מי שעובד בו'],
+    done:'סיימתי את השלב כשיש לי כיוון ראשוני ותוכנית גסה לבגרויות של י"א וי"ב.'}),
+  g11:X=>({why:'בכיתה י"א הבחירות מתחדדות ורוב ההחלטות על הבגרויות נעשות עכשיו. כל מה שמתוכנן כאן מקל על י"ב, כי נשאר יותר זמן לשיפורים ולפסיכומטרי.',
+    how:['להחליט אילו מקצועות ברמה גבוהה ולתכנן מתי נבחנים בכל אחד','להזין ציונים ולראות מה חסר לתואר שבחרת','להכיר את הבחינה הפסיכומטרית ולהתחיל לתרגל בקטן','לבדוק שהכיוון עדיין מרגיש נכון, ולהוסיף תואר נוסף להשוואה אם צריך'],
+    done:'סיימתי את השלב כשיש לוח בגרויות ברור ותמונה של מה חסר.'}),
+  g12:X=>({why:'זו השנה שבה הכול מתחבר: ציונים, פסיכומטרי והחלטה לאן מגישים. אין צורך לעשות הכול בבת אחת. מסדרים צעד אחרי צעד, וכל צעד נכנס ליומן.',
+    how:['להזין את הציונים שלי ולראות כמה חסר או כמה מרווח יש','לסגור פערים: לשפר בגרויות ולתכנן את הפסיכומטרי (בתכנון שלי)','להבין מה המוסד דורש, ולבחור תוכנית גיבוי','לקבוע ביומן את מועדי הבחינות וההרשמה'],
+    done:'סיימתי את השלב כשיש לי ציונים עדכניים, תוכנית לסגירת הפער ומועדים ביומן.'}),
+  svc:X=>({why:'שירות או שנת ביניים אינם הפסקה מהמסלול. אפשר להשתמש בזמן הזה בקטן: לתרגל פסיכומטרי, לבדוק זכויות ומלגות למשוחררים ולהחליט בלי לחץ.',
+    how:['לתכנן איך משלבים שירות ולימודים, וכמה זמן אפשר להשקיע','לשמור על הלימודים "חיים": תרגול קל ובדיקת מועדים מדי פעם','לבדוק זכויות ומימון למשוחררים','לקבוע תאריך שחרור ולבנות שלבים לפניו (בתכנון שלי)'],
+    done:'סיימתי את השלב כשיש לי תאריך שחרור ותוכנית קטנה למה שעושים עד אז.'}),
+  prep:X=>({why:'בשלב ההכנה משלימים מה שחסר, בגרויות או פסיכומטרי, ומתכוננים להרשמה. זה השלב שבו מחליטים מה באמת נדרש, ובונים לוח זמנים לפי המועדים של המוסד.',
+    how:['להזין ציונים ולבדוק מה חסר','לבחור מועד לפסיכומטרי ולבנות לוח הכנה','לסגור את מה שדורש המוסד, כמו אנגלית ובגרות','לבדוק מתי נפתחת ההרשמה ולהכניס ליומן'],
+    done:'סיימתי את השלב כשאני עומד בתנאים או יודע בדיוק מה חסר ומתי סוגרים.'}),
+  reg:X=>({why:'בשלב ההרשמה מגישים מועמדות. ההצלחה כאן היא בעיקר סדר: מסמכים מוכנים, מועדים ביומן ותוכנית גיבוי, כדי שלא יהיה מצב של "הכול או כלום".',
+    how:['להכין את המסמכים לפי הצ\'קליסט (בתכנון ההרשמה)','לבחור תוכנית גיבוי','לבדוק מלגות והטבות שמתאימות לי','להגיש לפני המועד ולהמתין לתשובה, ואז להחליט'],
+    done:'סיימתי את השלב כשהגשתי וקיבלתי תשובה, ובחרתי איפה ממשיכים.'}),
+  go:X=>({why:'התקבלת, ועכשיו מתכוננים להתחלה. רוב מה שנשאר הוא סידורים: כסף, קורסים, מגורים והגעה, ושגרה שאפשר להחזיק.',
+    how:['לסדר מימון, מלגות ושכר לימוד','להירשם לקורסים ולהגיע לימי ההיכרות','לסגור מגורים ולתכנן הגעה לקמפוס','לבנות שגרת לימוד לשבועות הראשונים'],
+    done:'סיימתי את השלב כשהכול מסודר ואני מגיע ליום הראשון.'})};
+const zgOf=(z,X)=>(ZG[z.id]||ZG.g12)(X);
+function rvRing(pct){const r=28,c=2*Math.PI*r;return `<div class="rv-rw" role="img" aria-label="${pct} אחוז מהדרך"><svg class="rv-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="#D5E3F3" stroke-width="8"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="#17874A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><b class="num">${pct}%</b></div>`}
+function rvHeadHTML(pl){
+  const z=pl.zones.find(z=>z.id===pl.cur)||pl.zones[0],i=pl.zones.findIndex(x=>x.id===z.id)+1,done=z.tasks.filter(mzDoneT).length,hz=(ZTH[z.id]||ZTH.g12).c;
+  return `<header class="rv-h" style="--hz:${hz}"><div class="rv-hi"><small>אני כאן, שלב ${i} מתוך ${pl.zones.length}</small><h1>${esc(z.t)}</h1><p>${esc(z.s)} · ${done} מתוך ${z.tasks.length} צעדים בשלב</p></div>${rvRing(pl.pct)}</header>`}
+function rvNavHTML(rv){
+  return `<div class="rv-nav" id="rvNav" role="tablist" aria-label="תצוגות של המסלול">${RV_T.map(([k,l,ic])=>`<button type="button" class="rv-t${k===rv?' on':''}" role="tab" id="rvt-${k}" aria-selected="${k===rv}" data-rv="${k}">${ki(ic)}<span>${l}</span></button>`).join('')}</div>`}
+/* the stage explained: what it is for, how to move through it, how I know I am done, and its steps with where I stand in each */
+function rvGuideHTML(pl,z){
+  const X=pl.X,g=zgOf(z,X),M=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M).t||{}).id,T=z.tasks.filter(t=>!mzOff(t));
+  const st=t=>mzDoneT(t)?'done':t.id===cur?'cur':'';
+  return `<section class="rg" aria-labelledby="rgH"><h2 id="rgH">על השלב: ${esc(z.t)}</h2><p class="rg-w">${esc(g.why)}</p>
+    <h3>איך עוברים אותו</h3><ol class="rg-h">${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol>
+    <h3>הצעדים בשלב</h3><ul class="rg-s">${T.map(t=>`<li class="${st(t)}"><button type="button" class="rg-b" data-stfocus="${esc(t.id)}"><span class="rg-k" aria-hidden="true">${mzDoneT(t)?ki('check'):t.id===cur?'●':''}</span><span><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.due&&!mzDoneT(t)&&!t.approx?`<em>${esc(dueN(t))}</em>`:''}</button></li>`).join('')}</ul>
+    <p class="rg-d"><b>איך אני יודע שסיימתי?</b> ${esc(g.done)}</p></section>`}
+function rvNowHTML(pl){
+  const kind=safe(()=>coachKind(pl),''),extra=safe(()=>stepsNoteHTML(),'')+(kind==='wb'?safe(()=>welcomeHTML(pl),''):''),z=pl.zones.find(z=>z.id===pl.cur)||pl.zones[0];
+  return `<div class="rv-now">${mzHeroHTML(pl)}${mzNowHTML(pl)}${extra?`<div class="vx-notes">${extra}</div>`:''}
+    ${kind==='score'?coachScoreHTML():kind==='ci'?ciCardHTML():kind==='lost'?coachLostHTML():kind==='q'?safe(()=>qCardHTML(pl),''):''}
+    <div id="rvGuide">${safe(()=>rvGuideHTML(pl,z),'')}</div><div id="mzTp">${safe(()=>mzTipsHTML(pl),'')}</div>${mzBottomHTML(pl)}
+    <details class="rm-trail" id="rvTrail"><summary>המסלול במבט אחד</summary>${mzMapHTML(pl)}</details></div>`}
+function rvPlanHTML(pl){
+  return `<div class="rv-plan"><div id="mzJc">${safe(()=>mzJourneyHTML(pl),'')}</div><div id="mzCal">${safe(()=>mzCalHTML(pl),'')}</div>
+    <section class="rp" aria-labelledby="rpH"><h2 id="rpH">התכנון שלי</h2><p class="rp-s">כל תכנון בונה שלבים ביומן. בוחרים אחד ומתחילים.</p>${wzHubHTML(pl)}</section></div>`}
+/* the map: every stage and every step. The stage I am in is open; a step opens to explain itself and offers to become the step I am on */
+function rvStepHTML(pl,t,cur){
+  const d=mzDoneT(t),c=t.id===cur;
+  return `<li class="rm-st${d?' done':c?' cur':''}" id="rms-${esc(t.id)}"><button type="button" class="rm-sb" data-rvx="${esc(t.id)}" aria-expanded="false" aria-controls="rvx-${esc(t.id)}"><span class="rm-ck" aria-hidden="true">${d?ki('check'):c?'●':''}</span><span class="rm-tt"><b>${esc(t.t)}</b>${t.s?`<small>${esc(t.s)}</small>`:''}</span>${t.due&&!d&&!t.approx?`<em>${esc(dueN(t))}</em>`:`<span class="rm-sc">${d?'בוצע':c?'עכשיו':''}</span>`}</button><div class="rm-sx" id="rvx-${esc(t.id)}" hidden></div></li>`}
+function rvStepDetail(pl,t){
+  const h=safe(()=>mzHelp(pl,t),{p:t.s||''}),body=String(mzNoMark(safe(t.body,''))).replace(/<form[\s\S]*?<\/form>/g,'').replace(/ id="[^"]*"/g,''),d=mzDoneT(t);
+  return `<p>${esc(h.p||t.s||'')}</p>${body?`<div class="rm-bd">${body}</div>`:''}<div class="rm-ac">${d?'':`<button type="button" class="btn primary sm" data-stfocus="${esc(t.id)}">להפוך לצעד הנוכחי</button><button type="button" class="btn soft sm" data-kmzdone="${esc(t.id)}">סיימתי</button>`}</div>`}
+function rvMapHTML(pl){
+  const X=pl.X,M=safe(()=>mtModel(pl),null),cur=(mzPick(pl,M).t||{}).id,S0=mzStops(pl),all=pl.tasks.filter(t=>!mzOff(t)),dn=all.filter(mzDoneT).length;
+  return `<div class="rm-w"><p class="rm-top"><b class="num">${dn}</b> מתוך <b class="num">${all.length}</b> צעדים בוצעו. פותחים שלב כדי לראות מה עושים בו ואיך, ולוחצים על צעד כדי לקרוא עליו.</p>
+    <ol class="rm" id="rvList">${pl.zones.map((z,i)=>{const sg=S0[i]?S0[i].st:'next',T=z.tasks.filter(t=>!mzOff(t)),done=T.filter(mzDoneT).length,g=zgOf(z,X),th=ZTH[z.id]||ZTH.g12;
+      return `<li class="rm-z ${sg}" style="--zc:${zDark(z.id)};--zb:${th.bg}"><details class="rm-d" data-rz="${z.id}"${sg==='cur'?' open':''}><summary><span class="rm-i" aria-hidden="true">${sg==='done'?ki('check'):ki(z.ic||'flag')}</span><span class="rm-t"><b>${esc(z.t)}</b><small>${esc(z.s)}</small></span><span class="rm-c">${sg==='done'?'הושלם':sg==='cur'?'אני כאן':'בהמשך'}</span><span class="rm-n num">${done}/${T.length}</span></summary>
+        <div class="rm-b"><div class="wz-bar" aria-hidden="true"><i style="width:${T.length?Math.round(100*done/T.length):0}%"></i></div><p class="rm-why">${esc(g.why)}</p><h3>איך עוברים את השלב</h3><ol class="rg-h">${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol><p class="rg-d"><b>איך אני יודע שסיימתי?</b> ${esc(g.done)}</p><h3>הצעדים</h3><ul class="rm-s">${T.map(t=>rvStepHTML(pl,t,cur)).join('')}</ul></div></details></li>`}).join('')}</ol>
+    </div>`}
+/* switching views, opening a step of the map, and going back to the step view when a step is chosen */
+document.addEventListener('click',e=>{
+  const v=e.target.closest&&e.target.closest('[data-rv]');
+  if(v&&v.classList.contains('rv-t')){KP.rv=v.dataset.rv;const pl=safe(plan,null),b=$('#kpTab');if(pl&&b){b.innerHTML=tabInner(pl);afterTab();const n=$('#rvt-'+KP.rv);if(n)n.focus({preventScroll:true});jump('rvNav',false)}return}
+  const x=e.target.closest&&e.target.closest('[data-rvx]');
+  if(x){const id=x.dataset.rvx,box=$('#rvx-'+CSS.escape(id)),pl=safe(plan,null),t=pl&&pl.tasks.find(t=>t.id===id);if(!box||!t)return;
+    const on=box.hidden;if(on&&!box.innerHTML)box.innerHTML=safe(()=>rvStepDetail(pl,t),'');box.hidden=!on;x.setAttribute('aria-expanded',on)}});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.rv-t');if(!t||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  const L=[...document.querySelectorAll('.rv-t')],i=L.indexOf(t),n=L[(i+(e.key==='ArrowLeft'?1:L.length-1))%L.length];e.preventDefault();n.focus();n.click()});
 /* in place: only what changed is drawn again, the page keeps its place and no section opens by itself */
 function mzRefresh(o){
   o=o||{};const pl=plan();if(!pl)return;const y=scrollY;
+  if(o.focus&&KP.rv&&KP.rv!=='now'&&!$('#mzNow')){KP.rv='now';const b=$('#kpTab');if(b){b.innerHTML=tabInner(pl);afterTab()}}
   const now=$('#mzNow');if(now)now.outerHTML=mzNowHTML(pl);
   const map=$('#mzMap');if(map)map.outerHTML=mzMapHTML(pl);
   const mc=$('#mzCal');if(mc)mc.innerHTML=safe(()=>mzCalHTML(pl),'');
   const mj=$('#mzJc');if(mj)mj.innerHTML=safe(()=>mzJourneyHTML(pl),'');
+  const rh=$('#rvHead');if(rh)rh.innerHTML=safe(()=>rvHeadHTML(pl),'');
+  const rg=$('#rvGuide');if(rg)rg.innerHTML=safe(()=>rvGuideHTML(pl,pl.zones.find(z=>z.id===pl.cur)||pl.zones[0]),'');
+  const rl=$('#rvList');if(rl&&!rl.contains(document.activeElement)){const open=new Set([...rl.querySelectorAll('details[open]')].map(d=>d.dataset.rz));const tmp=document.createElement('div');tmp.innerHTML=rvMapHTML(pl);const nl=tmp.querySelector('#rvList');if(nl){nl.querySelectorAll('details.rm-d').forEach(d=>d.open=open.has(d.dataset.rz));rl.innerHTML=nl.innerHTML}}
   const hero=$('#mzHero');if(hero){hero.outerHTML=mzHeroHTML(pl);if(o.hop&&!RM()&&!coachCalm(pth())){const v=$('#mzHero .mz-vec'),m=$('.mz-s.cur .mz-v');if(v)v.classList.add('hop');if(m)m.classList.add('hop')}}
   safe(()=>paint(['hero']));safe(updateRing);
   window.scrollTo({top:y,behavior:'instant'});
@@ -15108,7 +15222,7 @@ function renderPath(){
   if(KP.wiz.active)return safe(wizardHTML,'');
   safe(visitNote); /* F2a: the day of my last visit, decided once per page load */
   /* arriving from another page starts at the landing (all my targets when I have several); a redraw in place keeps where I am */
-  if(typeof NAVT!=='undefined'&&KP.navT!==NAVT){KP.navT=NAVT;KP.trXf=null;KP.trXc=null;KP.zsel='';KP.back='';KP.lp=null;KP.qfx=null;KP.qpause=false;if(S.navDir!=='back'||KP.land){KP.view=KP.land;KP.tab='now'}KP.land=''}
+  if(typeof NAVT!=='undefined'&&KP.navT!==NAVT){KP.navT=NAVT;KP.rv='now';KP.trXf=null;KP.trXc=null;KP.zsel='';KP.back='';KP.lp=null;KP.qfx=null;KP.qpause=false;if(S.navDir!=='back'||KP.land){KP.view=KP.land;KP.tab='now'}KP.land=''}
   /* the landing is decided once, on arrival; after that the view stays where I put it (adding a target from the options must not throw me to the hub) */
   if(!KP.view)KP.view='hub'; /* v3: every entry, by hand or by a link, lands on the home of my routes */
   if(curView()==='hub')return safe(hubPageHTML,'');
@@ -15151,7 +15265,7 @@ function gotoTab(k,o={}){
   else{const top=b.getBoundingClientRect().top;if(o.scroll||top<(innerWidth<760?116:150)||top>innerHeight*.55)jump('kpTab',!o.instant)}} /* the view I opened is brought into sight: when it starts low on the screen (I am at the top of the page) or I have scrolled past its beginning */
 /* bring a step into focus (from a list, a button in another step, or "next") */
 function focusOn(id,push=true){
-  const pl=safe(plan);if(!pl||!pl.tasks.some(t=>t.id===id))return;
+  const pl=safe(plan);if(!pl||!pl.tasks.some(t=>t.id===id))return;KP.rv='now';
   if(push&&KP.fid&&KP.fid!==id){KP.hist.push(KP.fid);if(KP.hist.length>30)KP.hist.shift()}
   KP.fid=id;KP.skip.delete(id);KP.mzFocus=id;KP.mzOpen=id;KP.mzSkOpen=false;gotoTab('now',{to:'mzNow',instant:1})}
 const openTask=focusOn;
