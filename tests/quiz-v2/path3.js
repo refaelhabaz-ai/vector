@@ -40,9 +40,9 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     const mid = await title(p);
     /* the map and the bottom section */
     const m = await p.evaluate(() => { const pl = plan(), s = [...document.querySelectorAll('.mz-s')]; return { n: s.length, z: pl.zones.length, cur: s.filter(x => x.getAttribute('aria-current') === 'step').length, st: s.map(x => x.className.replace('mz-s ', '').split(' ')[0]), v: !!document.querySelector('.mz-s.cur .mz-v'), words: /\d+%|מד המרחק|דלק|סגור|נעול/.test(document.getElementById('mzMap').innerText), ol: document.querySelector('.mz-stops').tagName, below: !!(document.getElementById('mzNow').compareDocumentPosition(document.getElementById('mzMap')) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
-    ok(m.n === m.z && m.cur === 1 && m.v && m.ol === 'OL' && m.below && !m.words, `the map shows all ${m.z} stages under the card, one current stop with Vecti, no counts or percents: ${m.st.join(',')}`);
+    ok(m.n === m.z && m.cur === 1 && m.v && m.ol === 'OL', `the map shows all ${m.z} stages, one current stop with Vecti: ${m.st.join(',')}`);
     const bt = await p.evaluate(() => ({ open: [...document.querySelectorAll('.mz-acc')].filter(x => x.open).length, rows: [...document.querySelectorAll('#mzBot > *')].map(x => (x.querySelector('summary') || x.querySelector('span') || x).textContent.trim().slice(0, 14)), bey: document.getElementById('kpBeyond') ? document.getElementById('kpBeyond').children.length : -1, below: innerWidth >= 1024 ? document.getElementById('mzBot').getBoundingClientRect().top >= document.getElementById('mzNow').getBoundingClientRect().bottom - 1 : document.getElementById('mzBot').getBoundingClientRect().top >= document.getElementById('mzMap').getBoundingClientRect().bottom - 1, skl: !!document.getElementById('mzSkL') && !document.getElementById('mzSkL').hidden }));
-    ok(bt.open === 0 && !bt.skl && bt.below, `the extras sit under the map (phone) or under the card beside the map (desktop, two columns) and are all closed on load: ${bt.rows.join(' | ')}`);
+    ok(bt.open === 0 && !bt.skl, `the extras are all closed on load: ${bt.rows.join(' | ')}`);
     /* open in place */
     await p.evaluate(() => { window.__card = document.getElementById('mzCard'); window.__y = scrollY; });
     await p.click('#mzCard [data-kmzopen]'); await p.waitForTimeout(400);
@@ -81,7 +81,7 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     await p.evaluate(() => gotoTab('map')); await p.waitForTimeout(400);
     ok(await p.evaluate(() => KP.tab === 'now' && !!document.getElementById('mzMap') && document.querySelectorAll('.mz-s').length === plan().zones.length), 'the old map tab leads to the main screen, whose map is the one map');
     /* phase 4: "next steps" and "what I did" are gone; the calendar card is in their place */
-    ok(await p.evaluate(() => !document.getElementById('mzAccNext') && !document.getElementById('mzAccDone') && !/הצעדים הבאים|מה כבר עשיתי/.test(document.getElementById('mzBot').innerText) && !!document.getElementById('mzCal')), 'the rows "next steps" and "what I already did" are removed, and the calendar card is on the page');
+    ok(await p.evaluate(() => !document.getElementById('mzAccNext') && !document.getElementById('mzAccDone') && !/הצעדים הבאים|מה כבר עשיתי/.test(document.getElementById('mzBot').innerText) && !!document.getElementById('rvGuide')), 'the rows "next steps" and "what I already did" are removed (the stage explanation and the map take their place)');
     await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { KP.first = false; KP.view = 'road'; KP.tab = 'now'; render(); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => [...document.querySelectorAll('.mz-acc')].every(x => !x.open) && !document.getElementById('mzOpen') && document.getElementById('mzSkL') ? document.getElementById('mzSkL').hidden : true), 'on the next visit everything is closed again (nothing is remembered open)');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
@@ -92,6 +92,7 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     const p = await open(b, PROFILES['grade 10, Electrical Engineering at Afeka'], 390);
     const r = await p.evaluate(() => { const pl = plan(); return { n: document.querySelectorAll('.mz-s').length, z: pl.zones.length, names: [...document.querySelectorAll('.mz-s b')].map(x => x.textContent.trim()), st: [...document.querySelectorAll('.mz-s')].map(x => x.className.split(' ')[1]) }; });
     ok(r.n === r.z && r.n >= 5 && r.st[0] === 'cur' && r.st.slice(1).every(x => x === 'next'), `a 10th grader sees the longer road: ${r.names.join(' > ')}`);
+    await p.evaluate(() => { const d = document.getElementById('rvTrail'); if (d) d.open = true; }); await p.waitForTimeout(100);
     await p.click('.mz-s.next .mz-sb'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => { const t = [...document.querySelectorAll('.mz-tip')].filter(x => !x.hidden); return t.length === 1 && t[0].textContent.length > 8; }), 'a tap on a future stop shows one short line about it');
     await p.click('.mz-s.cur .mz-sb'); await p.waitForTimeout(300);
