@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-E7lyePr9L3DzXb5qTesLb3kmcnG9/66fL6YUTGlb8vs=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KoLg8z9Qt7eRzxqyjU+EO0Jn069E962QQeLp2iBt0zs=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -5837,6 +5837,14 @@ html .mz-act .btn.primary:active{transform:scale(.98);box-shadow:0 6px 12px -8px
 .wz-b{display:flex;gap:8px;align-items:center}
 .wz-q{margin-top:14px;padding:12px;border-radius:16px;background:#F0F7FD}
 .wz-h{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#FFF6DB;color:#5A3C00;font:500 var(--fs-2)/1.6 var(--head)}
+
+/* ---- phase 7: the planning centre ---- */
+.wz-hub{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.wz-hc{display:flex;gap:12px;align-items:center;width:100%;min-height:68px;padding:10px 14px;border-radius:18px;border:1.5px solid #D9DEEF;background:#fff;font:inherit;color:var(--ink);text-align:start;cursor:pointer}
+.wz-hc:hover{border-color:#3B5BDB;background:#F5F7FF}.wz-hc b{display:block;font:700 var(--fs-3) var(--head)}.wz-hc small{display:block;color:var(--ink2);font:500 var(--fs-1) var(--head)}
+.wz-bk{margin:6px 0 2px}.wz-bk .linkbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700}
+.jc h2{display:flex;justify-content:space-between;align-items:center}.jc-p{font:700 var(--fs-3) var(--head);color:#17874A}
+.mc-late{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;padding:8px 12px;border-radius:12px;background:#FFF6DB;color:#5A3C00;font:600 var(--fs-2) var(--head)}.mc-late svg{width:18px;height:18px;flex:none}
 /* ---- phase 3i: the home of my paths: the list first, then the questionnaire (same language as the path screen) ---- */
 .hb-page{padding-inline:16px}
 .hb-cols{display:flex;flex-direction:column;gap:16px;padding-top:6px}
@@ -12624,6 +12632,7 @@ function pth(){
   p.bp=Array.isArray(p.bp)?p.bp.filter(x=>isObj(x)&&typeof x.k==='string'&&own(SN,x.k)&&nin(x.to,1,100)).slice(0,14).map(x=>({k:x.k,to:Math.round(x.to),e:typeof x.e==='string'&&/^bag-[wsb]-\w+$/.test(x.e)?x.e:''})):[]; /* phase 4d: my bagrut improvement plan */
   p.rg=isObj(p.rg)?{docs:isObj(p.rg.docs)?Object.fromEntries(Object.keys(p.rg.docs).filter(k=>/^\w{1,12}$/.test(k)&&p.rg.docs[k]).slice(0,20).map(k=>[k,1])):{}}:{docs:{}}; /* phase 6: the registration checklist */
   p.dr=isObj(p.dr)?{chk:isObj(p.dr.chk)?Object.fromEntries(Object.keys(p.dr.chk).filter(k=>/^\w{1,12}$/.test(k)&&p.dr.chk[k]).slice(0,20).map(k=>[k,1])):{}}:{chk:{}}; /* ...and the housing checklist */
+  p.tb=isObj(p.tb)&&isObj(p.tb.chk)?{chk:Object.fromEntries(Object.keys(p.tb.chk).filter(k=>/^\w{1,16}$/.test(k)&&p.tb.chk[k]).slice(0,30).map(k=>[k,1]))}:{chk:{}}; /* phase 7: ticks of the open day, English and the first-year plans */
   p.pp=isObj(p.pp)?{n:[2,3,4].includes(p.pp.n)?p.pp.n:3}:{n:3}; /* phase 5: sessions a week of my psychometric preparation */
   p.pick=Array.isArray(p.pick)?[...new Set(p.pick.filter(idOk))].slice(0,80):[]; /* ids of official dates I picked: a name, nothing else */
   p.start=nin(p.start,2000,2100)?Math.round(p.start):0;p.sess=typeof p.sess==='string'&&/^[\w-]{1,24}$/.test(p.sess)?p.sess:'';p.lab=labNorm(p.lab);p.goalP=nin(p.goalP,0,800)?p.goalP:0;
@@ -14140,6 +14149,8 @@ function mzHelp(pl,t){
   const X=pl.X,I=X.I,L=[],u=x=>httpUrl(x||'');
   if(t.mw)return {p:t.s,links:L,acts:t.acts};
   if(t.id==='numbers')return {p:X.real?'מעדכנים את הציונים, והחישוב מתעדכן. אפשר גם הערכה.':'מזינים ממוצע בגרות ופסיכומטרי, גם הערכה. בלי זה אי אפשר לחשב כמה חסר.',nums:true,lab:true,links:L};
+  const TBM={svcPlan:'svc',svcKeep:'svc',openDay:'od',eng:'eng',routine:'yr',first:'yr',orient:'yr',courses:'yr'};
+  if(TBM[t.id])return {p:TBX[TBM[t.id]].intro,wiz:tbWizHTML(TBM[t.id],pl),links:L};
   if(['docs','reg'].includes(t.id))return {p:'מכינים את המסמכים, קובעים תאריך הגשה, והשלבים נכנסים ליומן.',wiz:rgWizHTML(pl),links:L};
   if(['schol','fin'].includes(t.id))return {p:'רואים אילו מלגות נראות מתאימות לפי מה שסיפרתי, ומוסיפים אותן למעקב.',wiz:scWizHTML(pl),links:L};
   if(t.id==='dorm')return {p:'מחליטים איפה גרים, ובונים לוח זמנים לחיפוש או להרשמה.',wiz:drWizHTML(pl),links:L};
@@ -14231,10 +14242,7 @@ function mzBottomHTML(pl){
   const row=(id,c,ic,title,inner)=>`<details class="mz-acc" id="${id}"><summary>${tile(c,ic)}<span class="mz-rl">${title}</span></summary><div class="mz-accb">${inner}</div></details>`;
   return `<section class="mz-bot" id="mzBot" aria-label="עוד">
     ${hs?row('mzAccBey','t1','compass','הרחבת אופקים',`<div id="kpBeyond"></div>`):''}
-    ${safe(()=>{const t=pl.tasks.find(x=>x.id==='bagImp');return t?`<button type="button" class="mz-rowb" data-bpopen>${tile('t3','book')}<span class="mz-rl">תוכנית שיפור בגרויות<small>${esc(bpGet().filter(x=>x.to).length?bpSumLine():'בוחרים מקצועות, יעדים ומועדים')}</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>`:''},'')}
-    <button type="button" class="mz-rowb" data-wzopen="rg">${tile('t3','doc')}<span class="mz-rl">הרשמה למוסד<small>מסמכים ושלבים עד ההגשה</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
-    <button type="button" class="mz-rowb" data-wzopen="sch">${tile('t4','coin')}<span class="mz-rl">מלגות שמתאימות לי<small>${esc(safe(()=>{const n=scMatches().length;return n?(n===1?'מלגה אחת':n+' מלגות')+' נראות מתאימות':'לפי מה שסיפרתי'},'לפי מה שסיפרתי'))}</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
-    ${(pl.X.prof.house)==='home'?'':`<button type="button" class="mz-rowb" data-wzopen="dorm">${tile('t1','pin')}<span class="mz-rl">מגורים<small>מעונות או דירה, ולוח זמנים</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>`}
+    <button type="button" class="mz-rowb" data-wzhub>${tile('t3','map')}<span class="mz-rl">התכנון שלי<small>בגרויות, פסיכומטרי, הרשמה, מלגות, מגורים ועוד</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
     <button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">בדיקת ציונים<small>לשחק עם הציונים, בלי לחץ</small></span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button>
     <button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span><span class="mz-go" aria-hidden="true">${ki('expand')}</span></button></section>`}
 
@@ -14309,6 +14317,7 @@ function bpCommit(focusSel){
   logAct();pthSave();PLC=null;
   const pl=safe(plan,null);if(!pl)return;
   const root=$('#bpRoot');if(root)root.innerHTML=bpWizHTML(pl);
+  const wo=$('#wzOv');if(wo&&wo.dataset.wz==='bag')wo.innerHTML=wzBody('bag',pl);
   const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');
   const hd=$('#mzCard .mz-t'),t=pl.tasks.find(x=>x.id==='bagImp');if(hd&&t)hd.textContent=t.t;
   safe(updateRing);if(focusSel)refocus(focusSel)}
@@ -14324,6 +14333,7 @@ function mzCalHTML(pl){
   const rowH=x=>{const n=daysTo(x.d),dt=new Date(x.d+'T00:00:00');
     return `<li class="mc-r"><span class="mc-d" aria-hidden="true"><b class="num">${dt.getDate()}</b><small>${esc(HMON[dt.getMonth()])}</small></span><span class="mc-t"><b>${esc(x.say||x.t)}</b><small>${esc(cuRel(n))}</small></span></li>`};
   return `<section class="mc" aria-labelledby="mcH"><div class="mc-hd">${tile}<h2 id="mcH">היומן שלי</h2></div>
+    ${safe(()=>{const n=cuItems(pl).filter(cuLate).length;return n?`<p class="mc-late">${ki('clock')}<span>${n===1?'דבר אחד':n+' דברים'} עברו את התאריך. זה קורה לכולם.</span><button type="button" class="linkbtn" data-mcmove>להזיז הכול למחר</button></p>`:''},'')}
     ${safe(()=>{const w=cuWeek(cuItems(pl));return w.plan||w.tasks?`<p class="mc-w">${ki('clock')}<span>השבוע: ${w.plan?`${cuHrs(w.plan)} של למידה מתוכננות${w.done?`, ${cuHrs(w.done)} כבר בוצעו`:''}`:''}${w.plan&&w.tasks?' · ':''}${w.tasks?(w.tasks===1?'משימה אחת פתוחה':w.tasks+' משימות פתוחות'):''}</span></p>`:''},'')}
     ${L.length?`<ul class="mc-l">${L.map(rowH).join('')}</ul>`:`<p class="mc-e">עוד אין כאן תאריכים. כשאבחר מועד בחינה או אוסיף משימה, הם יופיעו כאן.</p>`}
     <div class="mc-a"><button type="button" class="mz-sec" data-ktab="cal">${ki('cal')}<span>ליומן המלא</span></button><button type="button" class="mz-sec" data-cu="add:|task">${FIC.plus}<span>הוספה ליומן</span></button><button type="button" class="mz-sec" data-cu="pick">${ki('book')}<span>מועדי בחינות</span></button></div></section>`}
@@ -14366,7 +14376,8 @@ function psWizHTML(pl){
     ${items?`<p class="bp-cal">${ki('cal')}<span>${items} מפגשי הכנה בלוח שלי. כל מפגש אפשר להזיז או למחוק ביומן. המפגש האחרון לפני המועד הוא בחינה מלאה בתנאי אמת.</span><button type="button" class="linkbtn" data-ktab="cal">לפתוח את היומן</button></p>`:''}</div>`}
 function psCommit(msg){
   logAct();pthSave();PLC=null;const pl=safe(plan,null);if(!pl)return;
-  const root=$('#bpRoot');if(root)root.innerHTML=psWizHTML(pl);
+  const root=$('#bpRoot');if(root&&['prep','psyReg','psyRe'].includes(KP.mzOpen))root.innerHTML=psWizHTML(pl);
+  const wo=$('#wzOv');if(wo&&wo.dataset.wz==='psy')wo.innerHTML=wzBody('psy',pl);
   const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');
   if(msg){toast(msg);say(msg)}safe(updateRing)}
 document.addEventListener('click',e=>{
@@ -14387,7 +14398,7 @@ function mzJourneyHTML(pl){
   const here=[stg,sc.b?`ממוצע בגרות ${fmt(sc.b,1)}`:'',sc.p?`פסיכומטרי ${sc.p}`:''].filter(Boolean).join(' · ')||'עוד לא הזנתי ציונים';
   const q=qzInfo(),match=q&&[...q.occs,...(q.day?[q.day]:[])].filter(o=>safe(()=>occDegs(o.id).main.some(x=>x.d.id===X.d.id),false));
   const why=q?(match&&match.length?`מהשאלון: ${esc(q.w.n)}. התואר שבחרתי מוביל ל${esc(match[0].n)}, וזה מתאים למה שענית.`:`מהשאלון: ${esc(q.w.n)} (למשל ${esc(q.occs.map(o=>o.n).slice(0,2).join(' או '))}). ${q.day?`ביום העבודה בחרתי את ${esc(q.day.n)}. `:''}שווה לבדוק אם ${esc(X.d.n)} הוא הדרך, או לצד התואר גם <button type="button" class="linkbtn" data-go="dir">לראות שוב את התוצאות</button>.`):'עוד לא עניתי על שאלון הכיוון. <button type="button" class="linkbtn" data-hqstart>חמש דקות, והמסלול נהיה מותאם יותר</button>.';
-  return `<section class="jc" aria-labelledby="jcH"><h2 id="jcH">המסע שלי</h2>
+  return `<section class="jc" aria-labelledby="jcH"><h2 id="jcH">המסע שלי<span class="jc-p num" aria-label="${pl.pct} אחוז מהדרך">${pl.pct}%</span></h2><div class="wz-bar" aria-hidden="true"><i style="width:${pl.pct}%"></i></div>
     <ol class="jc-l"><li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('user')}</span><span><small>איפה אני</small><b>${esc(here)}</b></span></li>
       <li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('flag')}</span><span><small>מה חסר</small><b>${esc(st.h||'להזין ציונים כדי לדעת')}</b></span></li>
       <li class="jc-n"><span class="jc-i" aria-hidden="true">${ki('cap')}</span><span><small>לאן אני הולך</small><b>${esc(X.d.n)}</b><em>${esc(X.I.n)}</em></span></li></ol>
@@ -14412,7 +14423,7 @@ function mzTipsHTML(pl){
    Each is a small plan of my own: a checklist built from my profile (registration), the scholarships that fit what I told the site (with the one next question), and where I will live with a
    time line. The dates I type come from the institution's own site (we never invent a deadline); the steps counted back from them go to my calendar as tasks (my-rg-*, my-dr-*). */
 const drStartY=()=>startY()||(today0().getMonth()>=9?today0().getFullYear()+1:today0().getFullYear()); /* the October of the next studies, when I did not pick a year */
-const wzEnsure=P=>{if(!P)return P;if(!P.rg||!P.rg.docs)P.rg={docs:{}};if(!P.dr||!P.dr.chk)P.dr={chk:{}};if(!P.pp)P.pp={n:3};if(!Array.isArray(P.bp))P.bp=[];return P};
+const wzEnsure=P=>{if(!P)return P;if(!P.tb||!P.tb.chk)P.tb={chk:{}};if(!P.rg||!P.rg.docs)P.rg={docs:{}};if(!P.dr||!P.dr.chk)P.dr={chk:{}};if(!P.pp)P.pp={n:3};if(!Array.isArray(P.bp))P.bp=[];return P};
 const wzTasks=(prefix,L)=>{const P=pth();if(!P)return 0;P.dates=P.dates.filter(c=>!String(c.id).startsWith(prefix));
   const t=todayISO(),ok=L.filter(x=>x.d>=t);ok.forEach(x=>P.dates.push({id:prefix+x.k,t:x.t,d:x.d,kind:x.kind||'task'}));return ok.length};
 const wzMine=prefix=>((pth()||{}).dates||[]).filter(x=>String(x.id).startsWith(prefix));
@@ -14421,7 +14432,8 @@ function wzPaint(msg){
   logAct();pthSave();PLC=null;const pl=safe(plan,null);if(!pl)return;
   const r=$('#bpRoot'),o=$('#wzOv');
   if(r&&['docs','reg','schol','fin','dorm'].includes(KP.mzOpen)){const id=KP.mzOpen;r.innerHTML=id==='dorm'?drWizHTML(pl):['schol','fin'].includes(id)?scWizHTML(pl):rgWizHTML(pl)}
-  if(o){const k=o.dataset.wz;o.innerHTML=k==='dorm'?drWizHTML(pl):k==='sch'?scWizHTML(pl):rgWizHTML(pl)}
+  else if(r&&TBM_OPEN[KP.mzOpen])r.innerHTML=tbWizHTML(TBM_OPEN[KP.mzOpen],pl)
+  if(o)o.innerHTML=wzBody(o.dataset.wz,pl)
   const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');
   if(msg){toast(msg);say(msg)}safe(updateRing)}
 /* ---------- registration: the checklist is mine, the date comes from the institution ---------- */
@@ -14478,24 +14490,92 @@ function drWizHTML(pl){
     ${hs?'':'<p class="fine bp-fn">קודם בוחרים. זה משנה את שאר הצעדים.</p>'}</div>`}
 function drSetHouse(v){S.prof={...(S.prof||{}),house:v};store.set('prof',S.prof);PLC=null}
 document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('[data-rgd],[data-rgclear],[data-wzq],[data-wzqs],[data-drh],[data-drc],[data-drbuild],[data-drclear],[data-wzopen]');if(!a)return;const d=a.dataset,P=wzEnsure(pth());if(!P)return;
+  const a=e.target.closest&&e.target.closest('[data-rgd],[data-rgclear],[data-wzq],[data-wzqs],[data-drh],[data-drc],[data-drbuild],[data-drclear],[data-wzopen],[data-wzhub],[data-tbc],[data-tbclear]');if(!a)return;const d=a.dataset,P=wzEnsure(pth());if(!P)return;
   if(d.rgd!==undefined){if(P.rg.docs[d.rgd])delete P.rg.docs[d.rgd];else P.rg.docs[d.rgd]=1;wzPaint();refocus('[data-rgd="'+d.rgd+'"]')}
   else if(d.rgclear!==undefined){wzTasks('my-rg-',[]);P.rg.close='';wzPaint('השלבים הוסרו מהיומן')}
   else if(d.wzq!==undefined){const [k,v]=d.wzq.split('|'),q=SCQ().find(x=>x.k===k);if(q&&q.o.some(o=>String(o[0])===v)){schSetProf(k,v);wzPaint('נשמר. הרשימה התעדכנה')}}
   else if(d.wzqs!==undefined){if(['svc','res','reg','first','inc'].includes(d.wzqs)){schS().skip[d.wzqs]=1;schSave();wzPaint()}}
   else if(d.drh!==undefined){drSetHouse(d.drh);wzPaint();refocus('[data-drh="'+d.drh+'"]')}
   else if(d.drc!==undefined){if(P.dr.chk[d.drc])delete P.dr.chk[d.drc];else P.dr.chk[d.drc]=1;wzPaint();refocus('[data-drc="'+d.drc+'"]')}
+  else if(d.tbc!==undefined){const [k,id]=d.tbc.split(':');if(P.tb.chk[id])delete P.tb.chk[id];else P.tb.chk[id]=1;wzPaint();refocus('[data-tbc="'+d.tbc+'"]')}
+  else if(d.tbclear!==undefined){wzTasks(TBX[d.tbclear].pre,[]);wzPaint('השלבים הוסרו מהיומן')}
   else if(d.drclear!==undefined){wzTasks('my-dr-',[]);wzPaint('השלבים הוסרו מהיומן')}
   else if(d.drbuild!==undefined){const pl=safe(plan,null),Y=pl&&drStartY(),o=Y?Y+'-10-01':'';
     const k=o?wzTasks('my-dr-',[{k:'a',d:wzBack(o,90),t:'להתחיל לחפש דירה ולשאול סטודנטים איפה מוצאים'},{k:'b',d:wzBack(o,45),t:'לסגור דירה ושותפים'},{k:'c',d:wzBack(o,10),t:'לארגן את המעבר: חוזה, חשבונות והובלה'}]):0;
     wzPaint(k?`נוספו ${k} שלבים ליומן`:'אין מספיק זמן לשלבים. כדאי להתחיל לחפש כבר עכשיו')}
   else if(d.wzopen!==undefined){const pl=safe(plan,null);if(!pl)return;const k=d.wzopen;
-    openOv(`<h2>${k==='sch'?'מלגות שמתאימות לי':k==='dorm'?'מגורים':'הרשמה'}</h2><div id="wzOv" data-wz="${k}">${k==='dorm'?drWizHTML(pl):k==='sch'?scWizHTML(pl):rgWizHTML(pl)}</div>`,'cu-sheet')}});
+    wzOpen(k)}
+  else if(d.wzhub!==undefined)wzOpen('hub')});
 document.addEventListener('submit',e=>{
-  const f=e.target;if(f.id!=='rgForm'&&f.id!=='drForm')return;e.preventDefault();const P=wzEnsure(pth()),X=safe(plan,null)&&plan().X;if(!P||!X)return;
+  const f=e.target;if(f.id==='tbForm'){e.preventDefault();const k=f.dataset.tb,X=safe(plan,null)&&plan().X,v=f.querySelector('input[type=date]').value;if(!X||!TBX[k])return;if(!isoOk(v)){toast('בוחרים תאריך');return}
+    const n=TBX[k].go(v,X);wzPaint(n?`נוספו ${n} שלבים ליומן`:'התאריך כבר עבר');return}
+  if(f.id!=='rgForm'&&f.id!=='drForm')return;e.preventDefault();const P=wzEnsure(pth()),X=safe(plan,null)&&plan().X;if(!P||!X)return;
   const v=f.querySelector('input[type=date]').value;if(!isoOk(v)){toast('בוחרים תאריך');return}
   if(f.id==='rgForm'){P.rg.close=v;const k=wzTasks('my-rg-',[{k:'a',d:wzBack(v,21),t:'להשלים את המסמכים להרשמה'},{k:'b',d:wzBack(v,10),t:'לבדוק שהכול מוכן: טפסים, ציונים ותשלום'},{k:'c',d:wzBack(v,3),t:'להגיש את ההרשמה'},{k:'d',d:v,t:`סגירת ההרשמה ל${X.I.n}`,kind:'event'}]);wzPaint(k?`נוספו ${k} שלבים ליומן`:'המועד כבר עבר')}
   else{const k=wzTasks('my-dr-',[{k:'a',d:wzBack(v,14),t:'לאסוף מסמכים להרשמה למעונות'},{k:'b',d:wzBack(v,3),t:'להגיש בקשה למעונות'},{k:'c',d:v,t:'סגירת ההרשמה למעונות',kind:'event'}]);wzPaint(k?`נוספו ${k} שלבים ליומן`:'המועד כבר עבר')}});
+
+/* ================= phase 7: the planning centre, and four more plans (service, open day, English, the first year) =================
+   One list of everything the companion plans, each card opening its plan; the steps of a plan are counted back (or forward) from a date I type from the institution's own page. */
+const wzFwd=(iso,n)=>wzBack(iso,-n);
+const TBM_OPEN={svcPlan:'svc',svcKeep:'svc',openDay:'od',eng:'eng',routine:'yr',first:'yr',orient:'yr',courses:'yr'};
+const TBX={
+  svc:{t:'עד השחרור',ic:'flag',pre:'my-sv-',d:'שלבים קטנים לפני הסוף של השירות, כדי לא להתחיל מאפס',
+    intro:'בוחרים תאריך שחרור, ואני מפזר שלבים קטנים לפניו: פסיכומטרי, מלגות, בחירת תארים והרשמה.',ask:'מתי השחרור או סוף השירות?',btn:'לבנות לי שלבים',get:()=>(pth()||{}).end||'',
+    go(v){const P=pth();if(P)P.end=v;return wzTasks(this.pre,[{k:'a',d:wzBack(v,180),t:'להתחיל תרגול קל לפסיכומטרי'},{k:'b',d:wzBack(v,150),t:'לבדוק מועדי פסיכומטרי ולהירשם'},{k:'c',d:wzBack(v,120),t:'לבדוק מלגות והטבות למשוחררים'},{k:'d',d:wzBack(v,90),t:'לבחור שניים או שלושה תארים ומוסדות'},{k:'e',d:wzBack(v,45),t:'לבדוק מועדי הרשמה באתרי המוסדות'},{k:'f',d:v,t:'סוף השירות',kind:'event'}])},
+    list:[['ex','לדבר עם מישהו ששוחרר לפני שנה ולמד: מה הוא היה עושה אחרת'],['tm','להחליט כמה שעות בשבוע אני מוכן להשקיע בזמן השירות'],['sv','לבדוק אילו זכויות מגיעות לי לפי סוג השירות']]},
+  od:{t:'יום פתוח',ic:'compass',pre:'my-od-',d:'להכין שאלות לפני, ולסכם אחרי',
+    intro:'מקלידים את תאריך היום הפתוח מאתר המוסד, ואני מוסיף תזכורת להכין שאלות ותזכורת לסכם.',ask:'מתי היום הפתוח (לפי אתר המוסד)?',btn:'לבנות לי שלבים',get:()=>'',
+    go(v,X){return wzTasks(this.pre,[{k:'a',d:wzBack(v,7),t:`להכין שאלות ליום הפתוח ב${X.I.n}`},{k:'b',d:v,t:`יום פתוח ב${X.I.n}`,kind:'event'},{k:'c',d:wzFwd(v,1),t:'לכתוב מה אהבתי, מה הפריע לי ומה עוד לבדוק'}])},
+    list:[['q1','איך נראה יום לימודים רגיל בתואר, ומה העומס'],['q2','מה עושים הבוגרים, ואיפה הם עובדים'],['q3','אילו קורסים בשנה הראשונה, ואיך נראית המערכת'],['q4','איך מקבלים מקום במעונות ומה האפשרויות לדירה'],['q5','מה עושים אם קשה: עזרה בלימודים, שעות קבלה ותמיכה'],['q6','לדבר עם סטודנט או סטודנטית מהתואר ולשאול מה הם היו רוצים לדעת מראש']]},
+  eng:{t:'אנגלית',ic:'globe',pre:'my-en-',d:'תרגול קצר וקבוע לפני מבחן האנגלית',
+    intro:'בוחרים עד מתי אני רוצה להיות מוכן, ואני בונה מפגשי תרגול קצרים ביומן.',ask:'עד מתי אני רוצה להיות מוכן באנגלית?',btn:'לבנות לי מפגשי תרגול',get:()=>'',
+    go(v){const L=[],t0=today0();t0.setDate(t0.getDate()+1);const far=new Date(v+'T00:00:00');far.setDate(far.getDate()-56);if(far>t0)t0.setTime(far.getTime());const end=new Date(v+'T00:00:00');
+      const T=['אנגלית: אוצר מילים','אנגלית: הבנת הנקרא','אנגלית: תרגול מלא'];for(let d=new Date(t0);d<=end&&L.length<24;d.setDate(d.getDate()+1)){if(d.getDay()===0||d.getDay()===3)L.push({k:isoD(d),d:isoD(d),t:T[L.length%T.length],kind:'study'})}return wzTasks(this.pre,L)},
+    list:[['a','לבדוק מה המוסד דורש: אמירנט, פטור או רמה'],['b','לתרגל בכל מפגש גם קריאה בקול או כתיבה קצרה']]},
+  yr:{t:'השנה הראשונה',ic:'cap',pre:'my-yr-',d:'ההתחלה, הקורסים והשגרה',
+    intro:'מקלידים את תאריך תחילת הלימודים מאתר המוסד, ואני בונה את השבועות שלפניו ואת השגרה בשבועות הראשונים.',ask:'מתי מתחילים הלימודים (לפי אתר המוסד)?',btn:'לבנות לי לוח',get:()=>'',
+    go(v,X){const L=[{k:'a',d:wzBack(v,21),t:`להירשם לקורסים של הסמסטר הראשון ב${X.I.n}`},{k:'b',d:wzBack(v,10),t:'לבדוק ימי היכרות וללכת אליהם'},{k:'c',d:wzBack(v,3),t:'לארגן תיק, מחשב וחומרים ליום הראשון'},{k:'d',d:v,t:'היום הראשון ללימודים',kind:'event'}];
+      for(let w=0;w<6;w++){const d=wzFwd(v,7*w+2);L.push({k:'s'+w,d,t:w?'שגרת לימוד: מפגש קבוע של סיכום וחזרה':'שגרת לימוד: לקבוע שעות קבועות לשבוע',kind:'study'})}return wzTasks(this.pre,L)},
+    list:[['a','להכיר שני סטודנטים בשבוע הראשון'],['b','לדעת איפה ומתי שעות הקבלה של המרצים'],['c','לשמור עותק דיגיטלי של כל המסמכים']]}
+};
+function tbWizHTML(k,pl){
+  const T=TBX[k],P=wzEnsure(pth()),mine=wzMine(T.pre).sort((a,b)=>a.d.localeCompare(b.d)),v=T.get();
+  return `<div class="ps-in"><p class="bp-h">${esc(T.ask)}</p>
+    <form class="wz-f" id="tbForm" data-tb="${k}"><div class="wz-r"><input type="date" required aria-label="${esc(T.ask)}" value="${esc(v)}"><button class="btn primary" type="submit">${esc(T.btn)}</button></div></form>
+    ${mine.length?`<ul class="wz-t">${mine.slice(0,8).map(x=>`<li><b>${esc(x.t)}</b><small>${esc(dShort(x.d))} · ${esc(inN(daysTo(x.d)))}</small></li>`).join('')}${mine.length>8?`<li><small>ועוד ${mine.length-8}, ביומן</small></li>`:''}</ul><p class="bp-cal">${ki('cal')}<span>השלבים בלוח שלי, ואפשר להזיז או למחוק כל אחד ביומן.</span><button type="button" class="linkbtn" data-tbclear="${k}">להסיר</button></p>`:''}
+    <p class="bp-h">${k==='od'?'מה כדאי לשאול':'כדאי לזכור'}</p>
+    <ul class="wz-l">${T.list.map(([id,t])=>`<li><button type="button" class="wz-c${P.tb.chk[k+id]?' on':''}" data-tbc="${k}:${k+id}" role="checkbox" aria-checked="${!!P.tb.chk[k+id]}"><span class="wz-k" aria-hidden="true">${P.tb.chk[k+id]?ki('check'):''}</span><span><b>${esc(t)}</b></span></button></li>`).join('')}</ul></div>`}
+/* the planning centre: every plan of the companion in one place, the ones that fit my stage first */
+function wzPlans(pl){
+  const X=pl.X,stg=X.stg,hs=X.prof.house,bp=bpGet().filter(x=>x.to).length,sess=!!(pth()||{}).sess,sc=scMatches().length,tr=schS().items.length;
+  const cnt=pre=>wzMine(pre).length,line=(n,d)=>n?`${n} שלבים ביומן`:d;
+  const L=[['bag','book','שיפור בגרויות',bp?`${bp} מקצועות בתוכנית`:'מקצועות, יעדים ומועדים',/g1[012]|after|other|svc/.test(stg)?1:3],
+    ['psy','bolt','פסיכומטרי',sess?`מועד נבחר${cnt('my-pp-')?' · '+cnt('my-pp-')+' מפגשי הכנה':''}`:'מועד, יעד ולוח הכנה',X.hasP?3:1],
+    ['eng','globe','אנגלית',line(cnt('my-en-'),TBX.eng.d),X.q.tier>0?2:4],
+    ['od','compass','יום פתוח',line(cnt('my-od-'),TBX.od.d),2],
+    ['rg','doc','הרשמה למוסד',line(cnt('my-rg-'),'מסמכים ושלבים עד ההגשה'),stg==='g12'||stg==='after'||stg==='svc'?1:3],
+    ['sch','coin','מלגות',sc?`${sc} נראות מתאימות${tr?` · ${tr} במעקב`:''}`:'לפי מה שסיפרתי',2],
+    ['svc','flag','עד השחרור',line(cnt('my-sv-'),TBX.svc.d),stg==='svc'||stg==='g12'?1:4],
+    ['dorm','pin','מגורים',line(cnt('my-dr-'),hs==='home'?'נשארים בבית':'מעונות או דירה, ולוח זמנים'),hs==='home'?5:3],
+    ['yr','cap','השנה הראשונה',line(cnt('my-yr-'),TBX.yr.d),4]];
+  return L.sort((a,b)=>a[4]-b[4])}
+function wzHubHTML(pl){
+  return `<ul class="wz-hub">${wzPlans(pl).map(([k,ic,t,sub])=>`<li><button type="button" class="wz-hc" data-wzopen="${k}"><span class="mz-ri t3" aria-hidden="true">${ki(ic)}</span><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button></li>`).join('')}</ul>`}
+const WZ_T={bag:'שיפור בגרויות',psy:'פסיכומטרי',rg:'הרשמה',sch:'מלגות שמתאימות לי',dorm:'מגורים',svc:'עד השחרור',od:'יום פתוח',eng:'אנגלית',yr:'השנה הראשונה',hub:'התכנון שלי'};
+function wzBody(k,pl){
+  if(k==='hub')return wzHubHTML(pl);
+  const back=`<p class="wz-bk"><button type="button" class="linkbtn" data-wzhub>${ki('arrow','kp-flip')}כל התכנונים</button></p>`;
+  const b=k==='bag'?`<div class="bp">${bpWizHTML(pl)}</div>`:k==='psy'?psWizHTML(pl):k==='dorm'?drWizHTML(pl):k==='sch'?scWizHTML(pl):k==='rg'?rgWizHTML(pl):tbWizHTML(k,pl);
+  return back+b}
+function wzOpen(k){
+  const pl=safe(plan,null);if(!pl)return;
+  const h=`<h2>${esc(WZ_T[k]||'התכנון שלי')}</h2><div id="wzOv" data-wz="${k}">${wzBody(k,pl)}</div>`,ov=$('#wzOv');
+  if(ov){ov.dataset.wz=k;ov.innerHTML=wzBody(k,pl);const t=ov.closest('.sheet,.ov');const hh=t&&t.querySelector('h2');if(hh)hh.textContent=WZ_T[k]||'התכנון שלי';const f=ov.querySelector('button,input');if(f)f.focus({preventScroll:true});return}
+  openOv(h,'cu-sheet')}
+/* what slipped: the tasks of mine whose day has passed can all move to tomorrow, in one tap */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mcmove]');if(!b)return;const P=pth(),pl=safe(plan,null);if(!P||!pl)return;
+  const late=cuItems(pl).filter(cuLate),t=isoD(new Date(today0().getTime()+864e5));let n=0;late.forEach(x=>{const c=P.dates.find(c=>c.id===x.id);if(c){c.d=t;n++}});
+  logAct();pthSave();PLC=null;const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');toast(n?`הזזתי ${n} לפריטים למחר`:'אין מה להזיז');safe(updateRing)});
 /* in place: only what changed is drawn again, the page keeps its place and no section opens by itself */
 function mzRefresh(o){
   o=o||{};const pl=plan();if(!pl)return;const y=scrollY;
