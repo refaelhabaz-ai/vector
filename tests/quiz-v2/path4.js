@@ -45,6 +45,32 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
     await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
     ok(await p.evaluate(() => document.getElementById('cuD').value === isoD(new Date(today0().getTime() + 7 * 864e5))), `@${w} the quick date chips fill the date`);
     await p.evaluate(() => closeOv(true));
+    /* phase 6: registration, scholarships, housing */
+    await p.evaluate(() => document.querySelector('[data-wzopen="rg"]').click()); await p.waitForTimeout(300);
+    const nd = await p.evaluate(() => document.querySelectorAll('[data-rgd]').length);
+    ok(nd >= 4, `@${w} the registration checklist is built from my profile (${nd} items)`);
+    await p.click('[data-rgd="id"]'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => pth().rg.docs.id === 1 && /1 מתוך/.test(document.getElementById('wzOv').innerText)), `@${w} ticking a document is saved and counted`);
+    const close = await p.evaluate(() => isoD(new Date(today0().getTime() + 40 * 864e5)));
+    await p.fill('#rgD', close); await p.click('#rgForm [type=submit]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(c => { const L = pth().dates.filter(d => d.id.startsWith('my-rg-')); return L.length === 4 && L.some(d => d.d === c && d.kind === 'event') && L.every(d => d.d >= todayISO()); }, close), `@${w} a closing date from the institution becomes four steps in the calendar`);
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('[data-wzopen="sch"]').click()); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => document.querySelectorAll('#wzOv .wz-s').length >= 1 && /לפי מה שסיפרתי/.test(document.getElementById('wzOv').innerText)), `@${w} the scholarships that fit what I told the site, with a reminder that eligibility is not decided here`);
+    const hasQ = await p.evaluate(() => !!document.querySelector('[data-wzq]'));
+    if (hasQ) { const before = await p.evaluate(() => document.querySelector('[data-wzq]').dataset.wzq); await p.click('[data-wzq]'); await p.waitForTimeout(300);
+      ok(await p.evaluate(b => { const k = b.split('|')[0]; return !!(S.prof || {})[k] && (document.querySelector('[data-wzq]') ? document.querySelector('[data-wzq]').dataset.wzq.split('|')[0] !== k : true); }, before), `@${w} one answer sharpens the list and the next question comes`); }
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('[data-wzopen="dorm"]').click()); await p.waitForTimeout(300);
+    await p.click('[data-drh="dorm"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => S.prof.house === 'dorm' && document.querySelectorAll('[data-drc]').length === 4), `@${w} choosing dorms saves it in the profile and shows what to ask`);
+    await p.click('[data-drh="rent"]'); await p.waitForTimeout(200); await p.click('[data-drbuild]'); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-dr-')).length >= 1), `@${w} the flat search steps are in the calendar`);
+    await p.click('[data-drclear]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-dr-')).length === 0), `@${w} and can be removed`);
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    await p.reload(); await p.waitForTimeout(700);
+    ok(await p.evaluate(() => { const P = pth(); return P.rg && P.rg.docs.id === 1 && Array.isArray(P.bp) && P.pp && P.pp.n >= 2; }), `@${w} the plan data survives a reload`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
