@@ -4,6 +4,7 @@
 const { open, chromium } = require('./hub-lib.js');
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') + m); return c; };
+const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.getElementById('wzOv')))) { await p.evaluate(() => document.querySelector('[data-wzhub]').click()); await p.waitForTimeout(250); } await p.evaluate(k => document.querySelector(`[data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(300); };
 (async () => {
   const b = await chromium.launch();
   for (const w of [390, 1280]) {
@@ -46,7 +47,7 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
     ok(await p.evaluate(() => document.getElementById('cuD').value === isoD(new Date(today0().getTime() + 7 * 864e5))), `@${w} the quick date chips fill the date`);
     await p.evaluate(() => closeOv(true));
     /* phase 6: registration, scholarships, housing */
-    await p.evaluate(() => document.querySelector('[data-wzopen="rg"]').click()); await p.waitForTimeout(300);
+    await openPlan(p, 'rg');
     const nd = await p.evaluate(() => document.querySelectorAll('[data-rgd]').length);
     ok(nd >= 4, `@${w} the registration checklist is built from my profile (${nd} items)`);
     await p.click('[data-rgd="id"]'); await p.waitForTimeout(150);
@@ -55,13 +56,13 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
     await p.fill('#rgD', close); await p.click('#rgForm [type=submit]'); await p.waitForTimeout(300);
     ok(await p.evaluate(c => { const L = pth().dates.filter(d => d.id.startsWith('my-rg-')); return L.length === 4 && L.some(d => d.d === c && d.kind === 'event') && L.every(d => d.d >= todayISO()); }, close), `@${w} a closing date from the institution becomes four steps in the calendar`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    await p.evaluate(() => document.querySelector('[data-wzopen="sch"]').click()); await p.waitForTimeout(300);
+    await openPlan(p, 'sch');
     ok(await p.evaluate(() => document.querySelectorAll('#wzOv .wz-s').length >= 1 && /לפי מה שסיפרתי/.test(document.getElementById('wzOv').innerText)), `@${w} the scholarships that fit what I told the site, with a reminder that eligibility is not decided here`);
     const hasQ = await p.evaluate(() => !!document.querySelector('[data-wzq]'));
     if (hasQ) { const before = await p.evaluate(() => document.querySelector('[data-wzq]').dataset.wzq); await p.click('[data-wzq]'); await p.waitForTimeout(300);
       ok(await p.evaluate(b => { const k = b.split('|')[0]; return !!(S.prof || {})[k] && (document.querySelector('[data-wzq]') ? document.querySelector('[data-wzq]').dataset.wzq.split('|')[0] !== k : true); }, before), `@${w} one answer sharpens the list and the next question comes`); }
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    await p.evaluate(() => document.querySelector('[data-wzopen="dorm"]').click()); await p.waitForTimeout(300);
+    await openPlan(p, 'dorm');
     await p.click('[data-drh="dorm"]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => S.prof.house === 'dorm' && document.querySelectorAll('[data-drc]').length === 4), `@${w} choosing dorms saves it in the profile and shows what to ask`);
     await p.click('[data-drh="rent"]'); await p.waitForTimeout(200); await p.click('[data-drbuild]'); await p.waitForTimeout(300);
@@ -71,6 +72,26 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     await p.reload(); await p.waitForTimeout(700);
     ok(await p.evaluate(() => { const P = pth(); return P.rg && P.rg.docs.id === 1 && Array.isArray(P.bp) && P.pp && P.pp.n >= 2; }), `@${w} the plan data survives a reload`);
+    /* phase 7: the planning centre and four more plans */
+    await p.evaluate(() => { const e = document.querySelector('[data-ktgt]'); if (e) e.click(); }); await p.waitForTimeout(900);
+    await p.evaluate(() => document.querySelector('[data-wzhub]').click()); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelectorAll('#wzOv [data-wzopen]').length === 9), `@${w} the planning centre lists nine plans`);
+    for (const [k, pre, n] of [['od', 'my-od-', 3], ['yr', 'my-yr-', 7], ['svc', 'my-sv-', 3], ['eng', 'my-en-', 5]]) {
+      await p.evaluate(k => document.querySelector(`[data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(250);
+      const far = await p.evaluate(() => isoD(new Date(today0().getTime() + 200 * 864e5)));
+      await p.fill('#tbForm input[type=date]', far); await p.click('#tbForm [type=submit]'); await p.waitForTimeout(250);
+      const c = await p.evaluate(pre => pth().dates.filter(d => d.id.startsWith(pre)).length, pre);
+      ok(c >= n, `@${w} the "${k}" plan puts ${c} steps in the calendar`);
+      await p.click(`[data-tbclear="${k}"]`); await p.waitForTimeout(200);
+      ok(await p.evaluate(pre => pth().dates.filter(d => d.id.startsWith(pre)).length === 0, pre), `@${w} and "${k}" can be removed`);
+      await p.evaluate(() => document.querySelector('[data-wzhub]').click()); await p.waitForTimeout(200);
+    }
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    await p.evaluate(() => { const P = pth(); P.dates.push({ id: 'my-late1', t: 'משימה שעברה', d: isoD(new Date(today0().getTime() - 3 * 864e5)), kind: 'task' }); pthSave(); PLC = null; mzRefresh({}); }); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => !!document.querySelector('[data-mcmove]')), `@${w} a task that slipped shows "move everything to tomorrow"`);
+    await p.click('[data-mcmove]'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => pth().dates.find(d => d.id === 'my-late1').d === isoD(new Date(today0().getTime() + 864e5)) && !document.querySelector('[data-mcmove]')), `@${w} and it moves to tomorrow`);
+    ok(await p.evaluate(() => /%/.test(document.getElementById('mzJc').innerText)), `@${w} the journey card shows the progress`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
