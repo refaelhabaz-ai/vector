@@ -8,7 +8,7 @@ const prof = { bag: 'full', psy: 'has', heb: 'he', reg: 'c', stage: 'g12' };
 const QDONE = () => { const st = VQE.init(vqEnv()), ans = []; for (let g = 0; g < 40; g++) { const nx = VQE.next(st); if (nx.done) break; const Q = VQE.Q[nx.id]; let a; if (nx.id === 'DAY') { const c = VQR.dayCards(st); a = { q: 'DAY', picks: ['DAY_pick'], occ: c[0].occ, never: null }; } else { a = { q: nx.id, picks: Q.fmt === 'multi' ? Q.options.slice(0, Q.maxPick).map(o => o.id) : [Q.options[0].id] }; if (nx.w) a.w = nx.w; } VQE.apply(st, a); ans.push(a); } VQU.answers = ans; VQU.done = Date.now(); vqSave(); VQU.mode = 'intro'; };
 async function open(b, w, n, qdone) {
   const cx = await b.newContext({ viewport: { width: w, height: w < 500 ? 844 : 900 } }), p = await cx.newPage();
-  p.setDefaultTimeout(8000); p.errs = []; p.on('pageerror', e => p.errs.push(String(e)));
+  p.setDefaultTimeout(8000); p.errs = []; p.on('pageerror', e => p.errs.push(String(e.stack || e).split('\n').slice(0, 3).join(' | ')));
   await p.addInitScript(([prof]) => { try { localStorage.setItem('kivun3.jrn', '{"p":1}'); localStorage.setItem('kivun3.seenProf', 'true'); localStorage.setItem('kivun3.jnTip', '1'); localStorage.setItem('kivun3.prof', JSON.stringify(prof)); localStorage.setItem('kivun3.scores', '{"b":92,"p":640}'); } catch (e) {} }, [prof]);
   await p.goto(URL); await p.waitForTimeout(500);
   await p.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<button id="tpadd" data-padd="d20" style="position:fixed;top:0;left:0">x</button>'); document.getElementById('tpadd').click(); }); await p.waitForTimeout(1300);

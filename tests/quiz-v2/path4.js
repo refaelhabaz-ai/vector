@@ -45,7 +45,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(pp.n >= 8 && pp.n <= 30 && pp.all && /כמותית/.test(pp.first) && pp.last < pp.ex && pp.n2 === 2, `@${w} the preparation schedule is in the calendar (${pp.n} study sessions, two a week, all before the sitting)`);
     await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
-    ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText; return /שלב/.test(h) && /\d+%/.test(h) && h.includes(plan().X.d.n) && h.includes(plan().X.I.n); }), `@${w} the header: the degree, the institution and the stage I am in`);
+    ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText; return /\d+ מתוך \d+ צעדים/.test(h) && /\d+%/.test(h) && h.includes(plan().X.d.n) && h.includes(plan().X.I.n); }), `@${w} the header: the degree, the institution and the stage I am in`);
     await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
     await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
@@ -114,6 +114,23 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => document.querySelector('#mzMap [data-jmz]').click()); await p.waitForTimeout(250);
     ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} a stage opens its explanation`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    /* phase 13-14: Vecti is with me, and the reward layer */
+    await roadPage(p);
+    const cm = await p.evaluate(() => ({ t: (document.querySelector('#rvCmp .vc-t') || {}).textContent || '', q: document.querySelectorAll('#rvCmp .vc-q').length, skip: !!document.querySelector('#rvCmp [data-kmzskip]') }));
+    ok(cm.t.length > 20 && cm.q >= 2, `@${w} Vecti speaks in a message with quick replies: "${cm.t.slice(0, 40)}"`);
+    await p.click('#rvCmp [data-vcq="hard"]'); await p.waitForTimeout(200);
+    const cm2 = await p.evaluate(() => ({ t: document.querySelector('#rvCmp .vc-t').textContent, skip: !!document.querySelector('#rvCmp [data-kmzskip]'), small: !!document.querySelector('#rvCmp [data-vcq="small"]') }));
+    ok(/אין לחץ/.test(cm2.t) && cm2.skip && cm2.small, `@${w} "this is hard for me" is met with calm and three gentle ways on`);
+    await p.click('#rvCmp [data-vcq="later"]'); await p.waitForTimeout(200);
+    const rw = await p.evaluate(() => ({ lv: LV.some(l => (document.querySelector('.jb-lv b') || {}).textContent === l[1]), dots: document.querySelectorAll('.jb-wk span').length, goal: /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test((document.getElementById('rvGoal') || {}).innerText || ''), ach: !!document.querySelector('[data-jbach]') }));
+    ok(rw.lv && rw.dots === 7 && rw.goal && rw.ach, `@${w} a level with a name, the seven days of the week, how close the next stage is, and the achievements`);
+    await p.evaluate(() => document.querySelector('[data-jbach]').click()); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelectorAll('.jm-sheet .bd').length >= 8), `@${w} the achievements open in a sheet`);
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    const xp0 = await p.evaluate(() => xpOf(plan()));
+    await p.evaluate(() => { const pl = plan(), t = mzPick(pl, mtModel(pl)).t; mzComplete(t.id); }); await p.waitForTimeout(250);
+    const xp1 = await p.evaluate(() => ({ x: xpOf(plan()), pop: !!document.querySelector('.rw-pop'), blocked: !!document.getElementById('ov') }));
+    ok(xp1.x >= xp0 + 10 && xp1.pop && !xp1.blocked, `@${w} finishing a step gives points, shows a quiet "+10", and blocks nothing (${xp0} to ${xp1.x})`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
