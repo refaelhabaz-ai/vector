@@ -4,7 +4,9 @@
 const { open, chromium } = require('./hub-lib.js');
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') + m); return c; };
-const openPlan = async (p, k) => { await p.evaluate(k => document.querySelector(`.rp [data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(300); };
+const calPage = async p => { await p.evaluate(() => gotoTab('cal')); await p.waitForTimeout(500); };
+const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.waitForTimeout(500); };
+const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.querySelector('.cu2')))) await calPage(p); await p.evaluate(k => document.querySelector(`.cu2-t[data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(300); };
 (async () => {
   const b = await chromium.launch();
   for (const w of [390, 1280]) {
@@ -12,7 +14,11 @@ const openPlan = async (p, k) => { await p.evaluate(k => document.querySelector(
     await p.evaluate(() => { calcInit(); CALC_ROWS.splice(0, CALC_ROWS.length, { k: 'math', u: 4, g: 78 }, { k: 'eng', u: 4, g: 84 }, { k: 'heb', u: 2, g: 88 }, { k: 'hist', u: 2, g: 90 }, { k: 'civ', u: 2, g: 86 }, { k: 'lit', u: 2, g: 82 }, { k: 'phys', u: 5, g: 75 }); store.set('calcRows', CALC_ROWS); PLC = null; });
     await p.evaluate(() => { const e = document.querySelector('[data-ktgt]'); e && e.click(); }); await p.waitForTimeout(900);
     ok(await p.evaluate(() => !!plan().tasks.find(t => t.id === 'bagImp')), `@${w} a person with grades below the threshold gets the improvement step`);
-    ok(await p.evaluate(() => !!document.getElementById('mzCal') && /היומן שלי/.test(document.getElementById('mzCal').innerText)), `@${w} the calendar card is in the plan view`);
+    await calPage(p);
+    const cp = await p.evaluate(() => ({ tiles: document.querySelectorAll('.cu2-t[data-wzopen]').length, grid: !!document.querySelector('#cuMain'), sw: document.querySelectorAll('.rvs-b').length, say: !!document.getElementById('cuSay') || !!document.querySelector('.cu-hero,.cu-em,.cu-of'), words: (() => { const c = document.querySelector('.cu2').cloneNode(true); c.querySelectorAll('#cuMain').forEach(e => e.remove()); return c.innerText.split(/\s+/).length; })() }));
+    ok(cp.tiles === 9 && cp.grid && cp.sw === 2 && !cp.say, `@${w} the calendar page: the two pages switch, nine plans, the calendar, none of the old paragraphs`);
+    ok(cp.words < 260, `@${w} the calendar page is short (${cp.words} words)`);
+    await roadPage(p);
     await p.evaluate(() => { KP.mzFocus = 'bagImp'; KP.mzOpen = 'bagImp'; mzRefresh({}); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => document.querySelectorAll('[data-bpt]').length >= 5), `@${w} the plan lists the subjects I entered (with units and grade)`);
     await p.click('[data-bpt="math"]'); await p.waitForTimeout(200);
@@ -40,7 +46,7 @@ const openPlan = async (p, k) => { await p.evaluate(k => document.querySelector(
     await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
     ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText; return /אני בשלב/.test(h) && h.includes(plan().X.d.n) && h.includes(plan().X.I.n); }), `@${w} the header: the degree, the institution and the stage I am in`);
-    ok(await p.evaluate(() => document.querySelectorAll('#mzTp li').length >= 1 && /עצה להיום/.test(document.getElementById('mzTp').innerText)), `@${w} tips from my profile and answers`);
+    ok(await p.evaluate(() => document.querySelectorAll('#rvGuide .rg-t').length === 1), `@${w} tips from my profile and answers`);
     await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
     await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
@@ -74,9 +80,10 @@ const openPlan = async (p, k) => { await p.evaluate(k => document.querySelector(
     ok(await p.evaluate(() => { const P = pth(); return P.rg && P.rg.docs.id === 1 && Array.isArray(P.bp) && P.pp && P.pp.n >= 2; }), `@${w} the plan data survives a reload`);
     /* phase 7: the planning centre and four more plans */
     await p.evaluate(() => { const e = document.querySelector('[data-ktgt]'); if (e) e.click(); }); await p.waitForTimeout(900);
-    ok(await p.evaluate(() => document.querySelectorAll('.rp [data-wzopen]').length === 9), `@${w} the plan view lists nine plans`);
+    await calPage(p);
+    ok(await p.evaluate(() => document.querySelectorAll('.cu2-t[data-wzopen]').length === 9), `@${w} the calendar page lists nine plans`);
     for (const [k, pre, n] of [['od', 'my-od-', 3], ['yr', 'my-yr-', 7], ['svc', 'my-sv-', 3], ['eng', 'my-en-', 5]]) {
-      await p.evaluate(k => document.querySelector(`.rp [data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(250);
+      await p.evaluate(k => document.querySelector(`.cu2-t[data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(250);
       const far = await p.evaluate(() => isoD(new Date(today0().getTime() + 200 * 864e5)));
       await p.fill('#tbForm input[type=date]', far); await p.click('#tbForm [type=submit]'); await p.waitForTimeout(250);
       const c = await p.evaluate(pre => pth().dates.filter(d => d.id.startsWith(pre)).length, pre);
@@ -88,13 +95,14 @@ const openPlan = async (p, k) => { await p.evaluate(k => document.querySelector(
       await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     }
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    await p.evaluate(() => { const P = pth(); P.dates.push({ id: 'my-late1', t: 'משימה שעברה', d: isoD(new Date(today0().getTime() - 3 * 864e5)), kind: 'task' }); pthSave(); PLC = null; mzRefresh({}); }); await p.waitForTimeout(250);
+    await p.evaluate(() => { const P = pth(); P.dates.push({ id: 'my-late1', t: 'משימה שעברה', d: isoD(new Date(today0().getTime() - 3 * 864e5)), kind: 'task' }); pthSave(); PLC = null; gotoTab('now'); gotoTab('cal'); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => !!document.querySelector('[data-mcmove]')), `@${w} a task that slipped shows "move everything to tomorrow"`);
     await p.click('[data-mcmove]'); await p.waitForTimeout(250);
     ok(await p.evaluate(() => pth().dates.find(d => d.id === 'my-late1').d === isoD(new Date(today0().getTime() + 864e5)) && !document.querySelector('[data-mcmove]')), `@${w} and it moves to tomorrow`);
+    await roadPage(p);
     /* phase 9: one screen: the header, the step, the explained stage, the calendar, the plans and the illustrated map, with no views to switch between */
-    const pg = await p.evaluate(() => ({ head: /שלב \d \(\d מתוך \d\)|מתוך \d\)/.test(document.getElementById('rvHead').innerText) && /\d+%/.test(document.getElementById('rvHead').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: /איך עוברים אותו/.test(document.getElementById('rvGuide').innerText) && /איך אני יודע שסיימתי/.test(document.getElementById('rvGuide').innerText), cal: !!document.getElementById('mzCal'), plans: document.querySelectorAll('.rp [data-wzopen]').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n').length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
-    ok(pg.head && pg.mission && pg.guide && pg.cal && pg.plans === 9 && pg.map && pg.tabs === 0, `@${w} everything is on one page: header, step, stage explained, calendar, nine plans, map, and no tabs to switch between`);
+    const pg = await p.evaluate(() => ({ head: /שלב \d \(\d מתוך \d\)|מתוך \d\)/.test(document.getElementById('rvHead').innerText) && /\d+%/.test(document.getElementById('rvHead').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: /איך עוברים אותו/.test(document.getElementById('rvGuide').innerText) && /איך אני יודע שסיימתי/.test(document.getElementById('rvGuide').innerText), sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n').length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
+    ok(pg.head && pg.mission && pg.guide && pg.sw === 2 && pg.plans === 0 && pg.map, `@${w} the road page: header, step, stage explained, map; the two pages switch at the top, and the plans and calendar live on the other page`);
     ok(pg.stages === pg.z && pg.nodes === pg.curStage && pg.end, `@${w} the map: every stage (${pg.stages}), a stone for every step of my stage (${pg.nodes}), and the destination`);
     await p.evaluate(() => document.querySelector('#mzMap .jm-nb').click()); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && sh.innerText.length > 60 && !!sh.querySelector('[data-stfocus],.jm-ch.ok'); }), `@${w} a step of the map opens a sheet that explains it`);
