@@ -114,23 +114,40 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => document.querySelector('#mzMap [data-jmz]').click()); await p.waitForTimeout(250);
     ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} a stage opens its explanation`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    /* phase 13-14: Vecti is with me, and the reward layer */
+    /* phase 14-15: Vecti is with me; and the page is calm: no points, levels, streaks or per-step confetti */
     await roadPage(p);
-    const cm = await p.evaluate(() => ({ t: (document.querySelector('#rvCmp .vc-t') || {}).textContent || '', q: document.querySelectorAll('#rvCmp .vc-q').length, skip: !!document.querySelector('#rvCmp [data-kmzskip]') }));
+    const cm = await p.evaluate(() => ({ t: (document.querySelector('#rvCmp .vc-t') || {}).textContent || '', q: document.querySelectorAll('#rvCmp .vc-q').length }));
     ok(cm.t.length > 20 && cm.q >= 2, `@${w} Vecti speaks in a message with quick replies: "${cm.t.slice(0, 40)}"`);
     await p.click('#rvCmp [data-vcq="hard"]'); await p.waitForTimeout(200);
     const cm2 = await p.evaluate(() => ({ t: document.querySelector('#rvCmp .vc-t').textContent, skip: !!document.querySelector('#rvCmp [data-kmzskip]'), small: !!document.querySelector('#rvCmp [data-vcq="small"]') }));
     ok(/אין לחץ/.test(cm2.t) && cm2.skip && cm2.small, `@${w} "this is hard for me" is met with calm and three gentle ways on`);
     await p.click('#rvCmp [data-vcq="later"]'); await p.waitForTimeout(200);
-    const rw = await p.evaluate(() => ({ lv: LV.some(l => (document.querySelector('.jb-lv b') || {}).textContent === l[1]), dots: document.querySelectorAll('.jb-wk span').length, goal: /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test((document.getElementById('rvGoal') || {}).innerText || ''), ach: !!document.querySelector('[data-jbach]') }));
-    ok(rw.lv && rw.dots === 7 && rw.goal && rw.ach, `@${w} a level with a name, the seven days of the week, how close the next stage is, and the achievements`);
+    const calm = await p.evaluate(() => ({ noGame: !document.querySelector('.jb-lv,.jb-wk,.jb-xp,.jb-f,.rw-pop') && !/נק'|ימים ברצף/.test(document.getElementById('rvHead').innerText), goal: /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test((document.getElementById('rvGoal') || {}).innerText || ''), miles: !!document.querySelector('[data-jbach]') }));
+    ok(calm.noGame && calm.goal && calm.miles, `@${w} no points, levels or streaks; a plain line says how close the next stage is; milestones stay`);
     await p.evaluate(() => document.querySelector('[data-jbach]').click()); await p.waitForTimeout(250);
-    ok(await p.evaluate(() => document.querySelectorAll('.jm-sheet .bd').length >= 8), `@${w} the achievements open in a sheet`);
+    ok(await p.evaluate(() => document.querySelectorAll('.jm-sheet .bd').length >= 8 && /אבני הדרך/.test(document.querySelector('.jm-sheet h2').innerText)), `@${w} the milestones open in a sheet`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    const xp0 = await p.evaluate(() => xpOf(plan()));
     await p.evaluate(() => { const pl = plan(), t = mzPick(pl, mtModel(pl)).t; mzComplete(t.id); }); await p.waitForTimeout(250);
-    const xp1 = await p.evaluate(() => ({ x: xpOf(plan()), pop: !!document.querySelector('.rw-pop'), blocked: !!document.getElementById('ov') }));
-    ok(xp1.x >= xp0 + 10 && xp1.pop && !xp1.blocked, `@${w} finishing a step gives points, shows a quiet "+10", and blocks nothing (${xp0} to ${xp1.x})`);
+    ok(await p.evaluate(() => !document.querySelector('.rw-pop') && !document.querySelector('.burst') && !document.getElementById('ov')), `@${w} finishing an ordinary step is quiet: no points, no confetti, nothing blocks`);
+    /* the map beside the work (wide) or below it (phone); focus mode */
+    const lay = await p.evaluate(() => { const m = document.getElementById('jmWrap').getBoundingClientRect(), n = document.getElementById('mzNow').getBoundingClientRect(); return { side: m.left < n.left && Math.abs(m.top - n.top) < 700, below: m.top > n.bottom - 5 }; });
+    ok(w >= 1024 ? lay.side : lay.below, `@${w} the map is ${w >= 1024 ? 'beside the work' : 'below the work, vertical'}`);
+    await p.click('[data-focus]'); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('jmWrap')).display === 'none' && getComputedStyle(document.getElementById('rvSum')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
+    await p.click('[data-focus]'); await p.waitForTimeout(150);
+    /* small steps inside a step, the plain summary, and the off-ramp */
+    await p.evaluate(() => { KP.mzFocus = 'bagCore'; KP.mzOpen = 'bagCore'; mzRefresh({}); }); await p.waitForTimeout(250);
+    const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-b').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
+    if (mt.n) { await p.click('#mzCard .mt-b'); await p.waitForTimeout(150); }
+    ok(mt.n >= 2 && (!mt.n || await p.evaluate(() => /1 מתוך/.test(document.querySelector('#mzCard .mt-h').textContent) && Object.keys(Object.values(pth().mt || {})[0] || {}).length === 1)), `@${w} a step is split into small steps that tick and are saved (${mt.h})`);
+    const sm = await p.evaluate(() => ({ rows: document.querySelectorAll('#rvSum .sm-l li').length, txt: document.getElementById('rvSum').innerText }));
+    ok(sm.rows === 3 && /כבר הושג/.test(sm.txt) && /בטיפול עכשיו/.test(sm.txt) && /ממתין אחר כך/.test(sm.txt), `@${w} a plain summary: done, in hand, waiting`);
+    await p.click('[data-offr]'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelectorAll('.off-sheet .off-b').length === 3 && /לא קרה כלום/.test(document.querySelector('.off-sheet').innerText)), `@${w} the off-ramp opens calmly with three ways in`);
+    await p.click('.off-sheet [data-offc="dir"]'); await p.waitForTimeout(250);
+    const off = await p.evaluate(() => ({ same: document.querySelectorAll('.off-sheet [data-kpick]').length, imp: document.querySelectorAll('.off-sheet [data-wzopen]').length, dir: !!document.querySelector('.off-sheet [data-go="dir"]'), bad: /נכשל|כישלון/.test(document.querySelector('.off-sheet').innerText) }));
+    ok(off.imp === 2 && off.dir && !off.bad, `@${w} after "my direction changed": roads to improve, a way to re-check the direction (${off.same} other places for the degree), and no word of failure`);
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
