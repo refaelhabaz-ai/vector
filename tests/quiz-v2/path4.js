@@ -46,7 +46,6 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
     ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText; return /שלב/.test(h) && /\d+%/.test(h) && h.includes(plan().X.d.n) && h.includes(plan().X.I.n); }), `@${w} the header: the degree, the institution and the stage I am in`);
-    ok(await p.evaluate(() => document.querySelectorAll('#rvGuide .rg-t').length === 1), `@${w} tips from my profile and answers`);
     await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
     await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
@@ -101,14 +100,17 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => pth().dates.find(d => d.id === 'my-late1').d === isoD(new Date(today0().getTime() + 864e5)) && !document.querySelector('[data-mcmove]')), `@${w} and it moves to tomorrow`);
     await roadPage(p);
     /* phase 9: one screen: the header, the step, the explained stage, the calendar, the plans and the illustrated map, with no views to switch between */
-    const pg = await p.evaluate(() => ({ head: /מתוך \d+ צעדים/.test(document.getElementById('rvHead').innerText) && /\d+%/.test(document.getElementById('rvHead').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: /איך עוברים אותו/.test(document.getElementById('rvGuide').innerText) && /איך אני יודע שסיימתי/.test(document.getElementById('rvGuide').innerText), sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n').length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
-    ok(pg.head && pg.mission && pg.guide && pg.sw === 2 && pg.plans === 0 && pg.map, `@${w} the road page: header, step, stage explained, map; the two pages switch at the top, and the plans and calendar live on the other page`);
+    const pg = await p.evaluate(() => ({ head: /\d+ מתוך \d+/.test(document.getElementById('rvHead').innerText) && /\d+%/.test(document.getElementById('rvHead').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: !document.getElementById('rvGuide') && !document.querySelector('.mz-hero') && document.querySelectorAll('#mzBot .mz-rowb').length === 2 && !!document.querySelector('#mzMap .jm-e'), sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n:not(.jm-e)').length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
+    ok(pg.head && pg.mission && pg.guide && pg.sw === 2 && pg.plans === 0 && pg.map, `@${w} the road page: a slim top with the two tools, the step, the map with the enrichment station; no parrot band; the two pages switch at the top, and the plans and calendar live on the other page`);
     ok(pg.stages === pg.z && pg.nodes === pg.curStage && pg.end, `@${w} the map: every stage (${pg.stages}), a stone for every step of my stage (${pg.nodes}), and the destination`);
-    await p.evaluate(() => document.querySelector('#mzMap .jm-nb').click()); await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('#mzMap [data-jmbey]').click()); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && /הרחבת אופקים/.test(sh.innerText) && !!sh.querySelector('#kpBeyond [data-ktf]'); }), `@${w} enrichment is a station on the map and opens its programs`);
+    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('#mzMap .jm-n:not(.jm-e) .jm-nb').click()); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && sh.innerText.length > 60 && !!sh.querySelector('[data-stfocus],.jm-ch.ok'); }), `@${w} a step of the map opens a sheet that explains it`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     await p.evaluate(() => document.querySelector('#mzMap .mz-s:not(.cur) .jm-x').click()); await p.waitForTimeout(250);
-    ok(await p.evaluate(() => document.querySelectorAll('#mzMap .jm-n').length > plan().zones.find(z => z.id === plan().cur).tasks.length), `@${w} another stage opens to show its steps`);
+    ok(await p.evaluate(() => document.querySelectorAll('#mzMap .jm-n:not(.jm-e)').length > plan().zones.find(z => z.id === plan().cur).tasks.length), `@${w} another stage opens to show its steps`);
     await p.evaluate(() => document.querySelector('#mzMap [data-jmz]').click()); await p.waitForTimeout(250);
     ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} a stage opens its explanation`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
