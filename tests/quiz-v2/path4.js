@@ -140,7 +140,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-b').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
     if (mt.n) { await p.click('#mzCard .mt-b'); await p.waitForTimeout(150); }
     ok(mt.n >= 2 && (!mt.n || await p.evaluate(() => /1 מתוך/.test(document.querySelector('#mzCard .mt-h').textContent) && Object.keys(Object.values(pth().mt || {})[0] || {}).length === 1)), `@${w} a step is split into small steps that tick and are saved (${mt.h})`);
-    const sm = await p.evaluate(() => ({ rows: document.querySelectorAll('#rvSum .sm-l li').length, txt: document.getElementById('rvSum').innerText }));
+    const sm = await p.evaluate(() => ({ rows: document.querySelectorAll('#rvSum .smy-l li').length, txt: document.getElementById('rvSum').innerText }));
     ok(sm.rows === 3 && /כבר הושג/.test(sm.txt) && /בטיפול עכשיו/.test(sm.txt) && /ממתין אחר כך/.test(sm.txt), `@${w} a plain summary: done, in hand, waiting`);
     await p.click('[data-offr]'); await p.waitForTimeout(250);
     ok(await p.evaluate(() => document.querySelectorAll('.off-sheet .off-b').length === 3 && /לא קרה כלום/.test(document.querySelector('.off-sheet').innerText)), `@${w} the off-ramp opens calmly with three ways in`);
