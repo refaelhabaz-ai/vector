@@ -82,7 +82,7 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     await p.evaluate(() => gotoTab('map')); await p.waitForTimeout(400);
     ok(await p.evaluate(() => KP.tab === 'now' && !!document.getElementById('mzMap') && document.querySelectorAll('.mz-s').length === plan().zones.length), 'the old map tab leads to the main screen, whose map is the one map');
     /* phase 4: "next steps" and "what I did" are gone; the calendar card is in their place */
-    ok(await p.evaluate(() => !document.getElementById('mzAccNext') && !document.getElementById('mzAccDone') && !/הצעדים הבאים|מה כבר עשיתי/.test(document.getElementById('mzBot').innerText) && !!document.getElementById('rvGuide')), 'the rows "next steps" and "what I already did" are removed (the stage explanation and the map take their place)');
+    ok(await p.evaluate(() => !document.getElementById('mzAccNext') && !document.getElementById('mzAccDone') && !/הצעדים הבאים|מה כבר עשיתי/.test(document.getElementById('mzBot').innerText) && !!document.getElementById('rvHead')), 'the rows "next steps" and "what I already did" are removed (the slim top and the map take their place)');
     await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { KP.first = false; KP.view = 'road'; KP.tab = 'now'; render(); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => [...document.querySelectorAll('.mz-acc')].every(x => !x.open) && !document.getElementById('mzOpen') && document.getElementById('mzSkL') ? document.getElementById('mzSkL').hidden : true), 'on the next visit everything is closed again (nothing is remembered open)');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
