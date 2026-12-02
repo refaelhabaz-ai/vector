@@ -30,7 +30,7 @@ const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') 
       if (more === 'beyond') await p.evaluate(() => { const d = document.getElementById('mzAccBey'); if (d) d.open = true; });
       await p.waitForTimeout(400);
       await p.addStyleTag({ content: '*{transition:none!important;animation:none!important}.vb,.vb-tip,.a11y-fab,.to-top,#toast{display:none!important}' });
-      const H = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: w, height: Math.min(14000, H) }); await p.waitForTimeout(300);
+      const H = await p.evaluate(() => document.documentElement.scrollHeight); await p.setViewportSize({ width: w, height: Math.min(14000, H) }); await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(300);
       const data = await p.evaluate(lib.PAGE_COLLECT);
       /* only what this screen is made of: the Now block, the horizon, the "more" bar (the summary), the stage axis and the chip in the nav (the older cards inside "more" are not part of this check) */
       const boxes = await p.evaluate(() => [...document.querySelectorAll('.mz-now,.mz-map,.mz-bot,.nstg')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }));
