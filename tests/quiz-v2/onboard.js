@@ -21,6 +21,10 @@ const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.wa
     await p.click('#rvCmp [data-vcq="focus"]'); await p.waitForTimeout(400);
     ok(await p.evaluate(() => !!document.querySelector('.jm-sheet') && /מלגות|שכר לימוד|תשלום/.test(document.querySelector('.jm-sheet').innerText)), `@${w} that reply opens the step of the money focus`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(200);
+    /* the first screen is the step: its main button is in view without scrolling, and the rest waits behind "more" */
+    const fs = await p.evaluate(() => { window.scrollTo(0, 0); const b = document.querySelector('#mzCard .btn.primary, #mzCard .btn.cta, #mzCard [data-kmzopen]'), r = b && b.getBoundingClientRect(), m = document.getElementById('rvMore'); return { vis: !!r && r.top >= 0 && r.bottom <= innerHeight, closed: !!m && !m.open, tools: !!m && !!m.querySelector('[data-vxlab]') && !!m.querySelector('#rvSum') && !!m.querySelector('#rvOff') }; });
+    ok(fs.closed && fs.tools, `@${w} summary, tools and "something changed?" sit behind one closed "more"`);
+    ok(fs.vis, `@${w} the main button of the step is in the first screen`);
     /* no cheering for a step I mark */
     const t0 = await p.evaluate(() => { const pl = plan(), M = mtModel(pl), t = mzPick(pl, M).t; return t.id; });
     await p.evaluate(id => { mzComplete(id, {}); }, t0); await p.waitForTimeout(400);

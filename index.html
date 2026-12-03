@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jVtqzUrChnxa/25WWOGrR0lxEAhd1WMONeDyXRTh1jY=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LSbZjty7iFSE/92+0hUpLLFFjVZKCkPyohZP45fcuy8=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -6073,6 +6073,18 @@ html:has(.cu2) .jr-say{display:none}
 .jw.focus .jw-map,.jw.focus #rvSum,.jw.focus #rvOff,.jw.focus #rvCmp,.jw.focus #rvGoal,.jw.focus .jb-tools{display:none}
 .jw.focus .jw-cols{grid-template-columns:minmax(0,720px);justify-content:center}
 .jw.focus .jb{padding:10px 16px}.jw.focus .jb .rv-rw{width:48px}.jw.focus .jb-t p{display:none}
+/* phase 17: the road page shows the step first. A plain header, one line of progress, Vecti in one line, and everything else behind one "more" */
+.jb{padding:2px 4px;border:0;background:none;border-radius:0}.jb-t h1{font:700 var(--fs-5)/1.25 var(--head)!important}.jb-t p{margin:2px 0 0}
+.mz-gl{padding:0;background:none;box-shadow:none;border-radius:0}.mz-gl .wz-bar{height:8px}.mz-gl p{margin:8px 0 0;font:600 var(--fs-2)/1.45 var(--head)}
+.vc{align-items:center;gap:10px}.vc-av{width:44px;height:44px;box-shadow:none;border:1px solid #DCE6F3}.vc-av svg{width:38px;height:38px}
+.vc-b{padding:10px 16px;border-radius:18px;box-shadow:none;border:1px solid #DCE6F3}.vc-b::before{display:none}
+.vc-t{font:600 var(--fs-2)/1.5 var(--head)}.vc-qs{gap:6px;margin-top:8px}.vc-q{min-height:44px;padding:0 14px;font-weight:600;border-color:#C9D3EC}
+.rvm{border:1px solid #DCE6F3;border-radius:22px;background:#fff}
+.rvm>summary{list-style:none;cursor:pointer;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;font:700 var(--fs-2) var(--head);color:var(--ink)}
+.rvm>summary::-webkit-details-marker{display:none}.rvm>summary::after{content:"";flex:none;width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}.rvm[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.rvm-b{display:grid;gap:20px;padding:6px 20px 20px}.rvm .smy,.rvm .offrd{padding:0;border:0;background:none;border-radius:0}.rvm .offrd{padding-top:18px;border-top:1px solid #E4EBF5}
+.jw.focus .rvm{display:none}
+@media(max-width:600px){.jw-cols{margin-top:12px;gap:14px}.jw-main{gap:12px}.jw-now{gap:10px}.vc-qs{margin-top:6px}.jb-t h1{font-size:var(--fs-4)!important}}
 .jm .mz-s,.jm .jm-n{--zc:#2A47B5!important}.jm .jm-n.done{--zc:#17874A!important}.jm .jm-n.jm-e{--zc:#7048E8!important}
 .jm-z{background:linear-gradient(180deg,#F3F8FD,#F8FBFE)!important}.jm .mz-s.cur~*{}
 .jm .mz-line .dn{stroke:#8FB0DC!important}.jm .mz-line .rest{stroke:#fff}
@@ -14101,10 +14113,10 @@ function stepsHTML(pl){
   const kind=safe(()=>coachKind(pl),''),extra=safe(()=>stepsNoteHTML(),'')+(kind==='wb'?safe(()=>welcomeHTML(pl),''):'');
   return `<section class="st-sec mz-page jw${focusOn0()?' focus':''}${coachCalm(pth())?' calm':''}"><div class="jw-in">${rvSwitchHTML('now')}
     <div class="jw-cols"><div class="jw-main">
-      <div id="rvHead">${safe(()=>rvHeadHTML(pl),'')}</div>
-      <div class="jw-now"><div id="rvCmp">${safe(()=>vcHTML(pl),'')}</div>${mzNowHTML(pl)}<div id="rvGoal">${safe(()=>rvGoalHTML(pl),'')}</div>${extra?`<div class="vx-notes">${extra}</div>`:''}
+      <div id="rvHead">${safe(()=>rvHeadHTML(pl),'')}</div><div id="rvGoal">${safe(()=>rvGoalHTML(pl),'')}</div>
+      <div class="jw-now"><div id="rvCmp">${safe(()=>vcHTML(pl),'')}</div>${mzNowHTML(pl)}${extra?`<div class="vx-notes">${extra}</div>`:''}
         ${kind==='score'?coachScoreHTML():kind==='ci'?ciCardHTML():kind==='lost'?coachLostHTML():kind==='q'?safe(()=>qCardHTML(pl),''):''}</div>
-      <div id="rvSum">${safe(()=>rvSumHTML(pl),'')}</div><div id="rvOff">${rvOffHTML()}</div></div>
+      <details class="rvm" id="rvMore"><summary>עוד: איפה אני, כלים ושינויים</summary><div class="rvm-b"><div id="rvTools">${rvToolsHTML()}</div><div id="rvSum">${safe(()=>rvSumHTML(pl),'')}</div><div id="rvOff">${rvOffHTML()}</div></div></details></div>
       <aside class="jw-map" id="jmWrap" aria-label="המפה">${mzMapHTML(pl)}</aside></div></div></section>${labSheetHTML(pl)}`}
 const mzSay=()=>{let t=jrnSay('path');if(t.length>70){const L=['אני כאן אם משהו לא ברור.','צעד קטן ועוד צעד, וזה מתקדם.','אין מירוץ. אפשר בקצב שלך.','אפשר לשאול אותי על כל צעד.','כל צעד קטן נחשב.'];t=L[Math.floor(Date.now()/864e5)%L.length]}return t};
 /* the top band: Vecti, bigger, with his one short line of the day in a speech bubble (the mission card overlaps the bottom edge of the band) */
@@ -14898,10 +14910,13 @@ const ZG={
 const zgOf=(z,X)=>(ZG[z.id]||ZG.g12)(X);
 function rvRing(pct){const r=28,c=2*Math.PI*r;return `<div class="rv-rw" role="img" aria-label="${pct} אחוז מהדרך"><svg class="rv-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="#D5E3F3" stroke-width="8"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="#17874A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><b class="num">${pct}%</b></div>`}
 function rvHeadHTML(pl){
-  const X=pl.X,z=pl.zones.find(z=>z.id===pl.cur)||pl.zones[0],T=z.tasks.filter(t=>!mzOff(t)),done=T.filter(mzDoneT).length,tile=(c,ic)=>`<span class="mz-ri ${c}" aria-hidden="true">${ki(ic)}</span>`;
-  return `<header class="jb"><div class="jb-main">${rvRing(pl.pct)}<div class="jb-t"><h1>${esc(X.d.n)}</h1><p>${esc(X.I.n)}</p><p class="jb-s">${esc(z.t)} · ${done} מתוך ${T.length} צעדים</p></div></div>
-    <div class="jb-tools"><button type="button" class="jb-c jb-a" data-jbach>${ki('star')}<span>אבני דרך</span></button>
-      <span class="mz-bot" id="mzBot" aria-label="כלים"><button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">ציונים</span></button><button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span></button><button type="button" class="mz-rowb" data-vcob>${tile('t1','compass')}<span class="mz-rl">מה מבלבל אותי</span></button></span></div></header>`}
+  const X=pl.X;
+  return `<header class="jb"><div class="jb-t"><h1>${esc(X.d.n)}</h1><p>${esc(X.I.n)}</p></div></header>`}
+/* the tools: the milestones, my grades, my details, and the question at the start */
+function rvToolsHTML(){
+  const tile=(c,ic)=>`<span class="mz-ri ${c}" aria-hidden="true">${ki(ic)}</span>`;
+  return `<div class="jb-tools"><button type="button" class="jb-c jb-a" data-jbach>${ki('star')}<span>אבני דרך</span></button>
+      <span class="mz-bot" id="mzBot" aria-label="כלים"><button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">ציונים</span></button><button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span></button><button type="button" class="mz-rowb" data-vcob>${tile('t1','compass')}<span class="mz-rl">מה מבלבל אותי</span></button></span></div>`}
 /* the stage explained: what it is for, how to move through it, how I know I am done, and its steps with where I stand in each */
 function rvGuideHTML(pl,z){
   const g=zgOf(z,pl.X);
@@ -14970,7 +14985,7 @@ function rvGoalHTML(pl){
   const i=pl.zones.findIndex(z=>z.id===pl.cur),z=pl.zones[i];if(!z)return '';
   const T=z.tasks.filter(t=>!mzOff(t)),left=T.filter(t=>!mzDoneT(t)).length,nx=pl.zones[i+1];if(!T.length)return '';
   const pct=Math.round(100*(T.length-left)/T.length);
-  return `<div class="mz-gl" role="status"><div class="wz-bar" aria-hidden="true"><i style="width:${pct}%"></i></div><p>${left===0?'כל צעדי השלב בוצעו':left===1?'עוד צעד אחד':`עוד ${left} צעדים`}${nx?` עד השלב הבא: <b>${esc(nx.t)}</b>`:' עד היעד'}</p></div>`}
+  return `<div class="mz-gl" role="status"><div class="wz-bar" aria-hidden="true"><i style="width:${pct}%"></i></div><p><b>${esc(z.t)}</b> · ${left===0?'כל צעדי השלב בוצעו':left===1?'עוד צעד אחד':`עוד ${left} צעדים`}${nx?` עד <b>${esc(nx.t)}</b>`:' עד היעד'}</p></div>`}
 function jbAch(){
   const pl=safe(plan,null);if(!pl)return;const B=badges(pl),on=B.filter(b=>b[2]).length,nx=B.find(b=>!b[2]);
   openOv(`<h2>אבני הדרך שלי</h2><p class="jm-why">${on} מתוך ${B.length} אבני דרך${nx?`. הבאה: <b>${esc(nx[0])}</b>`:'. כולם הושגו!'}</p><div class="jm-sd">${badgesHTML(pl)}</div>`,'cu-sheet jm-sheet')}
@@ -14994,10 +15009,10 @@ function vcMsg(pl){
     q=[['go','נתחיל'],['explain','מה זה אומר?'],...fq,['hard','קשה לי']];
   return {m:L[day%L.length],q,t,fx}}
 function vcHTML(pl){
-  const c=vcMsg(pl),t=c.t,id=t?esc(t.id):'';
+  const c=vcMsg(pl),t=c.t,id=t?esc(t.id):'';c.q=c.q.filter(x=>x[0]!=='go');
   const btn=([k,l])=>k==='skip'&&t?`<button type="button" class="vc-q" data-kmzskip="${id}">${l}</button>`:k==='go'&&t?`<button type="button" class="vc-q go" data-vcq="go">${l}</button>`:`<button type="button" class="vc-q" data-vcq="${k}">${l}</button>`;
   return `<section class="vc" aria-label="וקטי"><span class="vc-av" aria-hidden="true">${vfSVG({decor:true})}</span>
-    <div class="vc-b" role="status"><b class="vc-n">וקטי</b><p class="vc-t">${esc(c.m)}</p>${c.q.length?`<div class="vc-qs">${c.q.map(btn).join('')}</div>`:''}</div></section>`}
+    <div class="vc-b" role="status"><b class="vc-n sr">וקטי</b><p class="vc-t">${esc(c.m)}</p>${c.q.length?`<div class="vc-qs">${c.q.map(btn).join('')}</div>`:''}</div></section>`}
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-vcq]');if(!b)return;const k=b.dataset.vcq,pl=safe(plan,null);if(!pl)return;
   const M=safe(()=>mtModel(pl),null),t=(safe(()=>mzPick(pl,M),{})||{}).t,repaint=()=>{const r=$('#rvCmp');if(r)r.innerHTML=vcHTML(pl)};

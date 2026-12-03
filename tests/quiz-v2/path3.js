@@ -121,6 +121,7 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     ok(await p.evaluate(b4 => JSON.stringify([localStorage.getItem('kivun3.scores'), localStorage.getItem('kivun3.prof')]) === b4 && !KP.cmsg && !(S.sc && S.sc.p), before), 'a scenario saves nothing and triggers no coach message');
     await p.keyboard.press('Escape'); await p.waitForTimeout(250);
     ok(await p.evaluate(() => !document.getElementById('vxSheet').classList.contains('open') && document.activeElement.closest('#mzCard') && document.activeElement.hasAttribute('data-vxlab')) && await title(p) === t0, 'Escape closes the lab and the focus returns to the button that opened it');
+    await p.evaluate(() => { document.getElementById('rvMore').open = true; });
     await p.click('#mzBot .mz-rowb[data-vxlab]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => document.getElementById('vxSheet').classList.contains('open') && document.querySelectorAll('#vxSheet').length === 1), 'the bottom row opens the same dialog');
     const pill = await p.evaluate(() => { const e = document.querySelector('#vxSheet .kp-seg button.on'); if (!e) return null; const c = getComputedStyle(e); return [c.backgroundColor, c.color]; });
