@@ -31,7 +31,7 @@ async function open(b, w, pr) {
 /* what the page shows right now */
 const state = p => p.evaluate(() => {
   const pl = plan(), c = document.getElementById('mzCard'), pk = mzPick(pl, mtModel(pl)), cur = document.querySelector('.mz-s.cur .mz-sb');
-  return { has: !!c, text: c ? c.innerText.replace(/\s+/g, ' ') : '', done: !!document.querySelector('#mzCard [data-kmzdone]'), acts: c ? c.querySelectorAll('button,a[href]').length : 0, id: pk.t ? pk.t.id : '', z: pk.t ? pk.t.z : '', why: pk.why, calm: !!pk.calm, fin: !!pk.fin,
+  return { has: !!c, text: c ? c.innerText.replace(/\s+/g, ' ') : '', done: !!document.querySelector('#mzCard [data-kmzdone], #mzCard .dc-os'), /* a decision card has no "done": its options are the way on */ acts: c ? c.querySelectorAll('button,a[href]').length : 0, id: pk.t ? pk.t.id : '', z: pk.t ? pk.t.z : '', why: pk.why, calm: !!pk.calm, fin: !!pk.fin,
     cur: pl.cur, stop: cur ? cur.getAttribute('data-kmzstop') : '', stage: KP.mzStage || '', left: pl.tasks.filter(t => !mzDoneT(t)).length };
 });
 const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await b.count())) return false; await b.click(); await p.waitForTimeout(40); return true; };
