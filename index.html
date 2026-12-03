@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-G2tUroGM++iizVl1gfUWDeQDP8qlT7RMF+IlkBcEsEc=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-jVtqzUrChnxa/25WWOGrR0lxEAhd1WMONeDyXRTh1jY=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -5924,6 +5924,7 @@ html .mz-act .btn.primary:active{transform:scale(.98);box-shadow:0 6px 12px -8px
 .jm-n.cur .jm-d{width:76px;height:76px;border-color:#D9480F;background:#fff;box-shadow:0 0 0 7px #fff,0 0 0 10px #F6B596}.jm-n.cur .jm-d i{width:26px;height:26px;border-radius:50%;background:#D9480F;animation:mzPulse 2.2s ease-out infinite}
 .jm-l{direction:rtl;text-align:right;display:grid;gap:2px;min-width:0;max-width:calc(100% - 80px);padding:10px 14px;border-radius:16px;background:#fff;box-shadow:0 6px 16px -8px rgba(18,32,74,.45)}
 .jm-l b{font:700 var(--fs-2)/1.3 var(--head);color:var(--ink)}.jm-l small{font:600 var(--fs-1) var(--head);color:var(--ink2)}
+.jm-f .jm-d{background:#EAF0F9;border:3px dashed #7C8DB0;color:#3D4C70;box-shadow:none}.jm-f .jm-l{background:#EEF3FA;box-shadow:none;border:1px dashed #9AA9C6}
 .jm-n.cur .jm-l{border:2px solid #D9480F}.jm-n.cur .jm-l small{color:#9A3412}.jm-n.done .jm-l b{color:#3B6B4B}
 .jm-end{position:absolute;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:4px;text-align:center;width:min(320px,80%)}
 .jm-flag{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#FFB36B,#E8590C);color:#fff;box-shadow:0 0 0 8px #fff,0 14px 28px -10px rgba(120,40,0,.6)}.jm-flag svg{width:46px;height:46px}
@@ -12848,7 +12849,13 @@ const sgNorm=g=>isObj(g)?{b:nin(g.b,0,100)?g.b:null,p:nin(g.p,200,800)?g.p:null,
 const mdNorm=m=>{const o={},t=todayISO();if(isObj(m))Object.keys(m).slice(0,400).forEach(k=>{if(/^[\w:.-]{1,40}$/.test(k)&&isoOk(m[k]))o[k]=m[k]>t?t:m[k]});return o};
 const mkMap=m=>{const o={};if(isObj(m))Object.keys(m).slice(0,80).forEach(k=>{const v=m[k];if(/^[\w:.-]{1,40}$/.test(k)&&(v===true||(typeof v==='number'&&isFinite(v)&&v>0)))o[k]=v});return o}; /* a mark is a name and the time it was ticked */
 const labNorm=l=>{if(!isObj(l))return null;const n=(v,lo,hi,d)=>nin(v,lo,hi)?v:d;return {mode:l.mode==='rows'?'rows':'quick',avg:n(l.avg,55,100,85),m:n(l.m,0,10,4),e:n(l.e,0,10,4),x:n(l.x,0,10,1),rows:rowsNorm(l.rows)||[],p:n(l.p,200,800,0)}}; /* the lab's last scenario: numbers in the range of its controls */
-const pthNew=()=>({v:4,created:Date.now(),targets:[],active:'',d:'',i:'',auto:0,marks:{},goalP:0,start:0,dates:[],pick:[],lab:null,sess:'',log:[],end:'',seen:'',story:'',qs:{},qa:{},sn:1,ci:null,sg:null,cc:'',md:{}});
+const pthNew=()=>({v:4,created:Date.now(),targets:[],active:'',d:'',i:'',auto:0,marks:{},goalP:0,start:0,dates:[],pick:[],lab:null,sess:'',log:[],end:'',seen:'',story:'',qs:{},qa:{},sn:1,ci:null,sg:null,cc:'',md:{},ob:null});
+/* phase 16: the one question at the start, "what confuses me most right now". f = a key of OBF (or '' for "I do not know yet"), at = the day I answered; nothing else is kept. Each focus names the steps of the road that answer it, in the order to do them */
+const OBF={dir:{t:'איזה תחום ללמוד',ids:['explore','know','openDay','courses']},grades:{t:'ציונים, בגרויות ופסיכומטרי',ids:['numbers','bagImp','know','thr','eng','psyReg','prep','psy','atuda']},money:{t:'כסף: שכר לימוד ומלגות',ids:['schol','tuition','fin']},army:{t:'צבא ושירות',ids:['svcPlan','svcKeep','svcRights']},home:{t:'איפה לגור',ids:['dorm','acc','commute']}};
+const obNorm=o=>isObj(o)&&(o.f===''||own(OBF,o.f))&&isoOk(o.at)?{f:o.f,at:o.at}:null;
+/* the focus steps that are still open on this road, the first to do first */
+const obOpen=(pl,f)=>f&&own(OBF,f)?OBF[f].ids.map(id=>pl.tasks.find(t=>t.id===id)).filter(t=>t&&!mzDoneT(t)&&!mzOff(t)):[];
+const obOpts=pl=>Object.keys(OBF).filter(k=>obOpen(pl,k).length);
 const tNew=(d,i,auto,marks)=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d,i,auto:auto?1:0,marks:marks||{},goalP:0,added:Date.now()});
 const tOk=t=>!!(isObj(t)&&typeof t.d==='string'&&typeof t.i==='string'&&own(BY,t.d)&&own(INST,t.i)&&BY[t.d].of.some(o=>o.i===t.i)); /* own(): an id like "constructor" is not a degree */
 function pth(){
@@ -12868,7 +12875,7 @@ function pth(){
   p.dr=isObj(p.dr)?{chk:isObj(p.dr.chk)?Object.fromEntries(Object.keys(p.dr.chk).filter(k=>/^\w{1,12}$/.test(k)&&p.dr.chk[k]).slice(0,20).map(k=>[k,1])):{}}:{chk:{}}; /* ...and the housing checklist */
   p.tb=isObj(p.tb)&&isObj(p.tb.chk)?{chk:Object.fromEntries(Object.keys(p.tb.chk).filter(k=>/^\w{1,16}$/.test(k)&&p.tb.chk[k]).slice(0,30).map(k=>[k,1]))}:{chk:{}}; /* phase 7: ticks of the open day, English and the first-year plans */
   p.mt=isObj(p.mt)?Object.fromEntries(Object.keys(p.mt).filter(k=>/^\w{1,16}$/.test(k)&&isObj(p.mt[k])).slice(0,60).map(k=>[k,Object.fromEntries(Object.keys(p.mt[k]).filter(i=>/^\d{1,2}$/.test(i)&&p.mt[k][i]).map(i=>[i,1]))])):{}; /* phase 15: the small steps I ticked inside a step */
-  p.pp=isObj(p.pp)?{n:[2,3,4].includes(p.pp.n)?p.pp.n:3}:{n:3}; /* phase 5: sessions a week of my psychometric preparation */
+  p.ob=obNorm(p.ob);p.pp=isObj(p.pp)?{n:[2,3,4].includes(p.pp.n)?p.pp.n:3}:{n:3}; /* phase 5: sessions a week of my psychometric preparation */
   p.pick=Array.isArray(p.pick)?[...new Set(p.pick.filter(idOk))].slice(0,80):[]; /* ids of official dates I picked: a name, nothing else */
   p.start=nin(p.start,2000,2100)?Math.round(p.start):0;p.sess=typeof p.sess==='string'&&/^[\w-]{1,24}$/.test(p.sess)?p.sess:'';p.lab=labNorm(p.lab);p.goalP=nin(p.goalP,0,800)?p.goalP:0;
   p.dates=Array.isArray(p.dates)?p.dates.filter(x=>isObj(x)&&isoOk(x.d)).map(x=>{const o={...x,id:txt(x.id),t:txt(x.t)};['f','bk','from'].forEach(k=>{if(o[k]!==undefined)o[k]=txt(o[k])});if(o.i!==undefined&&!(typeof o.i==='string'&&own(INST,o.i)))delete o.i;if(!['task','event','study','mile'].includes(o.kind))delete o.kind;if(o.tm!==undefined&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(o.tm))delete o.tm;if(o.len!==undefined&&!(Number.isInteger(o.len)&&o.len>=5&&o.len<=720))delete o.len;if(o.note!==undefined){o.note=txt(o.note).slice(0,200);if(!o.note)delete o.note}if(o.grp!==undefined&&!/^[\w-]{1,24}$/.test(String(o.grp)))delete o.grp;o.done=o.done?1:0;if(!o.done)delete o.done;if(o.d2!==undefined&&!isoOk(o.d2))delete o.d2;if(o.k0!==undefined&&o.k0!=='psy'&&o.k0!=='bag')delete o.k0;return o}).slice(0,400):[];p.log=Array.isArray(p.log)?p.log.filter(x=>nin(x,1,1e14)).slice(-400):[]; /* only real dates: a null or a number in storage would break the lists */
@@ -14324,6 +14331,8 @@ function mzPick(pl,M){
     const dl=open.filter(t=>t.due&&!t.approx&&t.n>=0&&t.n<=21).sort((a,b)=>a.n-b.n)[0];
     if(dl)return {t:dl,why:'date'};
     if(M&&MZ_STATES.includes(M.st)){for(const id of MZ_GAP){const g=open.find(t=>t.id===id);if(g)return {t:g,why:'gap'}}}
+    const P0=pth(),fo=P0&&P0.ob&&P0.ob.f?OBF[P0.ob.f].ids.map(id=>open.find(t=>t.id===id)).find(Boolean):null;
+    if(fo)return {t:fo,why:'next'};
     const nx=pl.next&&open.includes(pl.next)?pl.next:null;
     if(nx)return {t:nx,why:'next'};
     return {t:open.find(x=>!x.ms)||open[0],why:'next'}}
@@ -14466,7 +14475,11 @@ const jmHash=n=>{let h=n*2654435761>>>0;h^=h>>>15;h=Math.imul(h,2246822519)>>>0;
 function mzMapHTML(pl){
   const S0=mzStops(pl),M=safe(()=>mtModel(pl),null),pk=safe(()=>mzPick(pl,M),{}),curId=(pk.t||{}).id,ex=new Set(KP.jx||[]),items=[];
   const hs=/^g1[012]$/.test(pl.X.stg);
-  S0.forEach((x,i)=>{items.push({k:'s',x,i});if(x.st==='cur'||ex.has(x.z.id)){x.z.tasks.filter(t=>!mzOff(t)).forEach(t=>items.push({k:'t',t,x}));if(x.st==='cur'&&hs)items.push({k:'e',x})}}); /* the enrichment station: optional, on the road of the stage I am in */
+  S0.forEach((x,i)=>{items.push({k:'s',x,i});if(x.st==='cur'||ex.has(x.z.id)){let L=x.z.tasks.filter(t=>!mzOff(t)),fog=null;
+    if(x.st==='cur'&&L.length>4){ /* fog of war: the step I am on, the next two, and the one before; the rest of the stage waits behind a cloud */
+      const op=L.filter(t=>!mzDoneT(t)),at=Math.max(0,op.findIndex(t=>t.id===curId)),show=new Set(op.slice(at,at+3).map(t=>t.id)),first=L.findIndex(t=>show.has(t.id)),pv=L.slice(0,first).filter(mzDoneT).pop();if(pv)show.add(pv.id);
+      const hid=L.filter(t=>!show.has(t.id)&&!mzDoneT(t)).length;if(hid){fog={n:hid,open:ex.has(x.z.id)};if(!fog.open)L=L.filter(t=>show.has(t.id))}}
+    L.forEach(t=>items.push({k:'t',t,x}));if(fog)items.push({k:'f',x,f:fog});if(x.st==='cur'&&hs)items.push({k:'e',x})}}); /* the enrichment station: optional, on the road of the stage I am in */
   let y=JM.top;const P=items.map((it,j)=>{const h=it.k==='s'?(it.x.st==='cur'?JM.cur:JM.stage):JM.step,c=y+h/2;y+=h;return {it,y:c,top:y-h,h,x:Math.round((50+16*Math.sin(j*1.05+.4))*10)/10}}),H=y+JM.end,X0=50;
   const ci=Math.max(0,P.findIndex(q=>q.it.k==='t'&&q.it.t.id===curId&&q.it.x.st==='cur'),P.findIndex(q=>q.it.k==='s'&&q.it.x.st==='cur'));
   const seg=(a,b)=>{const my=(a.y+b.y)/2;return `M${a.x} ${a.y} C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`};
@@ -14479,8 +14492,9 @@ function mzMapHTML(pl){
     deco.push(d%3===2?`<span class="jm-cl" style="top:${t}px;${left?'left':'right'}:${4+r1*10}%"></span>`:`<svg class="jm-tr" viewBox="0 0 40 52" style="top:${t}px;left:${xx}%" aria-hidden="true"><path d="M20 2 6 26h8L4 42h32L26 26h8z" fill="${d%3?'#3FA56B':'#2F8F5B'}"/><rect x="17" y="42" width="6" height="9" fill="#8A5A34"/></svg>`)}
   const CK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
   const node=q=>{const left=q.x<=50,sd=left?'l':'r';
-    if(q.it.k==='s'){const x=q.it.x,z=x.z,dk=zDark(z.id),pop=KP.mzStage===z.id?' pop':'',T=z.tasks.filter(t=>!mzOff(t)),dn=T.filter(mzDoneT).length,open=x.st==='cur'||ex.has(z.id);
+    if(q.it.k==='s'){const x=q.it.x,z=x.z,dk=zDark(z.id),pop='',T=z.tasks.filter(t=>!mzOff(t)),dn=T.filter(mzDoneT).length,open=x.st==='cur'||ex.has(z.id);
       return `<li class="mz-s ${x.st} ${sd}${pop}" style="--k:${P.indexOf(q)};--zc:${dk};--zb:${(ZTH[z.id]||ZTH.g10).bg};--x:${q.x}%;top:${q.top}px;height:${q.h}px"${x.st==='cur'?' aria-current="step"':''}><button type="button" class="mz-sb" data-kmzstop="${esc(z.id)}" data-st="${x.st}"><span class="mz-d">${x.st==='done'?CK:ki(z.ic||'flag')}${x.st==='cur'?`<span class="mz-v" aria-hidden="true">${vfSVG({decor:true,cls:'vf-perch'})}</span>`:''}</span><b>${esc(z.t)}</b></button><p class="mz-tip" hidden></p>${x.st==='cur'?'':`<button type="button" class="jm-x" data-jmx="${esc(z.id)}" aria-expanded="${open}" aria-label="${open?'להסתיר':'להציג'} את הצעדים של ${esc(z.t)}"><span class="num">${dn}/${T.length}</span>${ki('more')}</button>`}<button type="button" class="jm-i" data-jmz="${esc(z.id)}" aria-label="הסבר על השלב ${esc(z.t)}">i</button></li>`}
+    if(q.it.k==='f'){const f=q.it.f,z=q.it.x.z;return `<li class="jm-n jm-f ${sd}" style="--k:${P.indexOf(q)};--zc:${zDark(z.id)};--x:${q.x}%;top:${q.top}px;height:${q.h}px"><button type="button" class="jm-nb" data-jmx="${esc(z.id)}" aria-expanded="${f.open}"><span class="jm-d" aria-hidden="true">${ki('more')}</span><span class="jm-l"><b>${f.open?'להסתיר את המשך השלב':'עוד '+f.n+' צעדים בהמשך השלב'}</b><small>${f.open?'':'לחצו כדי לראות'}</small></span></button></li>`}
     if(q.it.k==='e')return `<li class="jm-n jm-e ${sd}" style="--k:${P.indexOf(q)};--zc:#7048E8;--x:${q.x}%;top:${q.top}px;height:${q.h}px"><button type="button" class="jm-nb" data-jmbey><span class="jm-d" aria-hidden="true">${ki('star')}</span><span class="jm-l"><b>הרחבת אופקים</b><small>אופציונלי: תוכניות והעשרה</small></span></button></li>`;
     const t=q.it.t,d=mzDoneT(t),c=t.id===curId&&q.it.x.st==='cur',st=d?'done':c?'cur':'next',late=t.due&&!d&&!t.approx;
     return `<li class="jm-n ${st} ${sd}" style="--k:${P.indexOf(q)};--zc:${zDark(q.it.x.z.id)};--x:${q.x}%;top:${q.top}px;height:${q.h}px"><button type="button" class="jm-nb" data-jmn="${esc(t.id)}"${c?' aria-current="step"':''}><span class="jm-d">${d?CK:c?'<i aria-hidden="true"></i>':''}</span><span class="jm-l"><b>${esc(t.t)}</b><small>${c?'הצעד שלי עכשיו':d?'בוצע':late?esc(dueN(t)):''}</small></span></button></li>`};
@@ -14522,6 +14536,7 @@ function mzBottomHTML(pl){
     ${hs?row('mzAccBey','t1','compass','הרחבת אופקים',`<div id="kpBeyond"></div>`):''}
     <button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">בדיקת ציונים</span></button>
     <button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span></button></section>`}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-vcob]');if(!b)return;const P=pth();if(!P)return;P.ob=null;pthSave();PLC=null;mzRefresh({});const c=$('#rvCmp');if(c&&c.scrollIntoView)c.scrollIntoView({block:'center',behavior:RM()?'instant':'smooth'});refocus('.vc-q')});
 
 /* ================= phase 4d: the companion =================
    A plan of my own, not a list for everyone: which bagrut subjects I improve, to what grade, at which official sitting. Every choice is saved at once (P.bp), a sitting I pick goes into my
@@ -14886,7 +14901,7 @@ function rvHeadHTML(pl){
   const X=pl.X,z=pl.zones.find(z=>z.id===pl.cur)||pl.zones[0],T=z.tasks.filter(t=>!mzOff(t)),done=T.filter(mzDoneT).length,tile=(c,ic)=>`<span class="mz-ri ${c}" aria-hidden="true">${ki(ic)}</span>`;
   return `<header class="jb"><div class="jb-main">${rvRing(pl.pct)}<div class="jb-t"><h1>${esc(X.d.n)}</h1><p>${esc(X.I.n)}</p><p class="jb-s">${esc(z.t)} · ${done} מתוך ${T.length} צעדים</p></div></div>
     <div class="jb-tools"><button type="button" class="jb-c jb-a" data-jbach>${ki('star')}<span>אבני דרך</span></button>
-      <span class="mz-bot" id="mzBot" aria-label="כלים"><button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">ציונים</span></button><button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span></button></span></div></header>`}
+      <span class="mz-bot" id="mzBot" aria-label="כלים"><button type="button" class="mz-rowb" data-vxlab>${tile('t2','chart')}<span class="mz-rl">ציונים</span></button><button type="button" class="mz-rowb" data-kme="">${tile('t5','user')}<span class="mz-rl">הפרטים שלי</span></button><button type="button" class="mz-rowb" data-vcob>${tile('t1','compass')}<span class="mz-rl">מה מבלבל אותי</span></button></span></div></header>`}
 /* the stage explained: what it is for, how to move through it, how I know I am done, and its steps with where I stand in each */
 function rvGuideHTML(pl,z){
   const g=zgOf(z,pl.X);
@@ -14969,15 +14984,15 @@ function vcMsg(pl){
     sx=safe(streak,0),sk=safe(()=>mzSkipped(pl).length,0),day=Math.floor(today0().getTime()/864e5),away=KP.away||0,dn=vcDone(),nm=t?t.t:'';
   if(KP.vcHard)return {m:'זה לגמרי טבעי להרגיש ככה. אין לחץ, ואני כאן. מה יעזור עכשיו?',q:[['small','לעשות רק חמש דקות'],['skip','לדלג בינתיים'],['later','להמשיך בפעם אחרת']],t};
   if(!t)return {m:`${hi}. הכול מסודר בינתיים, ואני כאן אם תרצו לשאול משהו.`,q:[],t};
-  if(!P.log||!P.log.length)return {m:`היי, אני וקטי. אני איתך לאורך כל הדרך הזאת. נתחיל בצעד קטן אחד: ${nm}.`,q:[['go','נתחיל'],['explain','מה זה אומר?'],['hard','קצת מלחיץ']],t};
-  if(KP.mzStage)return {m:'עברנו שלב! זה לא מובן מאליו, ואני גאה בך.',q:[['go','ממשיכים'],['later','אקח הפסקה']],t};
-  if(dn>=3)return {m:`${dn} צעדים היום. נהדר, ואפשר גם לעצור כאן. מגיע לך לנוח.`,q:[['go','עוד אחד'],['later','מספיק להיום']],t};
-  if(dn>=1)return {m:'כל הכבוד על הצעד של היום. אפשר להמשיך לעוד אחד, או לעצור בלי שום רגשות אשם.',q:[['go','עוד אחד'],['later','מספיק להיום']],t};
+  if(!P.ob){const o=obOpts(pl);if(o.length)return {m:'היי, אני וקטי. לפני שמתחילים, שאלה אחת כדי להתאים את הדרך: מה הכי מבלבל אותך עכשיו?',q:[...o.map(k=>['ob:'+k,OBF[k].t]),['ob:','עוד לא יודע/ת']],t}}
+  const fx=P.ob&&P.ob.f?obOpen(pl,P.ob.f)[0]:null,fq=fx&&fx.id!==t.id?[['focus','להתמקד: '+OBF[P.ob.f].t]]:[];
+  if(!P.log||!P.log.length)return {m:`היי, אני וקטי, ואני מלווה אותך בדרך. נתחיל מצעד אחד: ${nm}.`,q:[['go','נתחיל'],['explain','מה זה אומר?'],...fq,['hard','קצת מלחיץ']],t,fx};
   if(away>=7)return {m:`טוב לראות אותך שוב. לא קרה כלום, ממשיכים מאיפה שעצרנו: ${nm}.`,q:[['go','בואו נתחיל'],['hard','לא קל לחזור']],t};
   if(t.due&&!t.approx&&t.n>=0&&t.n<=7)return {m:`יש מועד קרוב: ${nm}, ${inN(t.n)}. נטפל בזה יחד, צעד קטן.`,q:[['go','נתחיל'],['explain','מה צריך?']],t};
   if(sk>=2)return {m:'דילגנו על כמה צעדים, וזה בסדר גמור. נחזור אליהם כשיתאים. עכשיו, הצעד הזה:',q:[['go','נתחיל'],['hard','קשה לי']],t};
-  const L=[`${hi}. הצעד שלנו להיום קטן: ${nm}.`,`${hi}. אני כאן, ואפשר לשאול אותי על כל צעד. נתחיל ב${nm}?`,`${hi}. צעד קטן עכשיו עדיף על צעד מושלם אחר כך: ${nm}.`,`${hi}. אני איתך. ${nm} זה מה שמחכה לנו.`];
-  return {m:L[day%L.length],q:[['go','נתחיל'],['explain','מה זה אומר?'],['hard','קשה לי']],t}}
+  const L=[`${hi}. הצעד הבא: ${nm}.`,`${hi}. אפשר להמשיך עם ${nm}, ואפשר לשאול אותי על כל צעד.`,`${hi}. נמשיך מאיפה שעצרנו: ${nm}.`],
+    q=[['go','נתחיל'],['explain','מה זה אומר?'],...fq,['hard','קשה לי']];
+  return {m:L[day%L.length],q,t,fx}}
 function vcHTML(pl){
   const c=vcMsg(pl),t=c.t,id=t?esc(t.id):'';
   const btn=([k,l])=>k==='skip'&&t?`<button type="button" class="vc-q" data-kmzskip="${id}">${l}</button>`:k==='go'&&t?`<button type="button" class="vc-q go" data-vcq="go">${l}</button>`:`<button type="button" class="vc-q" data-vcq="${k}">${l}</button>`;
@@ -14986,6 +15001,8 @@ function vcHTML(pl){
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-vcq]');if(!b)return;const k=b.dataset.vcq,pl=safe(plan,null);if(!pl)return;
   const M=safe(()=>mtModel(pl),null),t=(safe(()=>mzPick(pl,M),{})||{}).t,repaint=()=>{const r=$('#rvCmp');if(r)r.innerHTML=vcHTML(pl)};
+  if(k.startsWith('ob:')){const P=pth(),f=k.slice(3);if(!P)return;P.ob={f:own(OBF,f)?f:'',at:new Date().toISOString().slice(0,10)};pthSave();PLC=null;mzRefresh({});repaint();return}
+  if(k==='focus'){const x=(vcMsg(pl)||{}).fx;if(x)jmSheet(x.id);return}
   if(k==='hard'){KP.vcHard=1;repaint();refocus('.vc-q');return}
   if(k==='later'){KP.vcHard=0;repaint();toast('בסדר גמור. אני כאן כשתרצו');return}
   if(!t)return;
