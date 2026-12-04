@@ -94,6 +94,7 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     const r = await p.evaluate(() => { const pl = plan(); return { n: document.querySelectorAll('.mz-s').length, z: pl.zones.length, names: [...document.querySelectorAll('.mz-s b')].map(x => x.textContent.trim()), st: [...document.querySelectorAll('.mz-s')].map(x => x.className.split(' ')[1]) }; });
     ok(r.n === r.z && r.n >= 5 && r.st[0] === 'cur' && r.st.slice(1).every(x => x === 'next'), `a 10th grader sees the longer road: ${r.names.join(' > ')}`);
     await p.evaluate(() => { const d = document.getElementById('rvTrail'); if (d) d.open = true; }); await p.waitForTimeout(100);
+    await p.evaluate(() => { document.getElementById('rvMapBox').open = true; }); await p.waitForTimeout(150);
     await p.click('.mz-s.next .mz-sb'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => { const t = [...document.querySelectorAll('.mz-tip')].filter(x => !x.hidden); return t.length === 1 && t[0].textContent.length > 8; }), 'a tap on a future stop shows one short line about it');
     await p.click('.mz-s.cur .mz-sb'); await p.waitForTimeout(300);
