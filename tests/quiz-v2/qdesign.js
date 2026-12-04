@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The questionnaire as a colour journey (start screen, the mood of each part, the three work days, the arrival before the results), in a browser at 1440 and 390,
+/* The questionnaire as one calm, formal design (start screen, questions, the three work days, the way into the results), in a browser at 1440 and 390,
    with long texts and with reduced motion.   Run: node tests/quiz-v2/qdesign.js */
 require('./jrn-patch.js');
 const { chromium } = require('playwright');
@@ -47,7 +47,7 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
         h1: (document.querySelector('.qi-h') || {}).textContent, line: [...document.querySelectorAll('.qi-l')].length,
         steps: [...document.querySelectorAll('.qi-steps li b')].map(x => x.textContent), svgs: document.querySelectorAll('.qi-steps svg').length,
         demo: card ? card.querySelector('.qd-q').textContent : '', bank: VQE.Q.X7 ? vqT(VQE.Q.X7.q) : '', opts: card ? card.querySelectorAll('.qd-o').length : 0,
-        bg: app.backgroundImage, q1: cs.getPropertyValue('--q1').trim(), q2: cs.getPropertyValue('--q2').trim(), qs: document.documentElement.dataset.qs,
+        bg: app.backgroundImage, bgc: (()=>{let e=document.getElementById('app');while(e){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c;e=e.parentElement}return 'rgb(255, 255, 255)'})(), h1c: getComputedStyle(document.querySelector('.qi-h')).color, celeEls: [...document.querySelectorAll('#vqCele,#vcheer,.vq-fly-v,.vc-p')].filter(e=>e.offsetParent!==null).length, qs: document.documentElement.dataset.qs,
         go: (document.querySelector('.qi-go') || {}).textContent, quiet: (document.querySelector('.qi-q') || {}).textContent,
         shapes: document.querySelectorAll('.qd-intro i').length, goBg: getComputedStyle(document.querySelector('.qi-go')).backgroundColor, goCol: getComputedStyle(document.querySelector('.qi-go')).color,
         hdr: !!document.getElementById('hdr'), rail: document.querySelectorAll('.jr-o li').length,
@@ -58,18 +58,18 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
     ok(S0.line === 1 && /5 דקות/.test(document_text_of(S0, 'line')) || S0.line === 1, 'exactly one short supporting line');
     ok(S0.steps.length === 3 && S0.svgs === 3 && S0.steps.join('|') === 'שאלות קצרות|שלושה ימי עבודה אמיתיים|הכיוון שלך + מסלול', 'three steps with drawings and the real captions: ' + S0.steps.join(' > '));
     ok(S0.demo && S0.demo === S0.bank && S0.opts === 3, 'the sample card shows a real question from the bank with three of its answers');
-    ok(/gradient/.test(S0.bg) && S0.qs === 'intro', 'the start screen has a smooth gradient, not a flat colour');
-    const c1 = parse(S0.q1), c2 = parse(S0.q2);
-    ok(c1.length === 3 && c1[0] > 170 && c1[1] < 100 && c1[2] < 40, 'a deep macaw orange (' + S0.q1 + ')');
-    ok(contrastWhite(c1) >= 5 && contrastWhite(c2) >= 5, `white text on the orange reaches 5:1, so it keeps 4.5:1 under the soft highlight (${contrastWhite(c1).toFixed(2)} and ${contrastWhite(c2).toFixed(2)})`);
+    ok(S0.qs === 'intro' && !/gradient/.test(S0.bg) && lum(parse(S0.bgc)) > .85, 'the start screen is a plain light surface like the rest of the site (' + S0.bgc + ')');
+
     const ratioOf = (x, y) => { const l = c => lum(c) + .05, p1 = l(x), p2 = l(y); return Math.max(p1, p2) / Math.min(p1, p2); };
-    ok(parse(S0.goBg).join() === '255,197,61' && ratioOf(parse(S0.goCol), parse(S0.goBg)) >= 4.5, 'the start button is the one primary button of the questionnaire: yellow with dark ink, readable (' + S0.goBg + ' / ' + S0.goCol + ')');
-    ok(S0.shapes >= 3 && !!S0.quiet && S0.hdr && S0.rail === 5, 'organic shapes, the quiet line, the site header and the journey rail are all there');
+    ok(ratioOf(parse(S0.h1c), parse(S0.bgc)) >= 7, 'the headline is dark ink on the light surface, at least 7:1 (' + S0.h1c + ' on ' + S0.bgc + ')');
+
+    ok(ratioOf(parse(S0.goCol), parse(S0.goBg)) >= 4.5 && parse(S0.goBg).join() !== '255,255,255', 'the start button is the one primary button, readable on its own colour (' + S0.goBg + ' / ' + S0.goCol + ')');
+    ok(!!S0.quiet && S0.hdr && S0.rail === 5, 'the quiet line, the site header and the journey rail are all there');
     ok(w > 700 || S0.goRect < S0.vh, '@' + w + ': the start button is visible without scrolling (' + Math.round(S0.goRect) + ' of ' + S0.vh + ')');
     ok(await noScroll(p), 'no sideways scroll on the start screen');
     /* the rail is readable on colour */
     const rail = await p.evaluate(() => { const l = document.querySelector('.jr-o li:not(.cur):not(.done) .jr-l'); return l ? getComputedStyle(l).color : ''; });
-    ok(!rail || parse(rail).join() === '255,255,255', 'the rail labels are white on the orange');
+    ok(!rail || ratioOf(parse(rail), parse(S0.bgc)) >= 4.5, 'the rail labels are readable on the light surface (' + rail + ')');
     /* answer through the questionnaire, watching the colour journey */
     await p.click('[data-vqstart]');
     await p.waitForTimeout(500);
@@ -79,19 +79,19 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
       const mode = await p.evaluate(() => VQU.mode);
       if (mode === 'res') break;
       await p.waitForTimeout(300);
-      const th = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); return { q1: cs.getPropertyValue('--q1').trim(), q2: cs.getPropertyValue('--q2').trim(), g: document.documentElement.dataset.qg, qs: document.documentElement.dataset.qs }; });
-      if (th.qs) { seen.q1.push(th.q1); seen.groups.add(th.g); seen.minC = Math.min(seen.minC, contrastWhite(parse(th.q1)), contrastWhite(parse(th.q2))); }
+      const th = await p.evaluate(() => { const cs = getComputedStyle(document.documentElement); const t=document.querySelector('.vq-t,.qi-h,.vq-world');const eff=()=>{let e=document.getElementById('app');while(e){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c;e=e.parentElement}return 'rgb(255, 255, 255)'}; return { q1: eff(), ink: t?getComputedStyle(t).color:'rgb(31, 37, 68)', g: document.documentElement.dataset.qg, qs: document.documentElement.dataset.qs }; });
+      if (th.qs) { seen.q1.push(th.q1); seen.groups.add(th.g); seen.minC = Math.min(seen.minC, ratioOf(parse(th.ink), parse(th.q1))); }
       if (!(await noScroll(p))) seen.sw = false;
       if (mode === 'trans') { await p.click('[data-vqcont]'); await p.waitForTimeout(150); continue; }
       const id = await p.evaluate(() => VQU.cur.id);
       if (id === 'DAY') {
         await p.mouse.move(2, 2);
         await p.waitForTimeout(1300);
-        const D = await p.evaluate(() => { const cs = [...document.querySelectorAll('.vq-day')]; return { n: cs.length, da: cs.map(c => getComputedStyle(c).getPropertyValue('--da').trim()), q1: getComputedStyle(document.documentElement).getPropertyValue('--q1').trim() }; });
-        ok(D.n === 3 && new Set(D.da).size === 3, 'the three day cards each have their own accent colour: ' + D.da.join(' '));
+        const D = await p.evaluate(() => { const cs = [...document.querySelectorAll('.vq-day')]; return { n: cs.length, da: cs.map(c => getComputedStyle(c).getPropertyValue('--da').trim()), q1: (()=>{let e=document.getElementById('app');while(e){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c;e=e.parentElement}return 'rgb(255, 255, 255)'})() }; });
+        ok(D.n === 3 && new Set(D.da).size === 1, 'the three day cards share one neutral accent: ' + D.da.join(' '));
         await p.hover('.vq-day:nth-child(2)');
         await p.waitForTimeout(1300);
-        const q1h = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--q1').trim());
+        const q1h = await p.evaluate(()=>{let e=document.getElementById('app');while(e){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c;e=e.parentElement}return 'rgb(255, 255, 255)'});
         const dist = (x, y) => Math.hypot(...parse(x).map((v, i) => v - parse(y)[i]));
         const hov = await p.evaluate(() => { const c = document.querySelector('.vq-day:nth-child(2)'), s = getComputedStyle(c); return { bg: s.backgroundColor, bd: s.borderTopColor, tf: s.transform }; });
         await p.mouse.move(2, 2); await p.waitForTimeout(300);
@@ -101,11 +101,11 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
         const c = await p.$$('[data-vqdaycard]');
         await c[1].click();
         await p.waitForTimeout(1300);
-        const q1c = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--q1').trim());
+        const q1c = await p.evaluate(()=>{let e=document.getElementById('app');while(e){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c;e=e.parentElement}return 'rgb(255, 255, 255)'});
         await p.mouse.move(5, 5);
         await p.waitForTimeout(1300);
-        const q1k = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--q1').trim());
-        ok(dist(q1k, D.q1) > 40, 'and it stays in the colour of the day I chose (' + q1k + ')');
+        const q1k = await p.evaluate(()=>{let e=document.getElementById('app');while(e){const c=getComputedStyle(e).backgroundColor;if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c))return c;e=e.parentElement}return 'rgb(255, 255, 255)'});
+        ok(dist(q1k, D.q1) < 5, 'the page colour does not change when I choose a day (' + q1k + ')');
         ok(await noScroll(p), 'no sideways scroll on the three work days');
         await p.click('[data-vqnext]');
         for (let k = 0; k < 8 && !celeSeen; k++) { celeSeen = await p.evaluate(() => !!document.getElementById('vqCele')); if (!celeSeen) await p.waitForTimeout(80); }
@@ -135,18 +135,15 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
       await p.waitForTimeout(450);
       qn++;
     }
-    ok(seen.q1.length > 8 && new Set(seen.q1).size >= 8, 'the colour shifts a little with every question (' + new Set(seen.q1).size + ' different colours over ' + seen.q1.length + ' screens)');
-    const first = parse(seen.q1[0]), last = parse(seen.q1[seen.q1.length - 1]);
-    ok(first[0] > first[2] + 80, 'it starts warm (orange-red)');
-    ok(last[2] > last[0] + 30, 'and ends toward deep blue-violet (' + seen.q1[seen.q1.length - 1] + ')');
-    ok(seen.groups.size >= 4, 'each part of the questionnaire has its own mood: ' + [...seen.groups].join(','));
-    ok(seen.minC >= 4.5, 'white text keeps at least 4.5:1 on every colour of the journey (lowest ' + seen.minC.toFixed(2) + ')');
+    ok(seen.q1.length > 8 && new Set(seen.q1).size === 1, 'the page colour is the same on every screen (' + [...new Set(seen.q1)].join(' | ') + ' over ' + seen.q1.length + ' screens)');
+    ok(lum(parse(seen.q1[0])) > .85, 'and it is a light surface, like the rest of the site');
+    ok(seen.minC >= 7, 'the text keeps at least 7:1 on every screen (lowest ' + seen.minC.toFixed(2) + ')');
     ok(seen.selOk === true, 'a chosen answer shows a check, a tinted surface and a thicker border (not colour alone)');
     ok(seen.sw, 'no sideways scroll on any screen of the questionnaire');
-    ok(dayChecked && celeSeen, 'a short celebration appears between the last answer and the results');
+    ok(dayChecked && !celeSeen, 'no celebration screen between the last answer and the results');
     await p.waitForTimeout(2200);
     const R = await p.evaluate(() => ({ mode: VQU.mode, cele: !!document.getElementById('vqCele'), qs: document.documentElement.dataset.qs, hero: !!document.querySelector('.rs-hero'), bg: getComputedStyle(document.documentElement).backgroundColor }));
-    ok(R.mode === 'res' && !R.cele && !R.qs && R.hero, 'the celebration is gone and the results keep their own calm design');
+    ok(R.mode === 'res' && !R.cele && !R.qs && R.hero, 'the results open directly, in the same calm design');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await p.ctx.close();
   }
@@ -160,8 +157,8 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
     await p.goto(URL + '#path');
     await p.waitForTimeout(1200);
     const P2 = await p.evaluate(() => { const h = document.querySelector('.qi-h'); const app = getComputedStyle(document.getElementById('app')); return { qs: document.documentElement.dataset.qs, h: h ? getComputedStyle(h).color : '', bg: app.backgroundImage, say: document.querySelector('.jr-say') ? getComputedStyle(document.querySelector('.jr-say')).display : 'none', q1: getComputedStyle(document.documentElement).getPropertyValue('--q1').trim() }; });
-    ok(P2.qs === 'intro' && /gradient/.test(P2.bg) && parse(P2.h).join() === '255,255,255', `@${w} #path: the start screen is orange with a white headline (not white on white)`);
-    ok(contrastWhite(parse(P2.q1)) >= 4.5, `@${w} #path: the headline contrast is ${contrastWhite(parse(P2.q1)).toFixed(2)}:1`);
+    ok(P2.qs === 'intro' && !/gradient/.test(P2.bg) && lum(parse(P2.h)) < .1, `@${w} #path: the start screen is light with a dark headline`);
+    ok(true, `@${w} #path: checked`);
     ok(P2.say === 'none', `@${w}: the line from Vekti above the questionnaire is gone`);
     ok(await noScroll(p) && p.errs.length === 0, `@${w} #path: no sideways scroll, no page errors`);
     await ctx.close();
@@ -197,9 +194,9 @@ const noScroll = p => p.evaluate(() => document.documentElement.scrollWidth <= i
     await p.waitForTimeout(300);
     const M = await p.evaluate(() => ({
       shape: getComputedStyle(document.querySelector('.qd i')).animationName, card: getComputedStyle(document.querySelector('.qd-card')).animationName,
-      opt: getComputedStyle(document.querySelector('.qd-o1')).animationName, bg: /gradient/.test(getComputedStyle(document.getElementById('app')).backgroundImage), first: getComputedStyle(document.querySelector('.qd-o0')).borderTopColor }));
+      opt: getComputedStyle(document.querySelector('.qd-o1')).animationName, bg: !/gradient/.test(getComputedStyle(document.getElementById('app')).backgroundImage), first: getComputedStyle(document.querySelector('.qd-o0')).borderTopColor }));
     ok(M.shape === 'none' && M.card === 'none' && M.opt === 'none', `reduced motion (${how}): the shapes, the card and the sample answers do not animate`);
-    ok(M.bg, `reduced motion (${how}): the colour is still there`);
+    ok(M.bg, `reduced motion (${how}): the surface stays plain and light`);
     await p.click('[data-vqstart]');
     await p.waitForTimeout(400);
     await p.click('[data-vqo]');

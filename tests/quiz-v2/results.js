@@ -31,15 +31,15 @@ for(const name of Object.keys(personas)){
   console.log('  vs document, what would change: '+(JSON.stringify(chg)===JSON.stringify(docChg)?'same':'different (document: '+(docChg.map(x=>x.join(' — ')).join(' | ')||'none')+')'));
   ok(JSON.stringify(chg)===JSON.stringify(docChg),name+': what would change differs');
   R.dirs.forEach((d,i)=>{const doc=D.dirs[i];
-    /* an occupation marked secondaryOK:false is not shown in directions 2-3 (the owner's decision after the document): it is not expected there */
+    /* an occupation marked secondaryOK:false is not shown in any direction (the owner's decision after the document): it is not expected there */
     const nicheNames=new Set(Object.keys(VQ.occupations).filter(id=>VQ.occupations[id].secondaryOK===false).map(id=>norm(OCN(id))));
-    const same=d.world===doc[0],occ=d.occs.map(x=>norm(OCN(x.id))),docAll=doc[1].map(norm),docOcc=i>0?docAll.filter(x=>!nicheNames.has(x)):docAll,skipped=docAll.length-docOcc.length;
+    const same=d.world===doc[0],occ=d.occs.map(x=>norm(OCN(x.id))),docAll=doc[1].map(norm),docOcc=docAll.filter(x=>!nicheNames.has(x)),skipped=docAll.length-docOcc.length;
     const common=occ.filter(x=>docOcc.includes(x)).length;
-    console.log(`  vs document, direction ${i+1}: world ${same?'same':'DIFFERENT ('+doc[0]+')'}; occupations in common ${common}/${docOcc.length}${skipped?` (the document also has ${skipped} marked secondaryOK:false, which is left out of directions 2-3 on purpose)`:''}`);
+    console.log(`  vs document, direction ${i+1}: world ${same?'same':'DIFFERENT ('+doc[0]+')'}; occupations in common ${common}/${docOcc.length}${skipped?` (the document also has ${skipped} marked secondaryOK:false, which is left out on purpose)`:''}`);
     ok(common===docOcc.length,name+': direction '+(i+1)+' lacks occupations of the document');
     ok(same,name+': direction '+(i+1)+' is '+d.world+', document '+doc[0])});
   console.log(`  vs document, surprise: ${R.wildcard&&R.wildcard.w===D.wild[0]?'same world':'DIFFERENT'}; occupation ${R.wildcard&&norm(OCN(R.wildcard.id))===norm(D.wild[1])?'same':'different'}`);
-  ok(R.wildcard&&R.wildcard.w===D.wild[0],name+': surprise world differs');
+  {const nicheW=Object.keys(VQ.occupations).some(id=>VQ.occupations[id].secondaryOK===false&&norm(OCN(id))===norm(D.wild[1]));ok(nicheW||R.wildcard&&R.wildcard.w===D.wild[0],name+': surprise world differs'+(nicheW?'':''))}
   /* structure: 3 directions, 3 different occupations each, no duplicates, no ISCO 9, every S finite */
   ok(R.dirs.length===3,'3 directions');const all=R.dirs.flatMap(d=>d.occs.map(x=>x.id));ok(new Set(all).size===all.length,name+': an occupation shows twice');
   ok(R.dirs.every(d=>d.occs.length===3),name+': a direction has fewer than 3 occupations');
@@ -58,9 +58,9 @@ for(const name of Object.keys(personas)){
 {const st=run('daniel'),orig=Object.fromEntries(Object.entries(VQ.occupations).map(([i,o])=>[i,o.secondaryOK])),mark=ids=>{ids.forEach(id=>{VQ.occupations[id].secondaryOK=false});VQR.setData(VQR.D)},unmark=ids=>{ids.forEach(id=>{VQ.occupations[id].secondaryOK=orig[id]});VQR.setData(VQR.D)};
   const base=VQR.results(st),d1=base.dirs[0].occs[0].id,d2=base.dirs[1].occs.map(x=>x.id),wc=base.wildcard&&base.wildcard.id;
   mark([d1,...d2,wc].filter(Boolean));const R2=VQR.results(st),cards=VQR.dayCards(st).map(c=>c.occ);
-  console.log('\n== secondaryOK:false on '+[d1,...d2,wc].join(', ')+' (the first of direction 1, all of direction 2, the surprise)');
-  ok(R2.dirs[0].occs.some(x=>x.id===d1),'it stays in direction 1');
-  ok(R2.dirs.slice(1).every(d=>d.occs.every(x=>![d1,...d2,wc].includes(x.id))),'it is not in directions 2-3');
+  console.log('\n== secondaryOK:false on '+[d1,...d2,wc].join(', ')+' (the first of direction 1, all of direction 2, the surprise): hidden everywhere');
+  ok(R2.dirs[0].occs.every(x=>x.id!==d1),'it is not in direction 1 either (a poor fit is hidden everywhere)');
+  ok(R2.dirs.every(d=>d.occs.every(x=>![d1,...d2,wc].includes(x.id))),'it is not in any direction');
   ok(!R2.wildcard||R2.wildcard.id!==wc,'it is not the surprise');
   ok(cards.every(id=>![d1,...d2,wc].includes(id)),'it is not on a DAY card ('+cards.join(', ')+')');
   ok(R2.dirs.every(d=>d.occs.length===3),'every direction still has 3 occupations');
