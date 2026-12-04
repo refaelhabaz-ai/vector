@@ -50,6 +50,17 @@ const setDate = (p, sel, n) => p.evaluate(([sel, n]) => { const i = document.que
     /* the quick line of the day */
     await p.evaluate(() => { const f = document.getElementById('cuQuick'); f.elements.t.value = 'לבדוק מלגות'; f.requestSubmit(); }); await p.waitForTimeout(400);
     ok(await p.evaluate(() => pth().dates.some(x => x.t === 'לבדוק מלגות' && x.d === KC.sel && x.kind === 'task') && [...document.querySelectorAll('#cuDP .ce-t b')].some(x => x.textContent === 'לבדוק מלגות')), `@${w} one line on the day adds a task to that day, and it is there at once`);
+    /* a sitting I pick keeps the sheet open: the days, the hour and the length are still mine to set */
+    await p.evaluate(() => { const P = pth(); P.sess = ''; pthSave(); PLC = null; wzOpen('psy'); }); await p.waitForTimeout(400);
+    await p.evaluate(() => document.querySelectorAll('[data-pse]')[1].click()); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => !!document.getElementById('ov') && document.querySelectorAll('.cp-y').length === 7 && !!pth().sess && cuItems(plan()).some(x => x.id === 'psy-' + pth().sess)), `@${w} choosing a psychometric sitting puts it in the calendar and keeps the plan open, with the days still to choose`);
+    await p.evaluate(() => closeOv(true));
+    /* the same sitting from the picker offers the preparation plan */
+    await p.evaluate(() => { const P = pth(); P.sess = ''; P.pick = P.pick.filter(x => !x.startsWith('psy-')); pthSave(); PLC = null; cuRepaint(); const z = PSYD.find(z => daysTo(z.d) > 40); bagPick('psy-' + z.id); }); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => /לתכנן הכנה/.test((document.querySelector('#toast .toast-a') || {}).textContent || '') && !!pth().sess), `@${w} picking a psychometric sitting in the list of official dates offers to plan the preparation`);
+    await p.evaluate(() => document.querySelector('#toast .toast-a').click()); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => !!document.querySelector('#wzOv') && document.querySelectorAll('.cp-y').length === 7), `@${w} and the offer opens the plan with the days`);
+    await p.evaluate(() => closeOv(true));
     /* the psychometric: days of my own */
     await p.evaluate(() => { const z = PSYD.find(z => daysTo(z.d) > 40); const P = pth(); P.sess = z.id; pthSave(); PLC = null; cpSet('pp', { d: [1, 4], len: 120 }); document.querySelector('.cu2-t[data-wzopen="psy"]').click(); }); await p.waitForTimeout(500);
     ok(await p.evaluate(() => document.querySelectorAll('.cp-y.on').length === 2 && !document.querySelector('[data-psn]') && /הכי|ייווצרו/.test(document.getElementById('cpPrev').innerText)), `@${w} the psychometric preparation lets me choose the days; no more "2, 3 or 4 a week"`);
@@ -65,6 +76,8 @@ const setDate = (p, sel, n) => p.evaluate(([sel, n]) => { const i = document.que
     await p.evaluate(() => { KP.view = 'hub'; KP.tab = 'now'; render(); }); await p.waitForTimeout(500);
     await p.evaluate(() => { const a = pth().active, e = document.querySelector(`[data-ktgt="${a}"]`) || document.querySelector('[data-ktgt]'); e && e.click(); }); await p.waitForTimeout(700);
     await p.evaluate(() => { gotoTab('now'); pth().dates = pth().dates.filter(x => !x.id.startsWith('my-en-')); pthSave(); PLC = null; KP.mzFocus = 'eng'; KP.mzOpen = 'eng'; mzRefresh({}); }); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => !document.querySelector('#mzCard #tbForm') && !!document.querySelector('#mzCard [data-wzopen="eng"]') && !document.querySelector('#mzCard .wz-c,#mzCard .mt-b')), `@${w} the step itself explains and links; the planning form is not in it, and there is nothing to tick`);
+    await p.evaluate(() => document.querySelector('#mzCard [data-wzopen="eng"]').click()); await p.waitForTimeout(400);
     await setDate(p, '#tbForm input[type=date]', 45); await p.waitForTimeout(150);
     await p.evaluate(() => document.querySelector('#tbForm button[type=submit]').click()); await p.waitForTimeout(600);
     ok(await p.evaluate(() => !document.getElementById('cuRoot') && /לראות ביומן/.test((document.querySelector('#toast .toast-a') || {}).textContent || '')), `@${w} from the road page the calendar is not open: a message offers "see it in the calendar"`);
