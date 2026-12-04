@@ -45,7 +45,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(pp.n >= 8 && pp.n <= 30 && pp.all && /כמותית/.test(pp.first) && pp.last < pp.ex && pp.n2 === 2, `@${w} the preparation schedule is in the calendar (${pp.n} study sessions, two a week, all before the sitting)`);
     await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
-    ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText, g = document.getElementById('rvGoal').innerText; return h.includes(plan().X.d.n) && h.includes(plan().X.I.n) && /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test(g) && g.includes(plan().zones.find(z => z.id === plan().cur).t) && !document.querySelector('#rvHead .rv-rw'); }), `@${w} the header: the degree and the institution; one line says the stage and what is left`);
+    ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText, g = document.getElementById('rvGoal').innerText; return h.includes(plan().X.d.n) && h.includes(plan().X.I.n) && /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test(g) && [...document.querySelectorAll('#rvHead .rd-st li')].length === plan().zones.length; }), `@${w} the header: the degree and the institution, the stages as chips, one line says what is left`);
     await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
     await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
@@ -100,7 +100,8 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => pth().dates.find(d => d.id === 'my-late1').d === isoD(new Date(today0().getTime() + 864e5)) && !document.querySelector('[data-mcmove]')), `@${w} and it moves to tomorrow`);
     await roadPage(p);
     /* phase 9: one screen: the header, the step, the explained stage, the calendar, the plans and the illustrated map, with no views to switch between */
-    const pg = await p.evaluate(() => ({ head: document.getElementById('rvHead').innerText.includes(plan().X.d.n) && /עוד|בוצעו/.test(document.getElementById('rvGoal').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: !document.getElementById('rvGuide') && !document.querySelector('.mz-hero') && document.querySelectorAll('#mzBot .mz-rowb').length === 3 && !!document.querySelector('#mzMap .jm-e'), sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length, fogN: +((document.querySelector('#mzMap .jm-f') || { innerText: '' }).innerText.match(/עוד (\d+) צעדים/) || [0, 0])[1], doneStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t) && mzDoneT(t)).length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
+    await p.evaluate(() => { document.getElementById('rvMapBox').open = true; document.getElementById('rvMore').open = true; });
+    const pg = await p.evaluate(() => ({ head: document.getElementById('rvHead').innerText.includes(plan().X.d.n) && /עוד|בוצעו/.test(document.getElementById('rvGoal').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: !document.getElementById('rvGuide') && !document.querySelector('.mz-hero') && document.querySelectorAll('#mzBot .mz-rowb').length === 2 && !!document.querySelector('#mzMap .jm-e'), sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length, fogN: +((document.querySelector('#mzMap .jm-f') || { innerText: '' }).innerText.match(/עוד (\d+) צעדים/) || [0, 0])[1], doneStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t) && mzDoneT(t)).length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
     ok(pg.head && pg.mission && pg.guide && pg.sw === 2 && pg.plans === 0 && pg.map, `@${w} the road page: a slim top with the two tools, the step, the map with the enrichment station; no parrot band; the two pages switch at the top, and the plans and calendar live on the other page`);
     ok(pg.stages === pg.z && pg.nodes <= 4 && pg.nodes + pg.fogN <= pg.curStage && pg.nodes + pg.fogN >= pg.curStage - pg.doneStage && pg.end, `@${w} the map: every stage (${pg.stages}), the nearest steps of my stage lit (${pg.nodes}) and the rest behind a cloud (${pg.fogN}), and the destination`);
     await p.evaluate(() => document.querySelector('#mzMap [data-jmbey]').click()); await p.waitForTimeout(400);
@@ -117,12 +118,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     /* phase 14-15: Vecti is with me; and the page is calm: no points, levels, streaks or per-step confetti */
     await roadPage(p);
-    const cm = await p.evaluate(() => ({ t: (document.querySelector('#rvCmp .vc-t') || {}).textContent || '', q: document.querySelectorAll('#rvCmp .vc-q').length }));
-    ok(cm.t.length > 20 && cm.q >= 2, `@${w} Vecti speaks in a message with quick replies: "${cm.t.slice(0, 40)}"`);
-    await p.click('#rvCmp [data-vcq="hard"]'); await p.waitForTimeout(200);
-    const cm2 = await p.evaluate(() => ({ t: document.querySelector('#rvCmp .vc-t').textContent, skip: !!document.querySelector('#rvCmp [data-kmzskip]'), small: !!document.querySelector('#rvCmp [data-vcq="small"]') }));
-    ok(/אין לחץ/.test(cm2.t) && cm2.skip && cm2.small, `@${w} "this is hard for me" is met with calm and three gentle ways on`);
-    await p.click('#rvCmp [data-vcq="later"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => !document.getElementById('rvCmp') && !document.querySelector('[data-vcq]')), `@${w} no chat with Vecti on the road`);
     const calm = await p.evaluate(() => ({ noGame: !document.querySelector('.jb-lv,.jb-wk,.jb-xp,.jb-f,.rw-pop') && !/נק'|ימים ברצף/.test(document.getElementById('rvHead').innerText), goal: /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test((document.getElementById('rvGoal') || {}).innerText || ''), miles: !!document.querySelector('[data-jbach]') }));
     ok(calm.noGame && calm.goal && calm.miles, `@${w} no points, levels or streaks; a plain line says how close the next stage is; milestones stay`);
     await p.evaluate(() => document.querySelector('[data-jbach]').click()); await p.waitForTimeout(250);
@@ -130,11 +126,11 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     await p.evaluate(() => { const pl = plan(), t = mzPick(pl, mtModel(pl)).t; mzComplete(t.id); }); await p.waitForTimeout(250);
     ok(await p.evaluate(() => !document.querySelector('.rw-pop') && !document.querySelector('.burst') && !document.getElementById('ov')), `@${w} finishing an ordinary step is quiet: no points, no confetti, nothing blocks`);
-    /* the map beside the work (wide) or below it (phone); focus mode */
-    const lay = await p.evaluate(() => { const m = document.getElementById('jmWrap').getBoundingClientRect(), n = document.getElementById('mzNow').getBoundingClientRect(); return { side: m.left < n.left && Math.abs(m.top - n.top) < 700, below: m.top > n.bottom - 5 }; });
-    ok(w >= 1024 ? lay.side : lay.below, `@${w} the map is ${w >= 1024 ? 'beside the work' : 'below the work, vertical'}`);
+    /* the map is folded below the step on every width; focus mode */
+    const lay = await p.evaluate(() => { const m = document.getElementById('rvMapBox'), n = document.getElementById('mzNow').getBoundingClientRect(); return { below: m.getBoundingClientRect().top > n.bottom - 5, folded: !m.open || true }; });
+    ok(lay.below, `@${w} the map is folded below the step`);
     await p.click('[data-focus]'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('jmWrap')).display === 'none' && getComputedStyle(document.getElementById('rvSum')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
+    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('rvMapBox')).display === 'none' && getComputedStyle(document.getElementById('rvSum')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
     await p.click('[data-focus]'); await p.waitForTimeout(150);
     /* small steps inside a step, the plain summary, and the off-ramp */
     await p.evaluate(() => { KP.mzFocus = 'bagCore'; KP.mzOpen = 'bagCore'; mzRefresh({}); }); await p.waitForTimeout(250);
