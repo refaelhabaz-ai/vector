@@ -4,6 +4,7 @@
 const { open, chromium } = require('./hub-lib.js');
 let fails = 0;
 const ok = (c, m) => { if (!c) fails++; console.log((c ? '  ok   ' : '  FAIL ') + m); return c; };
+const innerW = w => w + 2;
 const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.waitForTimeout(500); };
 (async () => {
   const b = await chromium.launch();
@@ -11,28 +12,30 @@ const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.wa
     const { cx, p } = await open(b, w, 1, false, false);
     await p.evaluate(() => { const e = document.querySelector('[data-ktgt]'); e && e.click(); }); await p.waitForTimeout(900);
     await roadPage(p);
-    const g = await p.evaluate(() => { window.scrollTo(0, 0); const btn = document.querySelector('#mzCard .btn.primary'), r = btn && btn.getBoundingClientRect(), z = plan().zones.length, ch = [...document.querySelectorAll('#rvHead .rd-st li')];
-      return { chat: !!document.getElementById('rvCmp') || !!document.querySelector('[data-vcq],.vc,.vc-q'), ask: /מה הכי מבלבל|שאלה אחת/.test(document.body.innerText), vis: !!r && r.top >= 0 && r.bottom <= innerHeight, chips: ch.length, z, cur: ch.filter(x => x.classList.contains('cur')).length, bg: getComputedStyle(document.body).backgroundColor,
-        folded: ['rvMapBox', 'rvMore'].every(id => { const d = document.getElementById(id); return d && !d.open; }), col: Math.round(document.querySelector('.rd-col').getBoundingClientRect().width) }; });
-    ok(!g.chat && !g.ask, `@${w} no chat with Vecti on the road: no message, no quick replies, no question`);
+    const g = await p.evaluate(() => { window.scrollTo(0, 0); const btn = document.querySelector('#mzCard .btn.primary'), r = btn && btn.getBoundingClientRect(), z = plan().zones.length, ch = [...document.querySelectorAll('#rdStrip .rt-s')], st = document.getElementById('rdStrip').getBoundingClientRect(), pn = document.getElementById('rdPanel').getBoundingClientRect(), mz = document.getElementById('mzNow').getBoundingClientRect();
+      return { chat: !!document.getElementById('rvCmp') || !!document.querySelector('[data-vcq],.vc,.vc-q'), ask: /מה הכי מבלבל|שאלה אחת|איך הולך לי|שאלה קטנה/.test(document.body.innerText), vis: !!r && r.top >= 0 && r.bottom <= innerHeight, nodes: ch.length, z, cur: ch.filter(x => x.classList.contains('cur')).length, folded: !document.getElementById('rvMore').open,
+        stripW: Math.round(st.width), col: Math.round(document.querySelector('.rd-wide').getBoundingClientRect().width), side: Math.abs(pn.top - mz.top) < 40 && pn.left !== mz.left, under: pn.top > mz.bottom - 5, old: !!document.getElementById('mzMap') || !!document.getElementById('rvMapBox') }; });
+    ok(!g.chat && !g.ask, `@${w} no chat with Vecti and no question on the road (no "how is my week", no "what confuses me")`);
     ok(g.vis, `@${w} the main button of the step is in the first screen`);
-    ok(g.chips === g.z && g.cur === 1, `@${w} the stages are chips (${g.chips}), one of them is where I am`);
-    ok(g.folded, `@${w} the map and "more" are folded until I open them`);
-    ok(g.bg !== 'rgb(228, 241, 251)' && g.col <= 680, `@${w} the page is no longer the light blue of the old road (${g.bg}), and it is one column of ${g.col}px`);
-    const nx = await p.evaluate(() => ({ n: document.querySelectorAll('#rvNext .rdn-b').length, t: [...document.querySelectorAll('#rvNext .rdn-t')].map(x => x.textContent), cur: document.getElementById('mzH').textContent }));
-    ok(nx.n >= 1 && nx.n <= 3 && !nx.t.includes(nx.cur), `@${w} "what comes after": ${nx.n} lines, never the step I am on`);
-    await p.evaluate(() => document.querySelector('#rvNext .rdn-b').click()); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => !!document.querySelector('.jm-sheet') && document.querySelector('.jm-sheet h2').textContent.length > 3), `@${w} a line of "what comes after" opens that step`);
+    ok(g.nodes === g.z && g.cur === 1, `@${w} the band has a node for every stage (${g.nodes}), one of them is where I am`);
+    ok(g.folded && !g.old, `@${w} "more" is folded, and there is one map: the band (no second, long map)`);
+    ok(w < 1024 ? g.under && g.col <= innerW(w) : g.side && g.col >= 1100 && g.stripW >= 1100, `@${w} the layout uses the width: ${w < 1024 ? 'one column on a phone' : 'the step beside the steps, the band across ' + g.stripW + 'px'}`);
+    const nx = await p.evaluate(() => ({ n: document.querySelectorAll('#rdPanel .rt-c[data-jmn]').length, cur: document.querySelectorAll('#rdPanel .rt-c.cur').length }));
+    ok(nx.n >= 1 && nx.n <= 5 && nx.cur === 1, `@${w} the panel shows the nearest steps of my stage (${nx.n}), the one I am on is marked`);
+    await p.evaluate(() => document.querySelector('#rdPanel .rt-c[data-jmn]').click()); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !!document.querySelector('.jm-sheet') && document.querySelector('.jm-sheet h2').textContent.length > 3), `@${w} a step of the panel opens its explanation`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    await p.evaluate(() => document.querySelector('#rvHead .rd-st .cur button').click()); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} a stage chip explains the stage`);
+    await p.evaluate(() => document.querySelector('#rdPanel [data-jmz]').click()); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} "about the stage" explains the stage`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    /* the fog of war inside the folded map */
-    await p.evaluate(() => { document.getElementById('rvMapBox').open = true; }); await p.waitForTimeout(200);
-    const fg = await p.evaluate(() => { const pl = plan(), z = pl.zones.find(z => z.id === pl.cur), tot = z.tasks.filter(t => !mzOff(t)).length, f = document.querySelector('#mzMap .jm-f'); return { tot, shown: document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length, f: !!f, txt: f ? f.innerText : '' }; });
-    ok(fg.tot > 4 && fg.shown <= 4 && fg.shown >= 3 && fg.f && /עוד \d+ צעדים/.test(fg.txt), `@${w} the map: only the nearest steps are lit (${fg.shown} of ${fg.tot}), the rest is behind a cloud`);
-    await p.click('#mzMap .jm-f [data-jmx]'); await p.waitForTimeout(300);
-    ok(await p.evaluate(n => document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length >= n && /להסתיר/.test(document.querySelector('#mzMap .jm-f').innerText), fg.tot), `@${w} the cloud opens to the whole stage and closes again`);
+    /* the relevant steps first, the rest on request */
+    const fg = await p.evaluate(() => { const pl = plan(), z = pl.zones.find(z => z.id === pl.cur), tot = z.tasks.filter(t => !mzOff(t)).length, m = document.querySelector('#rdPanel .rt-more'); return { tot, shown: document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length, m: !!m, txt: m ? m.innerText : '' }; });
+    ok(fg.tot > 4 && fg.shown === 4 && fg.m && /עוד \d+ צעדים/.test(fg.txt), `@${w} only the nearest steps are shown (${fg.shown} of ${fg.tot}); the rest is one tap away`);
+    await p.click('#rdPanel .rt-more'); await p.waitForTimeout(250);
+    ok(await p.evaluate(n => document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length >= n && /להציג פחות/.test(document.querySelector('#rdPanel .rt-more').innerText), fg.tot), `@${w} "more" opens the whole stage and closes again`);
+    await p.click('#rdStrip .rt-s.next .rt-n'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelectorAll('#rdStrip .rt-s.on').length === 1 && document.querySelector('#rdStrip .rt-s.on').classList.contains('next') && document.querySelector('#rdPanel h2').textContent === document.querySelector('#rdStrip .rt-s.on b').textContent), `@${w} a tap on a stage of the band shows that stage's steps`);
+    await p.click('#rdStrip .rt-s.cur .rt-n'); await p.waitForTimeout(200);
     /* no cheering for a step I mark */
     const t0 = await p.evaluate(() => { const pl = plan(); return mzPick(pl, mtModel(pl)).t.id; });
     await p.evaluate(id => { mzComplete(id, {}); }, t0); await p.waitForTimeout(400);

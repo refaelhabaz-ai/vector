@@ -45,7 +45,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(pp.n >= 8 && pp.n <= 30 && pp.all && /כמותית/.test(pp.first) && pp.last < pp.ex && pp.n2 === 2, `@${w} the preparation schedule is in the calendar (${pp.n} study sessions, two a week, all before the sitting)`);
     await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
-    ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText, g = document.getElementById('rvGoal').innerText; return h.includes(plan().X.d.n) && h.includes(plan().X.I.n) && /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test(g) && [...document.querySelectorAll('#rvHead .rd-st li')].length === plan().zones.length; }), `@${w} the header: the degree and the institution, the stages as chips, one line says what is left`);
+    ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText, g = document.getElementById('rvGoal').innerText; return h.includes(plan().X.d.n) && h.includes(plan().X.I.n) && /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test(g) && [...document.querySelectorAll('#rdStrip .rt-s')].length === plan().zones.length; }), `@${w} the header: the degree and the institution; the band of stages; one line says what is left`);
     await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
     await p.click('[data-cuqd="7"]'); await p.waitForTimeout(100);
@@ -100,20 +100,22 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => pth().dates.find(d => d.id === 'my-late1').d === isoD(new Date(today0().getTime() + 864e5)) && !document.querySelector('[data-mcmove]')), `@${w} and it moves to tomorrow`);
     await roadPage(p);
     /* phase 9: one screen: the header, the step, the explained stage, the calendar, the plans and the illustrated map, with no views to switch between */
-    await p.evaluate(() => { document.getElementById('rvMapBox').open = true; document.getElementById('rvMore').open = true; });
-    const pg = await p.evaluate(() => ({ head: document.getElementById('rvHead').innerText.includes(plan().X.d.n) && /עוד|בוצעו/.test(document.getElementById('rvGoal').innerText), tabs: document.querySelectorAll('.rv-t,.rv-nav').length, mission: !!document.getElementById('mzCard'), guide: !document.getElementById('rvGuide') && !document.querySelector('.mz-hero') && document.querySelectorAll('#mzBot .mz-rowb').length === 2 && !!document.querySelector('#mzMap .jm-e'), sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, map: !!document.getElementById('mzMap'), stages: document.querySelectorAll('#mzMap .mz-s').length, z: plan().zones.length, nodes: document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length, fogN: +((document.querySelector('#mzMap .jm-f') || { innerText: '' }).innerText.match(/עוד (\d+) צעדים/) || [0, 0])[1], doneStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t) && mzDoneT(t)).length, curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, end: !!document.querySelector('#mzMap .jm-end') }));
-    ok(pg.head && pg.mission && pg.guide && pg.sw === 2 && pg.plans === 0 && pg.map, `@${w} the road page: a slim top with the two tools, the step, the map with the enrichment station; no parrot band; the two pages switch at the top, and the plans and calendar live on the other page`);
-    ok(pg.stages === pg.z && pg.nodes <= 4 && pg.nodes + pg.fogN <= pg.curStage && pg.nodes + pg.fogN >= pg.curStage - pg.doneStage && pg.end, `@${w} the map: every stage (${pg.stages}), the nearest steps of my stage lit (${pg.nodes}) and the rest behind a cloud (${pg.fogN}), and the destination`);
-    await p.evaluate(() => document.querySelector('#mzMap [data-jmbey]').click()); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && /הרחבת אופקים/.test(sh.innerText) && !!sh.querySelector('#kpBeyond [data-ktf]'); }), `@${w} enrichment is a station on the map and opens its programs`);
+    await p.evaluate(() => { document.getElementById('rvMore').open = true; });
+    const pg = await p.evaluate(() => ({ head: document.getElementById('rvHead').innerText.includes(plan().X.d.n) && /עוד|בוצעו/.test(document.getElementById('rvGoal').innerText), mission: !!document.getElementById('mzCard'), tools: document.querySelectorAll('#mzBot .mz-rowb').length === 2, sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, stages: document.querySelectorAll('#rdStrip .rt-s').length, z: plan().zones.length,
+      shown: document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length, bey: !!document.querySelector('#rdPanel [data-jmbey]'), curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, fogN: +((document.querySelector('#rdPanel .rt-more') || { innerText: '' }).innerText.match(/עוד (\d+)/) || [0, 0])[1], doneStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t) && mzDoneT(t)).length }));
+    ok(pg.head && pg.mission && pg.tools && pg.sw === 2 && pg.plans === 0, `@${w} the road page: the degree, the step, the two tools folded in "more"; the two pages switch at the top, and the plans and calendar live on the other page`);
+    ok(pg.stages === pg.z && pg.shown <= 4 && pg.shown + pg.fogN <= pg.curStage && pg.shown + pg.fogN >= pg.curStage - pg.doneStage, `@${w} the band has every stage (${pg.stages}); the panel shows the nearest steps of my stage (${pg.shown}) and "more" for the rest (${pg.fogN})`);
+    await p.evaluate(() => document.querySelector('#rdPanel [data-jmbey]').click()); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && /הרחבת אופקים/.test(sh.innerText) && !!sh.querySelector('#kpBeyond [data-ktf]'); }), `@${w} enrichment is a card in the panel and opens its programs`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    await p.evaluate(() => document.querySelector('#mzMap .jm-n:not(.jm-e) .jm-nb').click()); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && sh.innerText.length > 60 && !!sh.querySelector('[data-stfocus],.jm-ch.ok'); }), `@${w} a step of the map opens a sheet that explains it`);
+    await p.evaluate(() => document.querySelector('#rdPanel [data-jmn]').click()); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && sh.innerText.length > 60 && !!sh.querySelector('[data-stfocus],.jm-ch.ok'); }), `@${w} a step of the panel opens a sheet that explains it`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    const nBefore = await p.evaluate(() => document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length);
-    await p.evaluate(() => document.querySelector('#mzMap .mz-s:not(.cur) .jm-x').click()); await p.waitForTimeout(250);
-    ok(await p.evaluate(n => document.querySelectorAll('#mzMap .jm-n:not(.jm-e):not(.jm-f)').length > n, nBefore), `@${w} another stage opens to show its steps`);
-    await p.evaluate(() => document.querySelector('#mzMap [data-jmz]').click()); await p.waitForTimeout(250);
+    const nBefore = await p.evaluate(() => document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length);
+    await p.evaluate(() => document.querySelector('#rdPanel .rt-more').click()); await p.waitForTimeout(250);
+    ok(await p.evaluate(n => document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length > n && /להציג פחות/.test(document.querySelector('#rdPanel .rt-more').innerText), nBefore), `@${w} "more" opens the rest of the stage, and closes again`);
+    await p.evaluate(() => document.querySelector('#rdPanel .rt-more').click()); await p.waitForTimeout(150);
+    await p.evaluate(() => document.querySelector('#rdPanel [data-jmz]').click()); await p.waitForTimeout(250);
     ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} a stage opens its explanation`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     /* phase 14-15: Vecti is with me; and the page is calm: no points, levels, streaks or per-step confetti */
@@ -126,11 +128,11 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     await p.evaluate(() => { const pl = plan(), t = mzPick(pl, mtModel(pl)).t; mzComplete(t.id); }); await p.waitForTimeout(250);
     ok(await p.evaluate(() => !document.querySelector('.rw-pop') && !document.querySelector('.burst') && !document.getElementById('ov')), `@${w} finishing an ordinary step is quiet: no points, no confetti, nothing blocks`);
-    /* the map is folded below the step on every width; focus mode */
-    const lay = await p.evaluate(() => { const m = document.getElementById('rvMapBox'), n = document.getElementById('mzNow').getBoundingClientRect(); return { below: m.getBoundingClientRect().top > n.bottom - 5, folded: !m.open || true }; });
-    ok(lay.below, `@${w} the map is folded below the step`);
+    /* wide: the step beside the steps of the stage; narrow: one under the other; focus mode */
+    const lay = await p.evaluate(() => { const m = document.getElementById('rdPanel').getBoundingClientRect(), n = document.getElementById('mzNow').getBoundingClientRect(); return { side: Math.abs(m.top - n.top) < 40 && m.left !== n.left, below: m.top > n.bottom - 5 }; });
+    ok(w >= 1024 ? lay.side : lay.below, `@${w} the steps of the stage are ${w >= 1024 ? 'beside the step' : 'under the step'}`);
     await p.click('[data-focus]'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('rvMapBox')).display === 'none' && getComputedStyle(document.getElementById('rvSum')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
+    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('rdStrip')).display === 'none' && getComputedStyle(document.getElementById('rdPanel')).display === 'none' && getComputedStyle(document.getElementById('rvSum')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
     await p.click('[data-focus]'); await p.waitForTimeout(150);
     /* small steps inside a step, the plain summary, and the off-ramp */
     await p.evaluate(() => { KP.mzFocus = 'bagCore'; KP.mzOpen = 'bagCore'; mzRefresh({}); }); await p.waitForTimeout(250);

@@ -23,8 +23,7 @@ const road = async (p, d, i) => {
     await p.evaluate(() => { KP.mzFocus = 'dc_lever'; mzRefresh({}); }); await p.waitForTimeout(300);
     const c = await p.evaluate(() => ({ h: document.getElementById('mzH').textContent, facts: [...document.querySelectorAll('#mzCard .dc-f li')].map(x => x.textContent), opts: document.querySelectorAll('#mzCard [data-dcpick]').length, skip: !!document.querySelector('#mzCard [data-kmzskip]') }));
     ok(/בגרויות או פסיכומטרי/.test(c.h) && c.opts === 3 && c.skip && c.facts.length >= 2 && c.facts.some(x => /חסרות [\d.]+ נקודות|לא מספיק/.test(x)), `@${w} the card: the question, the numbers it rests on (${c.facts.length} lines) and three options`);
-    await p.evaluate(() => { document.getElementById('rvMapBox').open = true; }); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => !!document.querySelector('#mzMap .jm-n.dc') && /בגרויות או פסיכומטרי/.test(document.querySelector('#mzMap .jm-n.dc').innerText)), `@${w} on the map the fork is a step of its own, drawn dashed`);
+    ok(await p.evaluate(() => !!document.querySelector('#rdPanel .rt-c.dc') && /בגרויות או פסיכומטרי/.test(document.querySelector('#rdPanel .rt-c.dc').innerText)), `@${w} in the panel the fork is a step of its own, drawn dashed`);
     await pick(p, 'lever', 'psy');
     L = await ids(p);
     ok(await p.evaluate(() => pth().dc.lever === 'psy' && /"dc":\{"lever":"psy"/.test(localStorage.getItem('kivun3.path'))) && !L.includes('bagImp') && L.includes('psyRe'), `@${w} choosing the psychometric keeps its step and removes the bagrut step; it is saved on the path`);

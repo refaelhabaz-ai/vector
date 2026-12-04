@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Phase 3a: the coach (rules only) and the Now screen for goals without a computed threshold.
-   Weekly check-in and its snooze, calm mode ("tense") and the lost follow-up, the shrunk mission after a week away, the new-grades and closed-gap messages (once), one coach card at a time,
+   No weekly check-in and no small questions on the road, the shrunk mission after a week away, the new-grades and closed-gap messages (once), one coach card at a time,
    old saves without the new fields, the floating buttons never over the mission, and what a goal with only published routes / past admits / nothing shows.
    Run: node tests/quiz-v2/coach.js   */
 require('./jrn-patch.js');
@@ -26,36 +26,10 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
 (async () => {
   const b = await chromium.launch();
   for (const w of [390, 1280]) {
-    console.log('== the weekly check-in @' + w);
+    console.log('== no questions on the road @' + w);
     const p = await open(b, w);
-    let c = await cards(p);
-    ok(c.ci && c.co === 1, 'a due check-in is shown after the mission, with three answers');
-    ok(await p.evaluate(() => { const m = document.querySelector('.mz-now'), k = document.querySelector('[data-kci]').closest('section'); return !!(m.compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING); }), 'and it comes after the mission block');
-    await p.click('[data-kci="c"]'); await p.waitForTimeout(300);
-    c = await cards(p); const st = await p.evaluate(() => ({ v: pth().ci.v, d: pth().ci.d === todayISO() }));
-    ok(!c.ci && st.v === 'c' && st.d, 'answering "calm" stores the day and the answer, and the card goes');
-    await redraw(p); ok(!(await cards(p)).ci, 'it does not come back the same week');
-    await p.evaluate(() => { pth().ci.d = isoOf(...(d => [d.getFullYear(), d.getMonth() + 1, d.getDate()])(new Date(Date.now() - 8 * 864e5))); pthSave(); }); await redraw(p);
-    ok((await cards(p)).ci, 'after 7 days it is asked again');
-    await p.click('[data-kcinow]'); await p.waitForTimeout(300);
-    ok(!(await cards(p)).ci && await p.evaluate(() => !!pth().qs.ci), '"not now" snoozes it (kept like a postponed question)');
-    await p.evaluate(() => { const d = new Date(Date.now() - 15 * 864e5); pth().qs.ci = isoOf(d.getFullYear(), d.getMonth() + 1, d.getDate()); pthSave(); }); await redraw(p);
-    ok((await cards(p)).ci, 'and it returns after the snooze');
-
-    console.log('== calm mode ("tense") @' + w);
-    await p.click('[data-kci="t"]'); await p.waitForTimeout(400);
-    c = await cards(p);
-    ok(c.q === 0 && /^בקטן/.test(c.btn) && await p.evaluate(() => !!document.querySelector('.mz-page.calm')), `calm mode: only the mission, no small question, a smaller start ("${c.btn.slice(0, 30)}"), quieter motion`);
-    await p.evaluate(() => { const d = new Date(Date.now() - 8 * 864e5); pth().ci.d = isoOf(d.getFullYear(), d.getMonth() + 1, d.getDate()); pthSave(); }); await redraw(p);
-    ok(await p.evaluate(() => !document.querySelector('.mz-page.calm')), 'after 7 days the calm mode is over');
-
-    console.log('== "lost" @' + w);
-    await p.evaluate(() => { pth().ci = null; delete pth().qs.ci; pthSave(); }); await redraw(p);
-    await p.click('[data-kci="l"]'); await p.waitForTimeout(400);
-    c = await cards(p);
-    ok(c.lost && await p.evaluate(() => !!document.querySelector('.mz-co [data-go="dir"]')) && await p.evaluate(() => !!document.querySelector('#mzCard [data-kmzopen]')), 'a kind message with "back to the direction questionnaire" and "choose another goal"; the mission is still there');
-    await p.click('[data-kcadd]'); await p.waitForTimeout(500);
-    ok(await p.evaluate(() => KP.wiz.active === true), '"choose another goal" opens the goal wizard');
+    await p.evaluate(() => { const P = pth(); P.ci = null; P.qs = {}; pthSave(); PLC = null; KP.qfx = null; KP.first = false; render(); }); await p.waitForTimeout(500);
+    ok(await p.evaluate(() => !document.querySelector('[data-kci],[data-kq],.kp-qc') && !/איך הולך לי|שאלה קטנה/.test(document.querySelector('.rd').innerText)), `@${w} a weekly check-in would be due, and it is not asked: no weekly question, no small question`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await p.cx.close();
   }
@@ -69,7 +43,7 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
     /* new grades: said once; closed gap: celebrated once */
     await p.evaluate(() => { const P = pth(); P.sg = { b: 70, p: 500, g: null, ok: false, t: P.active }; pthSave(); KP.wbDone = false; KP.cmsg = null; }); await redraw(p);
     c = await cards(p);
-    ok(c.score && c.wel === 0 && c.ci === false && c.co === 1, 'new grades: ONE message (it wins over the welcome-back and the check-in), nothing else');
+    ok(c.score && c.wel === 0 && c.co === 1, 'new grades: ONE message (it wins over the welcome-back), nothing else');
     const msg = await p.evaluate(() => document.querySelector('.mz-co[role=status]').innerText.replace(/\s+/g, ' '));
     ok(/מעל הסף/.test(msg) && /משתנים משנה לשנה/.test(msg) && await p.evaluate(() => !!pth().cc), 'a closed gap is celebrated, with "thresholds change", and the day is kept: ' + msg.slice(0, 70));
     await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { KP.first = false; KP.view = 'road'; KP.tab = 'now'; render(); }); await p.waitForTimeout(400);
@@ -79,11 +53,6 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
     ok(/הציונים התעדכנו/.test(again) && !/כל הכבוד/.test(again), 'the celebration is not repeated; a plain update message instead: ' + again.replace(/\s+/g, ' ').slice(0, 80));
     await p.click('[data-kcoachok]'); await p.waitForTimeout(300);
     ok(!(await cards(p)).score, '"got it" closes it');
-    /* the order: check-in before welcome-back before the small question */
-    await p.evaluate(() => { pth().ci = null; delete pth().qs.ci; pthSave(); KP.away = 10; KP.wbDone = false; KP.cmsg = null; }); await redraw(p);
-    c = await cards(p); ok(c.ci && c.wel === 0 && c.q === 0 && c.co === 1, 'check-in due and a week away: the check-in wins');
-    await p.click('[data-kci="c"]'); await p.waitForTimeout(300); c = await cards(p);
-    ok(c.wel === 1 && c.co === 0 && c.q === 0, 'then the welcome-back (one card)');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await p.cx.close();
   }
