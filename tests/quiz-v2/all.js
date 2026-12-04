@@ -31,6 +31,7 @@ const T=[
   ['road page phase 4: the companion (bagrut plan, sittings in the calendar, the calendar card) (page)','path4.js',200],
   ['road page phase 19: a light road (the step, the stages, what is next, the rest folded), the bagrut advice, fog of war (page)','light.js',200],
   ['road page phase 18: decisions, forks that change the road (page)','decide.js',200],
+  ['calendar phase 21: what I add shows itself, rows and one sheet per date, plans that remember, days of my own (page)','calendar.js',240],
   ['home of my paths: continue card, questionnaire row, delete with a confirm, empty state, add, height, contrast (page)','home.js',400],
   ['coach: weekly check-in, calm mode, week away, new grades, one card at a time, goals without a computed threshold (page)','coach.js',400],
   ['road page contrast: the Now block, horizon, more bar, stage chip (page)','contrast-road.js',600],
