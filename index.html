@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-aM0g/m6Sb+QlY+BpOoVA3Y5POBQeM2odxD4sOQX0Itk=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-diX/myyuiE9bDfnbst7UCnw7w+xSQ8Xg3nMYOCWUfbk=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -2524,6 +2524,42 @@ html.rm .mv-have{animation:none}html.rm .mt-gt i,html.rm .mv{transition:none}
 .cu-c.task,.cu-hero.task,.cu-kk.task,.cu-pl.task,.cu-wi.task,.cu-qc.task{--cu-c:#B83A1B;--cu-bg:#FFE3DB}.cu-c.event,.cu-hero.event,.cu-kk.event,.cu-pl.event,.cu-wi.event,.cu-qc.event{--cu-c:#5B3FD0;--cu-bg:#ECE6FF}.cu-c.study,.cu-hero.study,.cu-kk.study,.cu-pl.study,.cu-wi.study,.cu-qc.study{--cu-c:#0B6F80;--cu-bg:#D8F2F6}.cu-c.mile,.cu-hero.mile,.cu-kk.mile,.cu-pl.mile,.cu-wi.mile,.cu-qc.mile{--cu-c:#7A5A00;--cu-bg:#FFF3C4}
 .cu-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .cu-say{max-width:62ch;font-size:var(--fs-2);line-height:1.7;color:#3B4262}
+/* phase 21: a date is a row. Rows everywhere (the day, the list, what is next), and one sheet for everything about a date */
+.ce.bag,.ce-kc.bag{--cu-c:#0A7455;--cu-bg:#DDF7EE}.ce.psy,.ce-kc.psy{--cu-c:#2F4AC0;--cu-bg:#E4EBFF}.ce.reg,.ce-kc.reg{--cu-c:#8A5200;--cu-bg:#FFF0CF}.ce.sch,.ce-kc.sch{--cu-c:#8A2F6E;--cu-bg:#FBE4F2}
+.ce.task,.ce-kc.task{--cu-c:#B83A1B;--cu-bg:#FFE3DB}.ce.event,.ce-kc.event{--cu-c:#5B3FD0;--cu-bg:#ECE6FF}.ce.study,.ce-kc.study{--cu-c:#0B6F80;--cu-bg:#D8F2F6}.ce.mile,.ce-kc.mile{--cu-c:#7A5A00;--cu-bg:#FFF3C4}
+.ce-l{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.ce{--cu-c:#39405F;--cu-bg:#EDF0FA;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:18px;border:1.5px solid var(--line);background:#fff;border-inline-start:5px solid var(--cu-c);transition:border-color .15s,box-shadow .15s,opacity .25s,transform .25s}
+.ce:hover{border-color:#B9C3E6;border-inline-start-color:var(--cu-c);box-shadow:var(--shadow)}
+.ce-ck,.ce-ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.ce-ck{border:2px solid var(--cu-c);background:#fff;color:transparent;cursor:pointer}.ce-ck svg{width:20px;height:20px;stroke-width:3}.ce-ck:hover{background:var(--cu-bg)}.ce-ck.on{background:var(--cu-c);color:#fff}
+.ce-ic{background:var(--cu-bg);color:var(--cu-c)}.ce-ic svg{width:20px;height:20px}
+.ce-b{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 4px;text-align:start;cursor:pointer;color:var(--ink)}
+.ce-t{flex:1;min-width:0;display:grid;gap:1px}.ce-t b{font:700 var(--fs-2)/1.35 var(--head);overflow-wrap:anywhere}.ce-t small{color:var(--muted);font:600 var(--fs-1)/1.4 var(--head)}
+.ce-ch{flex:none;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}.ce-go{flex:none;color:#8A93B0}.ce-go svg{width:18px;height:18px}
+.ce.done .ce-t b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--muted)}.ce.done{background:#FAFBFD}
+.ce.late{background:#FFF8F6;border-color:#F5C6BF;border-inline-start-color:#B83A1B}.ce.late .ce-t small{color:#9B2C13}
+.ce.approx{border-style:dashed}
+.ce.is-new{animation:ceNew 2.6s ease-out 1;border-color:var(--cu-c)}
+@keyframes ceNew{0%{background:var(--cu-bg);box-shadow:0 0 0 4px var(--cu-bg)}100%{background:#fff;box-shadow:none}}
+html.rm .ce.is-new,html.rg .ce.is-new{animation:none}
+.ce-plus{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 var(--fs-2) var(--head);cursor:pointer}.ce-plus:hover{background:var(--tint)}.ce-plus svg{width:16px;height:16px}
+.cu-q{display:flex;gap:8px;margin-top:6px;padding-top:12px;border-top:1px dashed #DDE1EE}.cu-q input[name=t]{flex:1;min-width:0}.cu-q .btn{flex:none;width:48px;min-height:48px;padding:0;display:grid;place-items:center}
+.ce-sheet h2{margin:0 0 8px;font:800 var(--fs-5)/1.25 var(--head);overflow-wrap:anywhere}
+.ce-sk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}.ce-kc{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--cu-bg);color:var(--cu-c);font:700 var(--fs-1) var(--head)}.ce-kc svg{width:16px;height:16px}
+.ce-wh{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;color:var(--ink);font:600 var(--fs-3)/1.5 var(--head)}.ce-wh svg{flex:none;width:22px;height:22px;margin-top:2px;color:var(--muted)}
+.ce-nt{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#F6F7FB;color:var(--ink);font:500 var(--fs-2)/1.6 var(--head)}
+.ce-sb{margin:0 0 10px;color:var(--ink2);font:500 var(--fs-2)/1.6 var(--head)}
+.ce-dn{width:100%;min-height:54px;margin:4px 0 12px;display:flex;align-items:center;justify-content:center;gap:8px}.ce-dn svg{width:20px;height:20px}
+.cp{border:0;margin:14px 0 0;padding:0;min-width:0}.cp-d{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:8px 0 12px}
+.cp-y{min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 var(--fs-3) var(--head);cursor:pointer}.cp-y:hover{background:var(--tint)}.cp-y.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cp-r{display:grid;gap:12px}.cp-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font:600 var(--fs-2) var(--head);color:var(--ink)}.cp-t small{color:var(--muted)}.cp-t input{min-height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);font:inherit}
+.cp-l{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.cp-lb{font:600 var(--fs-2) var(--head);color:var(--ink);margin-inline-end:4px}.cp-ln.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.cu-rd{position:relative;display:grid;place-items:center;cursor:pointer}.cu-rd input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.cu-rd:has(input:checked){background:var(--ink);border-color:var(--ink);color:#fff}.cu-rd:has(input:focus-visible){outline:3px solid #5C7CFA;outline-offset:2px}#cuRnW{display:grid;gap:10px;margin-top:8px}
+@media(max-width:640px){.cu2 .cu2-tl{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:10px;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.cu2 .cu2-tl>*{flex:0 0 120px;scroll-snap-align:start}}
+.cp-pv{margin-top:14px;padding:14px 16px;border-radius:18px;background:#F3F8F6;border:1px solid #CFEBDD}.cp-pv b{display:block;margin-bottom:6px;color:var(--good);font:800 var(--fs-2) var(--head)}.cp-pv ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cp-pv li{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 var(--fs-2)/1.45 var(--head);color:var(--ink)}.cp-pv li em{font-style:normal;color:var(--muted)}.cp-pv li.more{color:var(--muted)}.cp-pv.none{background:#FFF8F6;border-color:#F5C6BF;color:#9B2C13;font:600 var(--fs-2) var(--head)}
+.wz-f .wz-go{width:100%;margin-top:14px;min-height:54px}.wz-f>input[type=date]{width:100%;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);font:inherit;font-size:var(--fs-3);box-sizing:border-box}
+.ce-ac{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.ce-ac .btn{min-height:46px}.ce-rm{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.ce-del{color:#9B2C13}
 /* the date that comes next */
 .cu-hero{--cu-c:#39405F;--cu-bg:#EDF0FA;position:relative;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,3vw,34px);align-items:center;margin-top:18px;padding:clamp(14px,2vw,20px) clamp(16px,2.4vw,26px);border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,#fff 0,#fff 40%,var(--cu-bg) 150%);box-shadow:none}
 .cu-hero::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:6px;background:var(--cu-c)}
@@ -12912,7 +12948,7 @@ const sgNorm=g=>isObj(g)?{b:nin(g.b,0,100)?g.b:null,p:nin(g.p,200,800)?g.p:null,
 const mdNorm=m=>{const o={},t=todayISO();if(isObj(m))Object.keys(m).slice(0,400).forEach(k=>{if(/^[\w:.-]{1,40}$/.test(k)&&isoOk(m[k]))o[k]=m[k]>t?t:m[k]});return o};
 const mkMap=m=>{const o={};if(isObj(m))Object.keys(m).slice(0,80).forEach(k=>{const v=m[k];if(/^[\w:.-]{1,40}$/.test(k)&&(v===true||(typeof v==='number'&&isFinite(v)&&v>0)))o[k]=v});return o}; /* a mark is a name and the time it was ticked */
 const labNorm=l=>{if(!isObj(l))return null;const n=(v,lo,hi,d)=>nin(v,lo,hi)?v:d;return {mode:l.mode==='rows'?'rows':'quick',avg:n(l.avg,55,100,85),m:n(l.m,0,10,4),e:n(l.e,0,10,4),x:n(l.x,0,10,1),rows:rowsNorm(l.rows)||[],p:n(l.p,200,800,0)}}; /* the lab's last scenario: numbers in the range of its controls */
-const pthNew=()=>({v:4,created:Date.now(),targets:[],active:'',d:'',i:'',auto:0,marks:{},goalP:0,start:0,dates:[],pick:[],lab:null,sess:'',log:[],end:'',seen:'',story:'',qs:{},qa:{},sn:1,ci:null,sg:null,cc:'',md:{},dc:{}});
+const pthNew=()=>({v:4,created:Date.now(),targets:[],active:'',d:'',i:'',auto:0,marks:{},goalP:0,start:0,dates:[],pick:[],lab:null,sess:'',log:[],end:'',seen:'',story:'',qs:{},qa:{},sn:1,ci:null,sg:null,cc:'',md:{},dc:{},cp:{}});
 /* phase 18: forks in the road. A decision is a step that asks one question, shows the numbers it rests on, and changes the steps after it. Only questions about my own numbers and plans: no claim about the world.
    o = the options; the choice is kept in the path (P.dc: {decision: option}). */
 const DCS={
@@ -12923,6 +12959,10 @@ const DCS={
       if(V.gapB!=null)o.push(isFinite(V.gapB)?`עם הפסיכומטרי שלי חסרות ${fmt(V.gapB,V.gapB%1?1:0)} נקודות בממוצע הבגרות`:'עם הפסיכומטרי שלי גם ממוצע בגרות גבוה לא מספיק');
       if(V.atLeast||V.basis==='plain')o.push('החישוב לפי ממוצע רגיל, ובונוסים של יחידות מוגברות יכולים להקטין את החסר');return o}},
 };
+/* phase 21: how I want to practise: the days, the hour and the length of a session, and the date I am aiming for, kept for each plan (eng, pp = psychometric, yr, od, svc) */
+const CP_KEYS=['eng','pp','yr','od','svc'];
+const cpNorm=o=>{const R={};if(!isObj(o))return R;CP_KEYS.forEach(k=>{const x=o[k];if(!isObj(x))return;const d=Array.isArray(x.d)?[...new Set(x.d.filter(n=>Number.isInteger(n)&&n>=0&&n<=6))].sort():null;
+  R[k]={d:d&&d.length?d:null,tm:/^([01]\d|2[0-3]):[0-5]\d$/.test(x.tm||'')?x.tm:'',u:isoOk(x.u)?x.u:''};if(Number.isFinite(x.len)&&x.len>=0&&x.len<=300)R[k].len=Math.round(x.len)});return R};
 const dcGet=k=>{const P=pth();return P&&P.dc&&own(P.dc,k)?P.dc[k]:''};
 const dcNorm=o=>isObj(o)?Object.fromEntries(Object.entries(o).filter(([k,v])=>own(DCS,k)&&DCS[k].o.some(x=>x.k===v))):{};
 const tNew=(d,i,auto,marks)=>({id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),d,i,auto:auto?1:0,marks:marks||{},goalP:0,added:Date.now()});
@@ -12944,7 +12984,7 @@ function pth(){
   p.dr=isObj(p.dr)?{chk:isObj(p.dr.chk)?Object.fromEntries(Object.keys(p.dr.chk).filter(k=>/^\w{1,12}$/.test(k)&&p.dr.chk[k]).slice(0,20).map(k=>[k,1])):{}}:{chk:{}}; /* ...and the housing checklist */
   p.tb=isObj(p.tb)&&isObj(p.tb.chk)?{chk:Object.fromEntries(Object.keys(p.tb.chk).filter(k=>/^\w{1,16}$/.test(k)&&p.tb.chk[k]).slice(0,30).map(k=>[k,1]))}:{chk:{}}; /* phase 7: ticks of the open day, English and the first-year plans */
   p.mt=isObj(p.mt)?Object.fromEntries(Object.keys(p.mt).filter(k=>/^\w{1,16}$/.test(k)&&isObj(p.mt[k])).slice(0,60).map(k=>[k,Object.fromEntries(Object.keys(p.mt[k]).filter(i=>/^\d{1,2}$/.test(i)&&p.mt[k][i]).map(i=>[i,1]))])):{}; /* phase 15: the small steps I ticked inside a step */
-  delete p.ob;p.dc=dcNorm(p.dc);p.pp=isObj(p.pp)?{n:[2,3,4].includes(p.pp.n)?p.pp.n:3}:{n:3}; /* phase 5: sessions a week of my psychometric preparation */
+  delete p.ob;p.dc=dcNorm(p.dc);p.cp=cpNorm(p.cp);p.pp=isObj(p.pp)?{n:[2,3,4].includes(p.pp.n)?p.pp.n:3}:{n:3}; /* phase 5: sessions a week of my psychometric preparation */
   p.pick=Array.isArray(p.pick)?[...new Set(p.pick.filter(idOk))].slice(0,80):[]; /* ids of official dates I picked: a name, nothing else */
   p.start=nin(p.start,2000,2100)?Math.round(p.start):0;p.sess=typeof p.sess==='string'&&/^[\w-]{1,24}$/.test(p.sess)?p.sess:'';p.lab=labNorm(p.lab);p.goalP=nin(p.goalP,0,800)?p.goalP:0;
   p.dates=Array.isArray(p.dates)?p.dates.filter(x=>isObj(x)&&isoOk(x.d)).map(x=>{const o={...x,id:txt(x.id),t:txt(x.t)};['f','bk','from'].forEach(k=>{if(o[k]!==undefined)o[k]=txt(o[k])});if(o.i!==undefined&&!(typeof o.i==='string'&&own(INST,o.i)))delete o.i;if(!['task','event','study','mile'].includes(o.kind))delete o.kind;if(o.tm!==undefined&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(o.tm))delete o.tm;if(o.len!==undefined&&!(Number.isInteger(o.len)&&o.len>=5&&o.len<=720))delete o.len;if(o.note!==undefined){o.note=txt(o.note).slice(0,200);if(!o.note)delete o.note}if(o.grp!==undefined&&!/^[\w-]{1,24}$/.test(String(o.grp)))delete o.grp;o.done=o.done?1:0;if(!o.done)delete o.done;if(o.d2!==undefined&&!isoOk(o.d2))delete o.d2;if(o.k0!==undefined&&o.k0!=='psy'&&o.k0!=='bag')delete o.k0;return o}).slice(0,400):[];p.log=Array.isArray(p.log)?p.log.filter(x=>nin(x,1,1e14)).slice(-400):[]; /* only real dates: a null or a number in storage would break the lists */
@@ -14514,6 +14554,7 @@ document.addEventListener('click',e=>{
 function mzCardHTML(pl,t,pk,M,open){
   if(t.dc)return dcCardHTML(pl,t);
   if(t.wt)return mzWaitInner(pl,t,pk,open);
+  if(open&&!CU_SEEN)cuSnap();
   const why=mzReason(pl,t,pk,M),h=open?mzHelp(pl,t):null,num=!!(h&&h.nums);
   let inner='';
   if(open){
@@ -14671,7 +14712,7 @@ function bpMoed(k,id){
   bpCommit('[data-bpe="'+k+'|'+id+'"]')}
 function bpCommit(focusSel){
   logAct();pthSave();PLC=null;
-  const pl=safe(plan,null);if(!pl)return;
+  const pl=safe(plan,null);if(!pl)return;cuAfter('',{keep:1});
   const root=$('#bpRoot');if(root)root.innerHTML=bpWizHTML(pl);
   const wo=$('#wzOv');if(wo&&wo.dataset.wz==='bag')wo.innerHTML=wzBody('bag',pl);
   const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');
@@ -14699,22 +14740,27 @@ function mzCalHTML(pl){
    questionnaire connects to it), a week line, and tips that come from my own profile and answers. Nothing here is a number from outside: the sittings are PSYD, the thresholds are the plan's. */
 const PP_T=['חשיבה כמותית','חשיבה מילולית','תרגול מעורב','חזרה על טעויות'];
 const PP_DAYS={2:[0,3],3:[0,2,4],4:[0,1,3,4]};
-const ppN=()=>{const P=pth();return P&&P.pp&&[2,3,4].includes(P.pp.n)?P.pp.n:3};
+const ppN=()=>cpGet('pp').d.length||3;
 function psUp(){const lg=myLang()==='x'?'he':myLang();return PSYD.filter(z=>daysTo(z.d2||z.d)>=0).map(z=>({...z,ok:z.lg.split(',').includes(lg),open:daysTo(z.reg)>=0,nr:daysTo(z.reg),n:daysTo(z.d)}))}
 const ppItems=()=>((pth()||{}).dates||[]).filter(x=>String(x.id).startsWith('my-pp-'));
-function ppBuild(){
-  const P=pth(),z=PSYD.find(x=>x.id===P.sess);if(!P||!z)return 0;
-  P.dates=P.dates.filter(c=>!String(c.id).startsWith('my-pp-'));
-  const n=ppN(),days=PP_DAYS[n],end=new Date(z.d+'T00:00:00');end.setDate(end.getDate()-2);
-  const t0=today0();t0.setDate(t0.getDate()+1);const far=new Date(end);far.setDate(far.getDate()-84);if(far>t0)t0.setTime(far.getTime()); /* at most twelve weeks of preparation */
-  let ws=new Date(t0);ws.setDate(ws.getDate()-ws.getDay()); /* the Sunday of the first week */
+/* the sessions of the preparation: the days I chose, up to twelve weeks before the sitting; the last week opens with a whole exam in real conditions */
+function ppPlan(){
+  const P=pth(),z=P&&PSYD.find(x=>x.id===P.sess);if(!z)return [];
+  const c=cpGet('pp'),end=new Date(z.d+'T00:00:00');end.setDate(end.getDate()-2);
+  const t0=today0();t0.setDate(t0.getDate()+1);const far=new Date(end);far.setDate(far.getDate()-84);if(far>t0)t0.setTime(far.getTime());
+  const ws=new Date(t0);ws.setDate(ws.getDate()-ws.getDay());
   const L=[];let wk=0;
   for(;L.length<60&&ws<=end;ws.setDate(ws.getDate()+7),wk++){
-    days.forEach((dd,j)=>{const d=new Date(ws);d.setDate(d.getDate()+dd);if(d<t0||d>end)return;
-      const last=(end-d)/864e5<7&&j===0&&wk>0; /* the last week before the sitting opens with a whole exam in real conditions */
-      L.push({id:'my-pp-'+isoD(d),t:'הכנה לפסיכומטרי: '+(last?'בחינה מלאה בתנאי אמת':PP_T[L.length%PP_T.length]),d:isoD(d),kind:'study',len:last?180:90,grp:'ppgrp'})})}
-  P.dates.push(...L);return L.length}
+    c.d.forEach((dd,j)=>{const d=new Date(ws);d.setDate(d.getDate()+dd);if(d<t0||d>end)return;
+      const last=(end-d)/864e5<7&&j===0&&wk>0;
+      L.push({id:'my-pp-'+isoD(d),k:isoD(d),t:'הכנה לפסיכומטרי: '+(last?'בחינה מלאה בתנאי אמת':PP_T[L.length%PP_T.length]),d:isoD(d),kind:'study',len:last?180:(c.len||90),grp:'ppgrp',...(c.tm?{tm:c.tm}:{})})})}
+  return L}
+function ppBuild(){
+  const P=pth();if(!P)return 0;cuForget('my-pp-');
+  P.dates=P.dates.filter(c=>!String(c.id).startsWith('my-pp-'));
+  const L=ppPlan().map(({k,...x})=>x);P.dates.push(...L);return L.length}
 function ppClear(){const P=pth();if(!P)return 0;const n=ppItems().length;P.dates=P.dates.filter(c=>!String(c.id).startsWith('my-pp-'));return n}
+const psSumHTML=()=>{const c=cpGet('pp'),h=c.d.length*(c.len||90)/60;return `${c.d.length} ${c.d.length===1?'מפגש':'מפגשים'} בשבוע, בערך ${Math.round(h*10)/10} שעות`};
 function psWizHTML(pl){
   const X=pl.X,P=pth(),V=X.V,L=psUp(),sel=L.find(z=>z.id===P.sess),need=V.tier===1&&V.needP!=null&&isFinite(V.needP)&&V.needP<=800?V.needP:0,goal=P.goalP||need||0,items=ppItems().length,n=ppN();
   const w=sel?Math.max(0,Math.floor(sel.n/7)):0;
@@ -14724,23 +14770,24 @@ function psWizHTML(pl){
     <p class="bp-h">2. מה היעד בפסיכומטרי?</p>
     <div class="bp-to"><span id="psGL">ציון יעד</span><button type="button" class="bp-st" data-psg="-10" aria-label="להוריד את היעד ב-10">−</button><b class="num" aria-live="polite" aria-labelledby="psGL">${goal||'לא נקבע'}</b><button type="button" class="bp-st" data-psg="10" aria-label="להעלות את היעד ב-10">+</button></div>
     ${need?`<p class="fine bp-fn">עם הבגרות שלי נדרש לפחות <b class="num">${need}</b> ב${esc(X.I.n)}, לפי הנוסחה שלהם.</p>`:'<p class="fine bp-fn">אין סף מחושב. אפשר לבחור יעד שמרגיש אפשרי ולהזיז אותו בהמשך.</p>'}
-    <p class="bp-h">3. כמה מפגשי הכנה בשבוע?</p>
-    <div class="ps-n" role="group" aria-label="מפגשים בשבוע">${[2,3,4].map(k=>`<button type="button" class="bp-m ps-k${n===k?' on':''}" data-psn="${k}" aria-pressed="${n===k}"><b>${k} בשבוע</b><small>${k===2?'קל להתמיד':k===3?'מומלץ להתחלה':'אינטנסיבי'} · ${k*1.5} שעות</small></button>`).join('')}</div>
+    <p class="bp-h">3. איך מתכוננים?</p>
+    ${cpHTML('pp')}
+    <p class="fine bp-fn" id="psSum">${psSumHTML()}</p>
     ${sel?`<p class="fine bp-fn">עד המועד נשארו בערך ${w} שבועות.${w<3?' זה קצר. אפשר גם לשקול את המועד הבא.':''}</p>`:''}
+    ${sel?`<div id="cpPrev" data-cp="pp" aria-live="polite">${cpPrevHTML(ppPlan())}</div>`:''}
     <div class="ps-go"><button type="button" class="btn primary" data-psbuild${sel?'':' disabled'}>${items?'לבנות מחדש את לוח ההכנה':'לבנות לי לוח הכנה'}</button>${items?'<button type="button" class="btn quiet" data-psclear>להסיר את הלוח</button>':''}</div>
     ${!sel?'<p class="fine">קודם בוחרים מועד.</p>':''}
     ${items?`<p class="bp-cal">${ki('cal')}<span>${items} מפגשי הכנה בלוח שלי. כל מפגש אפשר להזיז או למחוק ביומן. המפגש האחרון לפני המועד הוא בחינה מלאה בתנאי אמת.</span><button type="button" class="linkbtn" data-ktab="cal">לפתוח את היומן</button></p>`:''}</div>`}
 function psCommit(msg){
-  logAct();pthSave();PLC=null;const pl=safe(plan,null);if(!pl)return;
+  logAct();pthSave();PLC=null;const pl=safe(plan,null);if(!pl)return;cuAfter(msg);
   const root=$('#bpRoot');if(root&&['prep','psyReg','psyRe'].includes(KP.mzOpen))root.innerHTML=psWizHTML(pl);
   const wo=$('#wzOv');if(wo&&wo.dataset.wz==='psy')wo.innerHTML=wzBody('psy',pl);
   const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');
-  if(msg){toast(msg);say(msg)}safe(updateRing)}
+  safe(updateRing)}
 document.addEventListener('click',e=>{
-  const a=e.target.closest&&e.target.closest('[data-pse],[data-psg],[data-psn],[data-psbuild],[data-psclear]');if(!a)return;const d=a.dataset,P=pth();if(!P)return;
+  const a=e.target.closest&&e.target.closest('[data-pse],[data-psg],[data-psbuild],[data-psclear]');if(!a)return;const d=a.dataset,P=pth();if(!P)return;
   if(d.pse!==undefined){P.sess=P.sess===d.pse?'':d.pse;if(!P.sess)ppClear();psCommit();refocus('[data-pse="'+d.pse+'"]')}
   else if(d.psg!==undefined){const pl=safe(plan),V=pl&&pl.X.V,need=V&&V.tier===1&&V.needP!=null&&isFinite(V.needP)&&V.needP<=800?V.needP:0,cur=P.goalP||need||600;P.goalP=Math.max(200,Math.min(800,cur+(+d.psg)));psCommit();refocus('[data-psg="'+d.psg+'"]')}
-  else if(d.psn!==undefined){P.pp={n:+d.psn};psCommit();refocus('[data-psn="'+d.psn+'"]')}
   else if(d.psbuild!==undefined){const k=ppBuild();psCommit(k?`נבנה לוח הכנה: ${k} מפגשים ביומן`:'אין מקום למפגשים לפני המועד. כדאי לבחור מועד מאוחר יותר')}
   else if(d.psclear!==undefined){const k=ppClear();psCommit(k?'לוח ההכנה הוסר מהיומן':'')}});
 
@@ -14780,18 +14827,46 @@ function mzTipsHTML(pl){
    time line. The dates I type come from the institution's own site (we never invent a deadline); the steps counted back from them go to my calendar as tasks (my-rg-*, my-dr-*). */
 const drStartY=()=>startY()||(today0().getMonth()>=9?today0().getFullYear()+1:today0().getFullYear()); /* the October of the next studies, when I did not pick a year */
 const wzEnsure=P=>{if(!P)return P;if(!P.tb||!P.tb.chk)P.tb={chk:{}};if(!P.rg||!P.rg.docs)P.rg={docs:{}};if(!P.dr||!P.dr.chk)P.dr={chk:{}};if(!P.pp)P.pp={n:3};if(!Array.isArray(P.bp))P.bp=[];return P};
-const wzTasks=(prefix,L)=>{const P=pth();if(!P)return 0;P.dates=P.dates.filter(c=>!String(c.id).startsWith(prefix));
-  const t=todayISO(),ok=L.filter(x=>x.d>=t);ok.forEach(x=>P.dates.push({id:prefix+x.k,t:x.t,d:x.d,kind:x.kind||'task'}));return ok.length};
+const wzKeep=L=>{const t=todayISO();return L.filter(x=>x.d>=t)};
+const wzTasks=(prefix,L)=>{const P=pth();if(!P)return 0;cuForget(prefix);P.dates=P.dates.filter(c=>!String(c.id).startsWith(prefix));
+  const ok=wzKeep(L);ok.forEach(x=>P.dates.push({id:prefix+x.k,t:x.t,d:x.d,kind:x.kind||'task',...(x.tm?{tm:x.tm}:{}),...(x.len?{len:x.len}:{}),...(x.grp?{grp:x.grp}:{})}));return ok.length};
+/* the days of a practice: seven buttons, an hour, a length. What I choose is kept, and the preview under it shows the dates before anything is added */
+const CP_DEF={eng:{d:[0,3],len:45},pp:{d:null,len:90},yr:{d:[2],len:60},od:{d:null,len:0},svc:{d:null,len:0}};
+function cpGet(k){const P=pth(),x=(P&&P.cp&&P.cp[k])||{},df=CP_DEF[k]||{d:null,len:0};
+  return {d:x.d||(k==='pp'?PP_DAYS[(P&&P.pp&&[2,3,4].includes(P.pp.n))?P.pp.n:3]:df.d)||[],tm:x.tm||'',len:x.len!==undefined?x.len:df.len,u:x.u||''}}
+function cpSet(k,patch){const P=pth();if(!P)return;P.cp=P.cp||{};P.cp[k]={...(P.cp[k]||{}),...patch};pthSave()}
+function cpHTML(k){
+  const c=cpGet(k);
+  return `<fieldset class="cp"><legend class="bp-h">באילו ימים?</legend><div class="cp-d" role="group" aria-label="ימי התרגול">${HDOW.map((h,i)=>`<button type="button" class="cp-y${c.d.includes(i)?' on':''}" data-cpd="${k}:${i}" aria-pressed="${c.d.includes(i)}" aria-label="יום ${HDOWL[i]}">${h}</button>`).join('')}</div>
+    <div class="cp-r"><label class="cp-t"><span>באיזו שעה? <small>(לא חובה)</small></span><input type="time" data-cpt="${k}" value="${esc(c.tm)}"></label>
+    <div class="cp-l" role="group" aria-label="כמה זמן"><span class="cp-lb">כמה זמן?</span>${[30,45,60,90,120].map(m=>`<button type="button" class="chip cp-ln${c.len===m?' on':''}" data-cpl="${k}:${m}" aria-pressed="${c.len===m}">${cuHrs(m)}</button>`).join('')}</div></div></fieldset>`}
+function cpPrevHTML(L){
+  if(!L.length)return '<p class="cp-pv none">אין תאריכים לפני המועד. אפשר לבחור תאריך מאוחר יותר.</p>';
+  const sh=L.slice(0,4);
+  return `<div class="cp-pv"><b>ייווצרו ${L.length} ${L.length===1?'פריט':'פריטים'} ביומן</b><ul>${sh.map(x=>`<li><span class="num">${esc(dShort(x.d))}</span><em>${esc(HDOWL[new Date(x.d+'T00:00:00').getDay()])}${x.tm?' · '+esc(x.tm):''}</em><span>${esc(x.t)}</span></li>`).join('')}${L.length>sh.length?`<li class="more">ועוד ${L.length-sh.length}, עד ${esc(dShort(L[L.length-1].d))}</li>`:''}</ul></div>`}
+/* the preview under the open plan: the dates that would be added now (nothing is added until the button) */
+function cpPrev(){
+  const box=$('#cpPrev');if(!box)return;const pl=safe(plan,null);if(!pl)return;const k=box.dataset.cp;let L=[];
+  if(k==='pp')L=ppPlan();else{const f=$('#tbForm'),v=f&&f.querySelector('input[type=date]').value;if(TBX[k]&&isoOk(v))L=wzKeep(TBX[k].plan(v,pl.X))}
+  box.innerHTML=(k==='pp'||$('#tbForm')&&isoOk($('#tbForm input[type=date]').value))?cpPrevHTML(L):''}
+document.addEventListener('click',e=>{
+  const a=e.target.closest&&e.target.closest('[data-cpd],[data-cpl]');if(!a)return;
+  if(a.dataset.cpd!==undefined){const [k,i]=a.dataset.cpd.split(':'),c=cpGet(k),n=+i,on=c.d.includes(n);if(on&&c.d.length<=1){toast('צריך לפחות יום אחד');return}cpSet(k,{d:(on?c.d.filter(x=>x!==n):[...c.d,n]).sort()})}
+  else{const [k,m]=a.dataset.cpl.split(':'),c=cpGet(k);cpSet(k,{len:c.len===+m?0:+m})}
+  const k=(a.dataset.cpd||a.dataset.cpl).split(':')[0],h=$('.cp');if(h)h.outerHTML=cpHTML(k);cpPrev();refocus(a.dataset.cpd!==undefined?`[data-cpd="${a.dataset.cpd}"]`:`[data-cpl="${a.dataset.cpl}"]`);
+  const sm=$('#psSum');if(sm)sm.innerHTML=psSumHTML()});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.cpt!==undefined){cpSet(t.dataset.cpt,{tm:/^([01]\d|2[0-3]):[0-5]\d$/.test(t.value)?t.value:''});cpPrev()}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('#tbForm input[type=date]')){const k=t.form.dataset.tb;if(isoOk(t.value)&&k!=='svc')cpSet(k,{u:t.value});cpPrev()}});
 const wzMine=prefix=>((pth()||{}).dates||[]).filter(x=>String(x.id).startsWith(prefix));
 const wzBack=(iso,n)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()-n);return isoD(d)};
 function wzPaint(msg){
-  logAct();pthSave();PLC=null;const pl=safe(plan,null);if(!pl)return;
+  logAct();pthSave();PLC=null;const pl=safe(plan,null);if(!pl)return;cuAfter(msg);
   const r=$('#bpRoot'),o=$('#wzOv');
   if(r&&['docs','reg','schol','fin','dorm'].includes(KP.mzOpen)){const id=KP.mzOpen;r.innerHTML=id==='dorm'?drWizHTML(pl):['schol','fin'].includes(id)?scWizHTML(pl):rgWizHTML(pl)}
   else if(r&&TBM_OPEN[KP.mzOpen])r.innerHTML=tbWizHTML(TBM_OPEN[KP.mzOpen],pl)
   if(o)o.innerHTML=wzBody(o.dataset.wz,pl)
   const c=$('#mzCal');if(c)c.innerHTML=safe(()=>mzCalHTML(pl),'');
-  if(msg){toast(msg);say(msg)}safe(updateRing)}
+  safe(updateRing)}
 /* ---------- registration: the checklist is mine, the date comes from the institution ---------- */
 function rgDocs(X){
   const p=X.prof,q=X.q,L=[['id','תעודת זהות','בתוקף, וצילום או קובץ'],
@@ -14877,28 +14952,35 @@ const TBM_OPEN={svcPlan:'svc',svcKeep:'svc',openDay:'od',eng:'eng',routine:'yr',
 const TBX={
   svc:{t:'עד השחרור',ic:'flag',pre:'my-sv-',d:'שלבים קטנים לפני הסוף של השירות, כדי לא להתחיל מאפס',
     intro:'בוחרים תאריך שחרור, ואני מפזר שלבים קטנים לפניו: פסיכומטרי, מלגות, בחירת תארים והרשמה.',ask:'מתי השחרור או סוף השירות?',btn:'לבנות לי שלבים',get:()=>(pth()||{}).end||'',
-    go(v){const P=pth();if(P)P.end=v;return wzTasks(this.pre,[{k:'a',d:wzBack(v,180),t:'להתחיל תרגול קל לפסיכומטרי'},{k:'b',d:wzBack(v,150),t:'לבדוק מועדי פסיכומטרי ולהירשם'},{k:'c',d:wzBack(v,120),t:'לבדוק מלגות והטבות למשוחררים'},{k:'d',d:wzBack(v,90),t:'לבחור שניים או שלושה תארים ומוסדות'},{k:'e',d:wzBack(v,45),t:'לבדוק מועדי הרשמה באתרי המוסדות'},{k:'f',d:v,t:'סוף השירות',kind:'event'}])},
+    go(v,X){const P=pth();if(P)P.end=v;return wzTasks(this.pre,this.plan(v,X))},
+    plan(v){return [{k:'a',d:wzBack(v,180),t:'להתחיל תרגול קל לפסיכומטרי'},{k:'b',d:wzBack(v,150),t:'לבדוק מועדי פסיכומטרי ולהירשם'},{k:'c',d:wzBack(v,120),t:'לבדוק מלגות והטבות למשוחררים'},{k:'d',d:wzBack(v,90),t:'לבחור שניים או שלושה תארים ומוסדות'},{k:'e',d:wzBack(v,45),t:'לבדוק מועדי הרשמה באתרי המוסדות'},{k:'f',d:v,t:'סוף השירות',kind:'event'}]},
     list:[['ex','לדבר עם מישהו ששוחרר לפני שנה ולמד: מה הוא היה עושה אחרת'],['tm','להחליט כמה שעות בשבוע אני מוכן להשקיע בזמן השירות'],['sv','לבדוק אילו זכויות מגיעות לי לפי סוג השירות']]},
   od:{t:'יום פתוח',ic:'compass',pre:'my-od-',d:'להכין שאלות לפני, ולסכם אחרי',
-    intro:'מקלידים את תאריך היום הפתוח מאתר המוסד, ואני מוסיף תזכורת להכין שאלות ותזכורת לסכם.',ask:'מתי היום הפתוח (לפי אתר המוסד)?',btn:'לבנות לי שלבים',get:()=>'',
-    go(v,X){return wzTasks(this.pre,[{k:'a',d:wzBack(v,7),t:`להכין שאלות ליום הפתוח ב${X.I.n}`},{k:'b',d:v,t:`יום פתוח ב${X.I.n}`,kind:'event'},{k:'c',d:wzFwd(v,1),t:'לכתוב מה אהבתי, מה הפריע לי ומה עוד לבדוק'}])},
+    intro:'מקלידים את תאריך היום הפתוח מאתר המוסד, ואני מוסיף תזכורת להכין שאלות ותזכורת לסכם.',ask:'מתי היום הפתוח (לפי אתר המוסד)?',btn:'לבנות לי שלבים',get:()=>cpGet('od').u,
+    go(v,X){return wzTasks(this.pre,this.plan(v,X))},
+    plan(v,X){return [{k:'a',d:wzBack(v,7),t:`להכין שאלות ליום הפתוח ב${X.I.n}`},{k:'b',d:v,t:`יום פתוח ב${X.I.n}`,kind:'event'},{k:'c',d:wzFwd(v,1),t:'לכתוב מה אהבתי, מה הפריע לי ומה עוד לבדוק'}]},
     list:[['q1','איך נראה יום לימודים רגיל בתואר, ומה העומס'],['q2','מה עושים הבוגרים, ואיפה הם עובדים'],['q3','אילו קורסים בשנה הראשונה, ואיך נראית המערכת'],['q4','איך מקבלים מקום במעונות ומה האפשרויות לדירה'],['q5','מה עושים אם קשה: עזרה בלימודים, שעות קבלה ותמיכה'],['q6','לדבר עם סטודנט או סטודנטית מהתואר ולשאול מה הם היו רוצים לדעת מראש']]},
   eng:{t:'אנגלית',ic:'globe',pre:'my-en-',d:'תרגול קצר וקבוע לפני מבחן האנגלית',
-    intro:'בוחרים עד מתי אני רוצה להיות מוכן, ואני בונה מפגשי תרגול קצרים ביומן.',ask:'עד מתי אני רוצה להיות מוכן באנגלית?',btn:'לבנות לי מפגשי תרגול',get:()=>'',
-    go(v){const L=[],t0=today0();t0.setDate(t0.getDate()+1);const far=new Date(v+'T00:00:00');far.setDate(far.getDate()-56);if(far>t0)t0.setTime(far.getTime());const end=new Date(v+'T00:00:00');
-      const T=['אנגלית: אוצר מילים','אנגלית: הבנת הנקרא','אנגלית: תרגול מלא'];for(let d=new Date(t0);d<=end&&L.length<24;d.setDate(d.getDate()+1)){if(d.getDay()===0||d.getDay()===3)L.push({k:isoD(d),d:isoD(d),t:T[L.length%T.length],kind:'study'})}return wzTasks(this.pre,L)},
+    intro:'בוחרים עד מתי אני רוצה להיות מוכן, ואני בונה מפגשי תרגול קצרים ביומן.',ask:'עד מתי אני רוצה להיות מוכן באנגלית?',btn:'לבנות לי מפגשי תרגול',days:1,get:()=>cpGet('eng').u,
+    go(v,X){return wzTasks(this.pre,this.plan(v,X))},
+    plan(v){const c=cpGet('eng'),L=[],t0=today0();t0.setDate(t0.getDate()+1);const far=new Date(v+'T00:00:00');far.setDate(far.getDate()-56);if(far>t0)t0.setTime(far.getTime());const end=new Date(v+'T00:00:00');
+      const T=['אנגלית: אוצר מילים','אנגלית: הבנת הנקרא','אנגלית: תרגול מלא'];for(let d=new Date(t0);d<=end&&L.length<40;d.setDate(d.getDate()+1)){if(c.d.includes(d.getDay()))L.push({k:isoD(d),d:isoD(d),t:T[L.length%T.length],kind:'study',grp:'my-en-g',...(c.tm?{tm:c.tm}:{}),...(c.len?{len:c.len}:{})})}return L},
     list:[['a','לבדוק מה המוסד דורש: אמירנט, פטור או רמה'],['b','לתרגל בכל מפגש גם קריאה בקול או כתיבה קצרה']]},
   yr:{t:'השנה הראשונה',ic:'cap',pre:'my-yr-',d:'ההתחלה, הקורסים והשגרה',
-    intro:'מקלידים את תאריך תחילת הלימודים מאתר המוסד, ואני בונה את השבועות שלפניו ואת השגרה בשבועות הראשונים.',ask:'מתי מתחילים הלימודים (לפי אתר המוסד)?',btn:'לבנות לי לוח',get:()=>'',
-    go(v,X){const L=[{k:'a',d:wzBack(v,21),t:`להירשם לקורסים של הסמסטר הראשון ב${X.I.n}`},{k:'b',d:wzBack(v,10),t:'לבדוק ימי היכרות וללכת אליהם'},{k:'c',d:wzBack(v,3),t:'לארגן תיק, מחשב וחומרים ליום הראשון'},{k:'d',d:v,t:'היום הראשון ללימודים',kind:'event'}];
-      for(let w=0;w<6;w++){const d=wzFwd(v,7*w+2);L.push({k:'s'+w,d,t:w?'שגרת לימוד: מפגש קבוע של סיכום וחזרה':'שגרת לימוד: לקבוע שעות קבועות לשבוע',kind:'study'})}return wzTasks(this.pre,L)},
+    intro:'מקלידים את תאריך תחילת הלימודים מאתר המוסד, ואני בונה את השבועות שלפניו ואת השגרה בשבועות הראשונים.',ask:'מתי מתחילים הלימודים (לפי אתר המוסד)?',btn:'לבנות לי לוח',days:1,get:()=>cpGet('yr').u,
+    go(v,X){return wzTasks(this.pre,this.plan(v,X))},
+    plan(v,X){const c=cpGet('yr'),L=[{k:'a',d:wzBack(v,21),t:`להירשם לקורסים של הסמסטר הראשון ב${X.I.n}`},{k:'b',d:wzBack(v,10),t:'לבדוק ימי היכרות וללכת אליהם'},{k:'c',d:wzBack(v,3),t:'לארגן תיק, מחשב וחומרים ליום הראשון'},{k:'d',d:v,t:'היום הראשון ללימודים',kind:'event'}];
+      const s0=new Date(v+'T00:00:00');s0.setDate(s0.getDate()-s0.getDay());let first=true;
+      for(let w=0;w<6;w++)c.d.forEach(dy=>{const d=new Date(s0);d.setDate(d.getDate()+7*w+dy);const iso=isoD(d);if(iso<v)return;L.push({k:'s'+w+'d'+dy,d:iso,t:first?'שגרת לימוד: לקבוע שעות קבועות לשבוע':'שגרת לימוד: מפגש קבוע של סיכום וחזרה',kind:'study',grp:'my-yr-g',...(c.tm?{tm:c.tm}:{}),...(c.len?{len:c.len}:{})});first=false});return L},
     list:[['a','להכיר שני סטודנטים בשבוע הראשון'],['b','לדעת איפה ומתי שעות הקבלה של המרצים'],['c','לשמור עותק דיגיטלי של כל המסמכים']]}
 };
 function tbWizHTML(k,pl){
-  const T=TBX[k],P=wzEnsure(pth()),mine=wzMine(T.pre).sort((a,b)=>a.d.localeCompare(b.d)),v=T.get();
+  const T=TBX[k],P=wzEnsure(pth()),mine=wzMine(T.pre),v=T.get(),pv=isoOk(v)?wzKeep(T.plan(v,pl.X)):[];
   return `<div class="ps-in"><p class="bp-h">${esc(T.ask)}</p>
-    <form class="wz-f" id="tbForm" data-tb="${k}"><div class="wz-r"><input type="date" required aria-label="${esc(T.ask)}" value="${esc(v)}"><button class="btn primary" type="submit">${esc(T.btn)}</button></div></form>
-    ${mine.length?`<ul class="wz-t">${mine.slice(0,8).map(x=>`<li><b>${esc(x.t)}</b><small>${esc(dShort(x.d))} · ${esc(inN(daysTo(x.d)))}</small></li>`).join('')}${mine.length>8?`<li><small>ועוד ${mine.length-8}, ביומן</small></li>`:''}</ul><p class="bp-cal">${ki('cal')}<span>השלבים בלוח שלי, ואפשר להזיז או למחוק כל אחד ביומן.</span><button type="button" class="linkbtn" data-tbclear="${k}">להסיר</button></p>`:''}
+    <form class="wz-f" id="tbForm" data-tb="${k}"><input type="date" required aria-label="${esc(T.ask)}" value="${esc(v)}">${T.days?cpHTML(k):''}
+      <div id="cpPrev" data-cp="${k}" aria-live="polite">${isoOk(v)?cpPrevHTML(pv):''}</div>
+      <button class="btn primary wz-go" type="submit">${mine.length?'עדכון הלוח':esc(T.btn)}</button></form>
+    ${mine.length?`<p class="bp-cal">${ki('cal')}<span>${mine.length} ${mine.length===1?'שלב':'שלבים'} של התכנון הזה כבר ביומן. עדכון מחליף אותם.</span><button type="button" class="linkbtn" data-ktab="cal">לפתוח את היומן</button><button type="button" class="linkbtn" data-tbclear="${k}">להסיר</button></p>`:''}
     <p class="bp-h">${k==='od'?'מה כדאי לשאול':'כדאי לזכור'}</p>
     <ul class="wz-l">${T.list.map(([id,t])=>`<li><button type="button" class="wz-c${P.tb.chk[k+id]?' on':''}" data-tbc="${k}:${k+id}" role="checkbox" aria-checked="${!!P.tb.chk[k+id]}"><span class="wz-k" aria-hidden="true">${P.tb.chk[k+id]?ki('check'):''}</span><span><b>${esc(t)}</b></span></button></li>`).join('')}</ul></div>`}
 /* the planning centre: every plan of the companion in one place, the ones that fit my stage first */
@@ -14924,7 +15006,7 @@ function wzBody(k,pl){
   const b=k==='bag'?`<div class="bp">${bpWizHTML(pl)}</div>`:k==='psy'?psWizHTML(pl):k==='dorm'?drWizHTML(pl):k==='sch'?scWizHTML(pl):k==='rg'?rgWizHTML(pl):tbWizHTML(k,pl);
   return back+b}
 function wzOpen(k){
-  const pl=safe(plan,null);if(!pl)return;
+  const pl=safe(plan,null);if(!pl)return;cuSnap();
   const h=`<h2>${esc(WZ_T[k]||'התכנון שלי')}</h2><div id="wzOv" data-wz="${k}">${wzBody(k,pl)}</div>`,ov=$('#wzOv');
   if(ov){ov.dataset.wz=k;ov.innerHTML=wzBody(k,pl);const t=ov.closest('.sheet,.ov');const hh=t&&t.querySelector('h2');if(hh)hh.textContent=WZ_T[k]||'התכנון שלי';const f=ov.querySelector('button,input');if(f)f.focus({preventScroll:true});return}
   openOv(h,'cu-sheet')}
@@ -16119,7 +16201,7 @@ function officialAll(pl){
    Nothing is shown twice: a date I copied from the official ones shows once, as the official card marked "in my calendar"; a step the road made from an official date shows once, as mine.
    Only what I add is saved (P.dates). The state here (month, day, filter, open cards) is never saved. */
 Object.assign(KI,{clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',more:'<path d="m6 9 6 6 6-6"/>'});
-const KC={m:'',sel:'',w:'',v:'month',f:'all',open:new Set(),dn:false,pk:'bag'}; /* ui state, never saved: the month in view (YYYY-MM), the day picked, the Sunday of the week in view, the view (month | week | list), the layer shown in the list, the open cards, the drawer of what is done, the tab of the menu of official dates */
+const KC={m:'',sel:'',w:'',v:'month',f:'all',open:new Set(),dn:false,pk:'bag',fresh:new Set(),ft:0}; /* ui state, never saved: the month in view (YYYY-MM), the day picked, the Sunday of the week in view, the view (month | week | list), the layer shown in the list, the open cards, the drawer of what is done, the tab of the menu of official dates */
 const CU_CAT={bag:['בגרות','book'],psy:['פסיכומטרי','bolt'],reg:['הרשמה','pen'],sch:['מלגה','coin'],task:['משימה','check'],event:['אירוע','cal'],study:['שעות למידה','clock'],mile:['ציון דרך','flag']};
 const CU_ORD={reg:0,psy:1,bag:2,sch:3,task:4,study:5,event:6,mile:7};
 const CU_LAYERS=[['all','הכול'],['bag','בגרויות'],['psy','פסיכומטרי'],['reg','הרשמות ומלגות'],['mine','שלי']];
@@ -16137,6 +16219,29 @@ const cuRel=n=>n<0?'עבר התאריך':n===0?'היום':n===1?'מחר':upIn(n)
 const cuId=()=>'my-'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 const cuAdd7=(iso,w)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+7*w);return isoD(d)};
 const cuLate=x=>x.mine&&(x.kind==='task'||x.kind==='mile')&&!x.done&&daysTo(x.d)<0;
+/* ---------- what is new: every date I add (a plan, a sitting, a task) shows itself ----------
+   The ids of the dates I saw last (CU_SEEN) are kept; when something is added, the calendar goes to the earliest new date, selects its day, and marks the new ones for a moment. */
+var CU_SEEN=null;
+const cuIds=()=>{const pl=safe(plan,null);return pl?new Set(cuItems(pl).map(x=>x.id)):new Set()};
+const cuSnap=()=>{CU_SEEN=cuIds()};
+const cuForget=pre=>{if(CU_SEEN)[...CU_SEEN].forEach(id=>{if(String(id).startsWith(pre))CU_SEEN.delete(id)})}; /* a plan built again: its dates count as new */
+function cuSync(){
+  const pl=safe(plan,null);if(!pl||!CU_SEEN)return null;
+  const all=cuItems(pl),fresh=all.filter(x=>!CU_SEEN.has(x.id));CU_SEEN=new Set(all.map(x=>x.id));
+  if(!fresh.length)return null;
+  const first=fresh.map(x=>x.d).sort()[0];
+  KC.fresh=new Set(fresh.map(x=>x.id));KC.ft=Date.now();KC.sel=first;KC.m=first.slice(0,7);KC.w=cuWs(first);if(KC.v==='list')KC.v='month';
+  return {n:fresh.length,first}}
+function toastAct(msg,label,fn){const t=$('#toast');t.innerHTML='<span></span><button type="button" class="toast-a"></button>';t.firstChild.textContent=msg;const b=t.querySelector('.toast-a');b.textContent=label;t.classList.add('show','act');
+  b.onclick=()=>{clearTimeout(tt);t.classList.remove('show','act');fn()};clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show','act'),7000)}
+/* after a change made by a plan or a picker: go and show it (on the calendar page), or say where it is (anywhere else) */
+function cuAfter(msg,o){
+  const r=cuSync();o=o||{};
+  if(!r){if($('#cuRoot'))cuRepaint();if(msg){toast(msg);say(msg)}return false}
+  const m=msg||`נוספו ${r.n} פריטים ליומן`;
+  if($('#cuRoot')){if(!o.keep)closeOv(true);cuRepaint();toast(m);say(m);if(!o.keep)setTimeout(()=>{const t=$('#cuRoot .cu-bar');if(t)t.scrollIntoView({block:'start',behavior:RM()?'instant':'smooth'})},80)}
+  else{say(m);toastAct(m,'לראות ביומן',()=>{gotoTab('cal')})}
+  return true}
 /* ---------- every date, in one shape ---------- */
 function cuItems(pl){
   const L=[],ids=pickIds();
@@ -16187,52 +16292,36 @@ function cuMeta(x){
   return bits.filter(Boolean).map(esc).join(' · ')}
 function cuKick(x){const o=x.x||{};
   return x.cat==='bag'?`בגרות · ${MOED_L[o.moed]||''} ${x.d.slice(0,4)}`:x.cat==='psy'?`פסיכומטרי · מועד ${o.lbl||''}`:x.cat==='reg'&&x.off&&!x.approx&&o.lbl?`הרשמה לפסיכומטרי · מועד ${o.lbl}`:CU_CAT[x.cat][0]}
-/* what I can do with it, at the end of the card: tick it (mine), or put it in my calendar (official) */
-function cuAction(x){
-  if(x.mine&&x.kind!=='event')return `<button type="button" class="cu-ck${x.done?' on':''}" data-cu="done:${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.kind==='study'?'סימון שלמדתי':x.kind==='mile'?'סימון שהגעתי':'סימון כבוצע'}: ${esc(x.t)}">${ki('check')}</button>`;
-  return ''}
-/* on top, where there is room, the tick says what it does */
-function cuHeroAction(x){
-  if(x.mine&&x.kind!=='event'){const l=x.kind==='study'?'למדתי':x.kind==='mile'?'הגעתי':'סיימתי';
-    return `<button type="button" class="btn soft cu-hk2${x.done?' on':''}" data-cu="done:${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}"><span class="cu-hkc" aria-hidden="true">${ki('check')}</span>${x.done?'בוצע':l}</button>`}
-  return cuAction(x)}
-/* the details under a card: the note, where it comes from, the files, and (for mine) edit and delete */
-function cuMore(x){
-  const P=pth(),sib=x.grp?((P&&P.dates)||[]).filter(c=>c.grp===x.grp).length:0,bits=[];
-  if(x.note)bits.push(`<p class="cu-nt">${esc(x.note)}</p>`);
-  if(x.sub&&!x.mine)bits.push(`<p class="cu-sb">${esc(x.sub)}${x.f?factChip(x.f):''}</p>`);else if(x.f&&x.mine)bits.push(`<p class="cu-sb">${factChip(x.f)}</p>`);
-  if(x.sub2&&x.cat==='reg')bits.push(`<p class="cu-sb">${esc(x.sub2)}</p>`);
-  const links=[];
-  if(x.src)links.push(`<a class="cu-src" href="${esc(x.src)}" target="_blank" rel="noopener">המקור</a>`);
-  if(x.off&&x.pk)links.push(`<button type="button" class="linkbtn" data-kbag="${esc(x.id)}">הסרה מהיומן שלי</button>`);
+/* the details of a date: the note, where it comes from, the files */
+function cuMoreBits(x){
+  const bits=[];
+  if(x.note)bits.push(`<p class="ce-nt">${esc(x.note)}</p>`);
+  if(x.sub&&!x.mine)bits.push(`<p class="ce-sb">${esc(x.sub)}${x.f?factChip(x.f):''}</p>`);else if(x.f&&x.mine)bits.push(`<p class="ce-sb">${factChip(x.f)}</p>`);
+  if(x.sub2&&x.cat==='reg')bits.push(`<p class="ce-sb">${esc(x.sub2)}</p>`);
+  return bits.join('')}
+/* a date as a row: the box to tick (or the icon of what it is), the title in full, one line under it. A tap opens its sheet */
+function ceRow(x,o){
+  o=o||{};const late=cuLate(x),tick=x.mine&&x.kind!=='event',n=daysTo(x.d),dt=new Date(x.d+'T00:00:00');
+  const sub=[o.date?`יום ${HDOWL[dt.getDay()]}, ${dShort(x.d)}`:'',x.tm?cuTime(x):(o.date?'':x.d2&&x.d2!==x.d?`${dShort(x.d)}–${dShort(x.d2)}`:'כל היום'),CU_CAT[x.cat][0],late?'עבר התאריך':(o.date&&n>=0&&n<=60?cuRel(n):'')].filter(Boolean);
+  const lead=tick?`<button type="button" class="ce-ck${x.done?' on':''}" data-cu="done:${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}" aria-label="${x.kind==='study'?'סימון שלמדתי':x.kind==='mile'?'סימון שהגעתי':'סימון כבוצע'}: ${esc(x.t)}">${ki('check')}</button>`:`<span class="ce-ic" aria-hidden="true">${ki(CU_CAT[x.cat][1])}</span>`;
+  return `<li class="ce ${x.cat}${x.done?' done':''}${late?' late':''}${x.approx?' approx':''}${KC.fresh.has(x.id)?' is-new':''}" data-id="${esc(x.id)}">${lead}<button type="button" class="ce-b" data-cu="open:${esc(x.id)}"><span class="ce-t"><b>${esc(x.t)}</b><small>${sub.map(esc).join(' · ')}</small></span>${cuChips({...x,grp:''})?`<span class="ce-ch">${cuChips({...x,grp:''})}</span>`:''}<span class="ce-go" aria-hidden="true">${ki('arrow','kp-flip')}</span></button></li>`}
+/* the sheet of a date: what it is, when, and everything I can do with it, in one place */
+function ceSheetHTML(x){
+  const late=cuLate(x),ch=cuChips({...x,grp:''}),P=pth(),sib=x.grp?((P&&P.dates)||[]).filter(c=>c.grp===x.grp).length:0,links=[];
+  if(x.src)links.push(`<a class="btn soft sm" href="${esc(x.src)}" target="_blank" rel="noopener">${ki('arrow','kp-flip')}המקור</a>`);
   const acts=[];
+  if(x.mine&&!x.fixed)acts.push(`<button type="button" class="btn soft sm" data-cu="edit:${esc(x.id)}">${ki('pen')}עריכה</button>`,`<button type="button" class="btn soft sm" data-cu="mv:${esc(x.id)}:1">${ki('skip')}למחר</button>`,`<button type="button" class="btn soft sm" data-cu="mv:${esc(x.id)}:7">${ki('skip')}לשבוע הבא</button>`);
   if(!x.approx&&!x.fixed){acts.push(`<a class="btn soft sm" href="${esc(gcalUrl({...x,sub:x.sub||x.note||'',src:x.src||''}))}" target="_blank" rel="noopener" aria-label="הוספה ליומן Google: ${esc(x.t)} (נפתח בלשונית חדשה)">${ki('cal')}Google</a>`);
     if(!inViewer())acts.push(`<button type="button" class="btn soft sm" data-cu="ics:${esc(x.id)}" aria-label="הורדת קובץ יומן: ${esc(x.t)}">${ki('down')}קובץ</button>`)}
-  if(x.mine&&!x.fixed){acts.push(`<button type="button" class="btn soft sm" data-cu="edit:${esc(x.id)}">${ki('pen')}עריכה</button>`,`<button type="button" class="btn soft sm cu-del" data-cu="del:${esc(x.id)}">${ki('trash')}מחיקה</button>`);
-    if(sib>1)acts.push(`<button type="button" class="linkbtn" data-cu="dels:${esc(x.grp)}">מחיקת כל הסדרה (${sib})</button>`)}
-  return `${bits.join('')}${links.length?`<p class="cu-ln">${links.join(' ')}</p>`:''}${acts.length?`<div class="cu-ac">${acts.join('')}</div>`:''}`}
-/* o.pre: the same date can be on the page twice (the top, and a list under a filter): every id carries where it is */
-function cuCard(x,o){
-  o=o||{};const pre=o.pre||'cu',dt=new Date(x.d+'T00:00:00'),open=KC.open.has(x.id),late=cuLate(x),
-    cls=`cu-c ${x.cat}${x.done?' done':''}${x.have?' have':''}${open?' open':''}${late?' late':''}${x.approx?' approx':''}${o.mini?' mini':''}`;
-  return `<li class="${cls}" id="${pre}-${esc(x.id)}"><div class="cu-d num" aria-hidden="true"><b>${dt.getDate()}</b><small>${HMON[dt.getMonth()].slice(0,3)}</small></div>
-    <div class="cu-b"><div class="cu-k"><span class="cu-ct">${ki(CU_CAT[x.cat][1])}${esc(cuKick(x))}</span>${cuChips(x)}</div>
-      <h3 class="cu-t">${esc(x.t)}</h3><p class="cu-m">${late?'<b>עבר התאריך</b> · ':''}${cuMeta(x)}</p></div>
-    <div class="cu-a">${cuAction(x)}<button type="button" class="cu-x" data-cu="tog:${esc(x.id)}" aria-expanded="${open}" aria-controls="${pre}m-${esc(x.id)}" aria-label="פרטים: ${esc(x.t)}">${ki('more')}</button></div>
-    <div class="cu-mo" id="${pre}m-${esc(x.id)}"><div>${cuMore(x)}</div></div></li>`}
-/* ---------- the top: the date that comes next ---------- */
-function cuRing(n){const r=34,c=2*Math.PI*r,p=n<=0?1:Math.max(.06,1-Math.min(n,90)/90);
-  return `<svg class="cu-rg" viewBox="0 0 80 80" aria-hidden="true" focusable="false"><circle class="cu-rb" cx="40" cy="40" r="${r}"/><circle class="cu-rf" cx="40" cy="40" r="${r}" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/></svg>`}
-function cuHeroHTML(h,nx){
-  if(!h)return '';
-  const dt=new Date(h.d+'T00:00:00'),n=daysTo(h.d),open=KC.open.has(h.id),ch=cuChips({...h,grp:''});
-  return `<section class="cu-hero ${h.cat}${open?' open':''}" aria-labelledby="cuHT"><div class="cu-hd num" aria-hidden="true"><small>${HDOWL[dt.getDay()]}</small><b>${dt.getDate()}</b><span>${HMON[dt.getMonth()]}</span></div>
-    <div class="cu-hb"><span class="cu-hk">${ki(CU_CAT[h.cat][1])}התחנה הבאה ביומן · ${esc(cuKick(h))}</span><h3 id="cuHT">${esc(h.t)}</h3><p>${cuMeta(h)}</p>${ch?`<div class="cu-hc">${ch}</div>`:''}
-      <div class="cu-hx">${cuHeroAction(h)}<button type="button" class="linkbtn cu-hm" data-cu="tog:${esc(h.id)}" aria-expanded="${open}" aria-controls="cuhm-${esc(h.id)}">פרטים${ki('more')}</button></div>
-      <div class="cu-mo cu-hmo" id="cuhm-${esc(h.id)}"><div>${cuMore(h)}</div></div></div>
-    <div class="cu-hr" role="img" aria-label="${n<=0?'היום':`עוד ${n} ${n===1?'יום':'ימים'}`}">${cuRing(n)}<span class="cu-hn"><b class="num">${n<=0?'היום':n}</b>${n>0?`<small>${n===1?'יום':'ימים'}</small>`:''}</span></div>
-    <div class="cu-road" aria-hidden="true"><i style="width:${Math.round(100*(n<=0?1:Math.max(.06,1-Math.min(n,90)/90)))}%"><span>${miniCar()}</span></i><em>${dt.getDate()} ב${HMON[dt.getMonth()]}</em></div></section>
-    ${nx.length?`<ul class="cu-nx" aria-label="אחריו">${nx.map(x=>cuCard(x,{mini:1,pre:'cun'})).join('')}</ul>`:''}`}
+  const rm=x.mine&&!x.fixed?`<button type="button" class="btn quiet ce-del" data-cu="del:${esc(x.id)}">${ki('trash')}מחיקה</button>${sib>1?`<button type="button" class="linkbtn" data-cu="dels:${esc(x.grp)}">מחיקת כל הסדרה (${sib})</button>`:''}`:x.off&&x.pk?`<button type="button" class="btn quiet ce-del" data-kbag="${esc(x.id)}">הסרה מהיומן שלי</button>`:'';
+  const tick=x.mine&&x.kind!=='event'?`<button type="button" class="btn primary ce-dn" data-cu="done:${esc(x.id)}" role="checkbox" aria-checked="${!!x.done}">${ki('check')}${x.done?'בוצע. לחיצה מבטלת':x.kind==='study'?'למדתי':x.kind==='mile'?'הגעתי':'סיימתי'}</button>`:'';
+  return `<h2>${esc(x.t)}</h2><div class="ce-sk"><span class="ce-kc ${x.cat}">${ki(CU_CAT[x.cat][1])}${esc(cuKick(x))}</span>${ch}</div>
+    <p class="ce-wh">${ki('cal')}<span>${late?'<b>עבר התאריך</b> · ':''}${cuMeta(x)}</span></p>${cuMoreBits(x)}${tick}
+    ${acts.length||links.length?`<div class="ce-ac">${acts.join('')}${links.join('')}</div>`:''}${rm?`<div class="ce-rm">${rm}</div>`:''}`}
+function ceOpen(id){
+  const pl=safe(plan,null),x=pl&&cuItems(pl).find(z=>z.id===id);if(!x)return;
+  KC.sel=x.d;KC.m=x.d.slice(0,7);KC.w=cuWs(x.d);if($('#cuRoot'))cuRepaint();
+  openOv(ceSheetHTML(x),'cu-sheet ce-sheet')}
 /* ---------- the week, the month, the list ---------- */
 function cuWeekHTML(wk){
   const pct=wk.plan?Math.min(100,Math.round(100*wk.done/wk.plan)):0,
@@ -16250,13 +16339,14 @@ const cuWs=iso=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()-d.getDa
 const cuWeekLbl=ws=>{const a=new Date(ws+'T00:00:00'),b=new Date(a);b.setDate(a.getDate()+6);
   return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ב${HMON[b.getMonth()]} ${b.getFullYear()}`:`${a.getDate()} ב${HMON[a.getMonth()]} – ${b.getDate()} ב${HMON[b.getMonth()]} ${b.getFullYear()}`};
 /* the month: a big grid, a day is a button that holds the pills of what is in it (the phone shows dots instead) */
+const cuShort=t=>{const i=String(t).indexOf(': ');return i>2&&i<16&&t.length-i>6?t.slice(i+2):t}; /* "אנגלית: אוצר מילים" fits a small box as "אוצר מילים" */
 function cuGridHTML(by){
   const [Y,M]=KC.m.split('-').map(Number),first=new Date(Y,M-1,1),lead=first.getDay(),days=new Date(Y,M,0).getDate(),tdy=isoD(today0()),
     foc=KC.sel&&KC.sel.slice(0,7)===KC.m?KC.sel:tdy.slice(0,7)===KC.m?tdy:isoOf(Y,M,1); /* the one day that Tab reaches: the others are reached with the arrow keys */
   const cells=[];for(let i=0;i<lead;i++)cells.push('');
   for(let d=1;d<=days;d++){const iso=isoOf(Y,M,d),E=by[iso]||[],dow=(lead+d-1)%7,shown=E.slice(0,3),more=E.length-shown.length,
       nm=E.length?`${E.length===1?'פריט אחד':E.length+' פריטים'}: ${E.slice(0,4).map(x=>x.t).join(', ')}${E.length>4?' ועוד':''}`:'אין כלום';
-    cells.push(`<button type="button" class="cu-gd${iso===tdy?' today':''}${iso===KC.sel?' is-sel':''}${E.length?' has':''}${dow>=5?' wk':''}" data-cu="day:${iso}" data-iso="${iso}" aria-pressed="${iso===KC.sel}"${iso===foc?'':' tabindex="-1"'}><b class="cu-dn2 num" aria-hidden="true">${d}</b>${iso===tdy?`<span class="cu-tcar" aria-hidden="true">${miniCar()}</span>`:''}<span class="sr">${d} ב${HMON[M-1]} ${Y}, יום ${HDOWL[dow]}${iso===tdy?', היום':''}. ${esc(nm)}</span>${E.length?`<span class="cu-pls" aria-hidden="true">${shown.map(x=>`<i class="cu-pl ${x.cat}${x.done?' done':''}">${x.tm?`<em>${x.tm}</em>`:''}${esc(x.t)}</i>`).join('')}${more>0?`<i class="cu-pm">ועוד ${more}</i>`:''}</span><span class="cu-dt" aria-hidden="true">${[...new Set(E.map(x=>x.cat))].slice(0,3).map(k=>`<s class="${k}"></s>`).join('')}</span>`:''}</button>`)}
+    cells.push(`<button type="button" class="cu-gd${iso===tdy?' today':''}${iso===KC.sel?' is-sel':''}${E.length?' has':''}${dow>=5?' wk':''}" data-cu="day:${iso}" data-iso="${iso}" aria-pressed="${iso===KC.sel}"${iso===foc?'':' tabindex="-1"'}><b class="cu-dn2 num" aria-hidden="true">${d}</b>${iso===tdy?`<span class="cu-tcar" aria-hidden="true">${miniCar()}</span>`:''}<span class="sr">${d} ב${HMON[M-1]} ${Y}, יום ${HDOWL[dow]}${iso===tdy?', היום':''}. ${esc(nm)}</span>${E.length?`<span class="cu-pls" aria-hidden="true">${shown.map(x=>`<i class="cu-pl ${x.cat}${x.done?' done':''}">${x.tm?`<em>${x.tm}</em>`:''}${esc(cuShort(x.t))}</i>`).join('')}${more>0?`<i class="cu-pm">ועוד ${more}</i>`:''}</span><span class="cu-dt" aria-hidden="true">${[...new Set(E.map(x=>x.cat))].slice(0,3).map(k=>`<s class="${k}"></s>`).join('')}</span>`:''}</button>`)}
   while(cells.length%7)cells.push('');
   const rows=[];for(let i=0;i<cells.length;i+=7)rows.push(`<tr>${cells.slice(i,i+7).map(c=>`<td>${c}</td>`).join('')}</tr>`);
   return `<table class="cu-g" aria-labelledby="cuMon"><thead><tr>${HDOW.map((h,i)=>`<th scope="col" abbr="${HDOWL[i]}"${i>=5?' class="wk"':''}>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`}
@@ -16276,21 +16366,19 @@ function cuAgendaHTML(L,done){
   const V=cuFilter(L,KC.f),cnt=k=>cuFilter(L,k).length;
   const chips=`<div class="cu-fl" role="group" aria-label="מה להראות">${CU_LAYERS.filter(([k])=>k==='all'||cnt(k)>0||KC.f===k).map(([k,l])=>`<button type="button" class="chip${KC.f===k?' on':''}" data-cu="ly:${k}" aria-pressed="${KC.f===k}">${l} <span class="num">${cnt(k)}</span></button>`).join('')}</div>`;
   const late=V.filter(cuLate),R=V.filter(x=>!cuLate(x)),parts=[],mon={};
-  if(late.length)parts.push(`<div class="cu-gp late"><h3 class="cu-gh">מחכים לך <span class="num">${late.length}</span></h3><ul class="cu-l">${late.map(x=>cuCard(x)).join('')}</ul></div>`);
+  if(late.length)parts.push(`<div class="cu-gp late"><h3 class="cu-gh">מחכים לך <span class="num">${late.length}</span></h3><ul class="ce-l">${late.map(x=>ceRow(x,{date:1})).join('')}</ul></div>`);
   R.forEach(x=>(mon[x.d.slice(0,7)]=mon[x.d.slice(0,7)]||[]).push(x));
-  Object.keys(mon).sort().forEach(m=>{const [yy,mm]=m.split('-').map(Number);parts.push(`<div class="cu-gp"><h3 class="cu-gh">${HMON[mm-1]} ${yy}</h3><ul class="cu-l">${mon[m].map(x=>cuCard(x)).join('')}</ul></div>`)});
+  Object.keys(mon).sort().forEach(m=>{const [yy,mm]=m.split('-').map(Number);parts.push(`<div class="cu-gp"><h3 class="cu-gh">${HMON[mm-1]} ${yy}</h3><ul class="ce-l">${mon[m].map(x=>ceRow(x,{date:1})).join('')}</ul></div>`)});
   const body=parts.join('')||'<div class="cu-empty"><b>אין כאן כלום עדיין, וזה בסדר.</b><p>אפשר להתחיל במשהו קטן: משימה, שעות למידה או מועד בחינה שמסמנים.</p></div>';
-  const dn=done.length?`<details class="cu-dn"${KC.dn?' open':''}><summary>בוצעו <span class="num">${done.length}</span></summary><ul class="cu-l">${done.map(x=>cuCard(x)).join('')}</ul></details>`:'';
+  const dn=done.length?`<details class="cu-dn"${KC.dn?' open':''}><summary>בוצעו <span class="num">${done.length}</span></summary><ul class="ce-l">${done.map(x=>ceRow(x,{date:1})).join('')}</ul></details>`:'';
   return `${chips}${body}${dn}`}
 /* ---------- the day I picked: what is in it, and a line to add something ---------- */
 function cuQuickHTML(iso){
-  return `<form class="cu-q" id="cuQuick" data-iso="${iso}" autocomplete="off"><label class="sr" for="cuQT">מה להוסיף ליום הזה?</label><input id="cuQT" name="t" maxlength="80" placeholder="להוסיף ליום הזה" required>
-    <div class="cu-qk" role="radiogroup" aria-label="סוג">${CU_KINDS.map(([v,l],i)=>`<label class="chip cu-qc ${v}"><input type="radio" name="k" value="${v}"${i===0?' checked':''}><span>${l}</span></label>`).join('')}</div>
-    <button class="btn primary" type="submit">${FIC.plus}הוספה</button></form>`}
+  return `<form class="cu-q" id="cuQuick" data-iso="${iso}" autocomplete="off"><label class="sr" for="cuQT">מה להוסיף ליום הזה?</label><input id="cuQT" name="t" maxlength="80" placeholder="משימה ליום הזה" required><button class="btn primary" type="submit" aria-label="הוספה">${FIC.plus}</button></form>`}
 function cuDayPanelHTML(by){
   const iso=KC.sel,E=by[iso]||[],n=daysTo(iso),rel=n===0?'היום':n===1?'מחר':n===-1?'אתמול':'';
-  return `<section class="cu-dp" id="cuDP" aria-labelledby="cuDT"><div class="cu-dh"><div>${rel?`<small>${rel}</small>`:''}<h3 id="cuDT">${esc(cuDayName(iso))}</h3></div><button type="button" class="btn soft sm" data-cu="add:${iso}|">${FIC.plus}מפורט</button></div>
-    ${E.length?`<ul class="cu-l">${E.map(x=>cuCard(x,{pre:'cud'})).join('')}</ul>`:'<p class="cu-none">אין כלום ביום הזה</p>'}
+  return `<section class="cu-dp" id="cuDP" aria-labelledby="cuDT"><div class="cu-dh"><div>${rel?`<small>${rel}</small>`:''}<h3 id="cuDT">${esc(cuDayName(iso))}</h3></div><button type="button" class="ce-plus" data-cu="add:${iso}|" aria-label="הוספה מפורטת ליום הזה">${FIC.plus}<span>מפורט</span></button></div>
+    ${E.length?`<ul class="ce-l">${E.map(x=>ceRow(x)).join('')}</ul>`:'<p class="cu-none">אין כלום ביום הזה</p>'}
     ${cuQuickHTML(iso)}</section>`}
 /* ---------- the page ---------- */
 const cuViewBar=()=>`<div class="cu-vb" role="group" aria-label="תצוגה">${[['month','חודש'],['week','שבוע'],['list','רשימה']].map(([k,l])=>`<button type="button" class="cu-vt${KC.v===k?' on':''}" data-cu="view:${k}" aria-pressed="${KC.v===k}">${l}</button>`).join('')}</div>`;
@@ -16303,7 +16391,8 @@ const cuEmptyHTML=()=>`<section class="cu-em" aria-labelledby="cuEmT"><span clas
   <div class="cu-emb"><button type="button" class="btn primary" data-cu="add:|task">${FIC.plus}משימה או אירוע</button><button type="button" class="btn soft" data-cu="add:|study">${ki('clock')}שעות למידה</button><button type="button" class="btn soft" data-cu="pick:open">${ki('book')}מועדי בחינות רשמיים</button></div></div></section>`;
 const cuOfficialCta=()=>`<section class="cu-of" aria-labelledby="cuOfT"><span class="cu-ri" aria-hidden="true">${ki('book')}</span><div><h3 id="cuOfT">מועדים רשמיים</h3><p>מועדי הבגרות והפסיכומטרי מחכים ברשימה, ואף אחד מהם לא נכנס ליומן מעצמו. מסמנים את מה שרוצים, והוא נכנס.</p><button type="button" class="btn soft sm" data-cu="pick:open">לבחירת מועדים</button></div></section>`;
 function cuInnerHTML(pl){
-  const all=cuItems(pl),L=cuLive(all),by=cuByDay(all),tdy=isoD(today0());
+  const all=cuItems(pl);CU_SEEN=new Set(all.map(x=>x.id));if(KC.fresh.size&&Date.now()-KC.ft>9000)KC.fresh=new Set();
+  const L=cuLive(all),by=cuByDay(all),tdy=isoD(today0());
   if(!isoOk(KC.sel))KC.sel=tdy;
   if(!/^\d{4}-\d{2}$/.test(KC.m))KC.m=KC.sel.slice(0,7);
   if(!['month','week','list'].includes(KC.v))KC.v='month';
@@ -16352,7 +16441,7 @@ function cuQuickAdd(f){
   if(!isoOk(d))return;
   if(P.dates.length>=400){toast('היומן מלא. אפשר למחוק פריטים ישנים');return}
   P.dates.push({id:cuId(),t,d,kind:CU_KINDS.some(z=>z[0]===k)?k:'task'});
-  logAct();pthSave();PLC=null;const msg=k==='study'?'שעות הלמידה נוספו ליומן':k==='mile'?'ציון הדרך נוסף ליומן':k==='event'?'האירוע נוסף ליומן':'המשימה נוספה ליומן';
+  logAct();pthSave();PLC=null;cuSync();const msg=k==='study'?'שעות הלמידה נוספו ליומן':k==='mile'?'ציון הדרך נוסף ליומן':k==='event'?'האירוע נוסף ליומן':'המשימה נוספה ליומן';
   toast(msg);say(msg);cuRepaint('#cuQT');safe(updateRing)}
 document.addEventListener('submit',e=>{if(e.target.id==='cuQuick'){e.preventDefault();cuQuickAdd(e.target)}});
 document.addEventListener('keydown',e=>{
@@ -16375,7 +16464,8 @@ function cuSheetHTML(a){
       <div class="cu-r2"><div class="field"><label for="cuD">באיזה תאריך?</label><input id="cuD" name="d" type="date" required value="${d}"><div class="cu-qd" role="group" aria-label="תאריך מהיר">${[['היום',0],['מחר',1],['בעוד שבוע',7],['בעוד חודש',30]].map(([l,n])=>`<button type="button" class="chip" data-cuqd="${n}">${l}</button>`).join('')}</div></div>
         <div class="field" id="cuTmW"${timed?'':' hidden'}><label for="cuTm">באיזו שעה? <small>(לא חובה)</small></label><input id="cuTm" name="tm" type="time" value="${esc(a.tm||'')}"></div></div>
       <div class="field" id="cuLnW"${timed?'':' hidden'}><span class="cu-lb" id="cuLnL">כמה זמן? <small>(לא חובה)</small></span><div class="cu-ln2" role="radiogroup" aria-labelledby="cuLnL">${CU_LENS.map(m=>`<label class="chip cu-lc"><input type="radio" name="len" value="${m}"${(a.len||(k==='study'?60:0))===m?' checked':''}><span>${cuHrs(m)}</span></label>`).join('')}</div></div>
-      <div class="field cu-rp" id="cuRpW"${k==='study'&&!edit?'':' hidden'}><label class="check"><input type="checkbox" name="rep" id="cuRp"> לחזור כל שבוע</label><label class="cu-rw" for="cuRn" id="cuRnW" hidden>במשך <select id="cuRn" name="rn">${[2,3,4,6,8,10,12].map(n=>`<option value="${n}"${n===4?' selected':''}>${n}</option>`).join('')}</select> שבועות</label></div>
+      <div class="field cu-rp" id="cuRpW"${k==='study'&&!edit?'':' hidden'}><label class="check"><input type="checkbox" name="rep" id="cuRp"> לחזור כל שבוע</label><div id="cuRnW" hidden><label class="cu-rw" for="cuRn">במשך <select id="cuRn" name="rn">${[2,3,4,6,8,10,12].map(n=>`<option value="${n}"${n===4?' selected':''}>${n}</option>`).join('')}</select> שבועות</label>
+        <div class="cp-d" role="group" aria-label="באילו ימים בשבוע">${HDOW.map((h,i)=>`<label class="cp-y cu-rd"><input type="checkbox" name="rd" value="${i}" aria-label="יום ${HDOWL[i]}"${new Date(d+'T00:00:00').getDay()===i?' checked':''}><span>${h}</span></label>`).join('')}</div></div></div>
       <div class="field"><label for="cuN">הערה <small>(לא חובה)</small></label><textarea id="cuN" name="note" rows="2" maxlength="200" placeholder="למשל: איפה, עם מי, או מה לקחת">${esc(a.note||'')}</textarea>${syNote()}</div>
       <p class="cu-er" id="cuEr" role="alert" hidden></p>
       <div class="cu-fb"><button class="btn primary" type="submit">${edit?'שמירה':'הוספה'}</button><button type="button" class="btn quiet" data-close>ביטול</button></div></form>`}
@@ -16393,14 +16483,15 @@ function cuSubmit(f){
     len=+((f.querySelector('input[name="len"]:checked')||{}).value||0),note=q('note').value.trim().slice(0,200),id=q('eid').value,timed=k==='study'||k==='event';
   if(!t){er('כותבים מה להוסיף');q('t').focus();return}
   if(!isoOk(d)){er('בוחרים תאריך');q('d').focus();return}
-  const rep=!id&&k==='study'&&q('rep').checked?Math.max(2,Math.min(12,+q('rn').value||4)):1;
-  if(!id&&P.dates.length+rep>400){er('היומן מלא. אפשר למחוק פריטים ישנים');return}
+  const rep=!id&&k==='study'&&q('rep').checked?Math.max(2,Math.min(12,+q('rn').value||4)):1,rdays=[...f.querySelectorAll('input[name="rd"]:checked')].map(x=>+x.value),wd=new Date(d+'T00:00:00').getDay(),DL=rep>1?(rdays.length?rdays:[wd]):[wd];
+  if(!id&&P.dates.length+rep*DL.length>400){er('היומן מלא. אפשר למחוק פריטים ישנים');return}
   const item=(date,grp)=>({id:cuId(),t,d:date,kind:k,...(timed&&tm?{tm}:{}),...(timed&&len?{len}:{}),...(note?{note}:{}),...(grp?{grp}:{})});
   if(id){const x=P.dates.find(c=>c.id===id);if(!x){closeOv();return}
     Object.assign(x,{t,d,kind:k});['tm','len','note'].forEach(p=>delete x[p]);if(timed&&tm)x.tm=tm;if(timed&&len)x.len=len;if(note)x.note=note;if(k==='event')delete x.done}
-  else{const grp=rep>1?'g'+Date.now().toString(36).slice(-6):'';for(let w=0;w<rep;w++)P.dates.push(item(w?cuAdd7(d,w):d,grp))}
-  logAct();pthSave();PLC=null;closeOv(true);KC.sel=d;KC.m=d.slice(0,7);if(KC.v==='week')KC.w=cuWs(d);
-  const msg=id?'השינוי נשמר':rep>1?`קבעתי ${rep} מפגשי למידה`:k==='study'?'שעות הלמידה נקבעו':k==='mile'?'ציון הדרך נשמר':k==='event'?'האירוע נוסף ליומן':'המשימה נוספה ליומן';
+  else{const grp=rep>1?'g'+Date.now().toString(36).slice(-6):'',s0=new Date(d+'T00:00:00');s0.setDate(s0.getDate()-s0.getDay());
+    if(rep>1){for(let w=0;w<rep;w++)DL.forEach(dy=>{const x=new Date(s0);x.setDate(x.getDate()+7*w+dy);const iso=isoD(x);if(iso>=d)P.dates.push(item(iso,grp))})}else P.dates.push(item(d,grp))}
+  logAct();pthSave();PLC=null;closeOv(true);cuSync();KC.sel=d;KC.m=d.slice(0,7);if(KC.v==='week')KC.w=cuWs(d);
+  const msg=id?'השינוי נשמר':rep>1?`קבעתי ${rep*DL.length} מפגשי למידה`:k==='study'?'שעות הלמידה נקבעו':k==='mile'?'ציון הדרך נשמר':k==='event'?'האירוע נוסף ליומן':'המשימה נוספה ליומן';
   toast(msg);say(msg);cuRepaint('[data-cu="add:|"]');safe(updateRing);if($('#mzCal')){const pl=safe(plan,null);if(pl)$('#mzCal').innerHTML=safe(()=>mzCalHTML(pl),'')}}
 /* ---------- what I do on the page ---------- */
 function toastUndo(msg,fn){const t=$('#toast');t.innerHTML='<span></span><button type="button" class="toast-a">ביטול</button>';t.firstChild.textContent=msg;t.classList.add('show','act');
@@ -16419,7 +16510,7 @@ function bagPick(id){
   if(on){P.pick=P.pick.filter(x=>x!==id);P.dates=P.dates.filter(c=>c.from!==id);
     if(P.sess&&(id==='psy-'+P.sess||id==='psyreg-'+P.sess))P.sess=''; /* it was in the calendar because it is my psychometric session: taking it out says it no longer is */}
   else{if(P.pick.length>=80){toast('בחרתי כבר הרבה מועדים. אפשר להסיר כמה');return}P.pick=[...P.pick,id];KC.m=ev.d.slice(0,7)}
-  logAct();pthSave();PLC=null;
+  logAct();pthSave();PLC=null;if(!on){KC.fresh=new Set([id]);KC.ft=Date.now();KC.sel=ev.d}
   const msg=on?'הוסר מהיומן שלי':'נוסף ליומן שלי';toast(msg);say(msg);
   const sh=!!$('#cuPickIn');
   if($('#cuRoot'))cuRepaint(sh?'':`[data-kbag="${id}"]`);else if(!sh){paint();refocus(`[data-kbag="${id}"]`)}
@@ -16428,7 +16519,7 @@ function bagPick(id){
 /* ticking a task, a study session or a milestone: a small pop, a word of encouragement (a milestone gets confetti), and the card goes to "done" */
 function cuDoneToggle(id,el){
   const P=pth(),x=P&&P.dates.find(c=>c.id===id);if(!x)return;
-  const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,k=x.kind||'event',card=$(`[id$="-${CSS.escape(id)}"].cu-c`);
+  const r=el&&el.getBoundingClientRect?el.getBoundingClientRect():null,k=x.kind||'event',card=$(`.ce[data-id="${CSS.escape(id)}"]`);closeOv(true);
   x.done=x.done?0:1;if(!x.done)delete x.done;logAct();pthSave();PLC=null;
   const msg=!x.done?'סימנתי שזה עוד לא בוצע':k==='mile'?'ציון דרך! כל הכבוד':k==='study'?'נרשם: למדת, ועוד צעד קדימה':['בוצע, כל הכבוד','סימנתי כבוצע','עוד דבר אחד מאחוריך'][Math.floor(Math.random()*3)];
   toast(msg);say(msg);
@@ -16446,11 +16537,13 @@ function cuDo(ds){
   if(a==='unown'){bagPick(v);return}
   if(a==='take'){bagPick(v);return}
   if(a==='done'){cuDoneToggle(v,document.activeElement);return}
-  if(a==='tog'){const on=!KC.open.has(v);on?KC.open.add(v):KC.open.delete(v);
-    document.querySelectorAll(`[data-cu="tog:${CSS.escape(v)}"]`).forEach(b=>{b.setAttribute('aria-expanded',on);const c=b.closest('.cu-c,.cu-hero');if(c)c.classList.toggle('open',on)});return}
+  if(a==='open'){ceOpen(v);return}
+  if(a==='mv'){const [id,k]=v.split(':'),x=P.dates.find(c=>c.id===id),n=+k;if(!x||!n)return;const sh=(iso,m)=>{const d=new Date(iso+'T00:00:00');d.setDate(d.getDate()+m);return isoD(d)};
+    x.d=sh(x.d,n);if(x.d2)x.d2=sh(x.d2,n);logAct();pthSave();PLC=null;cuSnap();KC.sel=x.d;KC.m=x.d.slice(0,7);KC.w=cuWs(x.d);KC.fresh=new Set([id]);KC.ft=Date.now();closeOv(true);
+    const m=n===1?'הוזז למחר':'הוזז לשבוע הבא';toast(m+': '+dShort(x.d));say(m);cuRepaint();safe(updateRing);return}
   if(a==='ly'){if(CU_LAYERS.some(z=>z[0]===v)){KC.f=v;cuRepaint(`[data-cu="ly:${v}"]`)}return}
   if(a==='day'){if(isoOk(v)){KC.sel=v;KC.m=v.slice(0,7);if(KC.v==='week')KC.w=cuWs(v);cuRepaint(`.cu-gd[data-iso="${v}"],.cu-wch[data-iso="${v}"]`);cuShowDay()}return}
-  if(a==='item'){const [iso,id]=v.split('|');if(isoOk(iso)){KC.sel=iso;KC.m=iso.slice(0,7);KC.open.add(id);cuRepaint(`#cud-${CSS.escape(id)} .cu-x`);cuShowDay()}return}
+  if(a==='item'){const [iso,id]=v.split('|');if(isoOk(iso)){ceOpen(id)}return}
   if(a==='mon'){const t=today0(),[Y,M]=(/^\d{4}-\d{2}$/.test(KC.m)?KC.m:isoD(t).slice(0,7)).split('-').map(Number);let y=Y,m=M;
     if(v==='today'){y=t.getFullYear();m=t.getMonth()+1}else{m+=+v;if(m<1){m=12;y--}if(m>12){m=1;y++}}
     KC.m=y+'-'+String(m).padStart(2,'0');if(!KC.sel||KC.sel.slice(0,7)!==KC.m)KC.sel=isoD(t).slice(0,7)===KC.m?isoD(t):KC.m+'-01'; /* the day panel follows the month I look at */
@@ -16464,7 +16557,8 @@ function cuDo(ds){
 document.addEventListener('submit',e=>{if(e.target.id==='cuForm'){e.preventDefault();cuSubmit(e.target)}});
 document.addEventListener('change',e=>{const f=e.target&&e.target.form;if(!f||f.id!=='cuForm')return;
   if(e.target.name==='cuK')cuKindSync(f);
-  if(e.target.id==='cuRp'){const w=$('#cuRnW');if(w)w.hidden=!e.target.checked}});
+  if(e.target.id==='cuRp'){const w=$('#cuRnW');if(w)w.hidden=!e.target.checked}
+  if(e.target.name==='d'&&isoOk(e.target.value)){const n=new Date(e.target.value+'T00:00:00').getDay(),b=f.querySelectorAll('input[name="rd"]');if(b.length&&![...b].some(x=>x.checked&&+x.value!==n))b.forEach(x=>{x.checked=+x.value===n})}}); /* the day of the date is the day of the repeat, until I choose more */
 document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest('[data-cuqd]');if(q){const d=$('#cuD');if(d){d.value=isoD(new Date(today0().getTime()+(+q.dataset.cuqd)*864e5));d.dispatchEvent(new Event('input',{bubbles:true}))}}});
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-cuidea]');if(!b)return;const t=$('#cuT');if(t){t.value=b.dataset.cuidea;t.focus()}});
 document.addEventListener('toggle',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('cu-dn'))KC.dn=t.open},true); /* the drawer of what is done keeps its state when the page is drawn again */

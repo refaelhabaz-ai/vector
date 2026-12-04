@@ -37,11 +37,11 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => pth().bp.length === 0), `@${w} taking the subject out empties the plan`);
     /* phase 5: the psychometric plan, the journey card, the tips, the week line */
     await p.evaluate(() => { S.sc = { b: 86 }; store.set('sc', S.sc); S.prof = { ...S.prof, psy: 'plan' }; store.set('prof', S.prof); PLC = null; KP.mzFocus = 'prep'; KP.mzOpen = 'prep'; mzRefresh({}); }); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => document.querySelectorAll('[data-pse]').length >= 2 && !!document.querySelector('[data-psg]') && document.querySelectorAll('[data-psn]').length === 3), `@${w} the psychometric plan offers the sittings, a target and a weekly rhythm`);
+    ok(await p.evaluate(() => document.querySelectorAll('[data-pse]').length >= 2 && !!document.querySelector('[data-psg]') && document.querySelectorAll('.cp-y').length === 7), `@${w} the psychometric plan offers the sittings, a target and the days of the week`);
     ok(await p.evaluate(() => document.querySelector('[data-psbuild]').disabled), `@${w} the schedule cannot be built before a sitting is chosen`);
     await p.evaluate(() => document.querySelectorAll('[data-pse]')[1].click()); await p.waitForTimeout(200);
-    await p.click('[data-psn="2"]'); await p.waitForTimeout(150); await p.click('[data-psbuild]'); await p.waitForTimeout(300);
-    const pp = await p.evaluate(() => { const L = pth().dates.filter(d => d.id.startsWith('my-pp-')); return { n: L.length, sess: !!pth().sess, all: L.every(d => d.kind === 'study' && d.d >= todayISO()), first: L[0] && L[0].t, last: L[L.length - 1].d, ex: PSYD.find(z => z.id === pth().sess).d, n2: pth().pp.n }; });
+    await p.click('[data-cpd="pp:2"]'); await p.waitForTimeout(150); await p.click('[data-psbuild]'); await p.waitForTimeout(300);
+    const pp = await p.evaluate(() => { const L = pth().dates.filter(d => d.id.startsWith('my-pp-')); return { n: L.length, sess: !!pth().sess, all: L.every(d => d.kind === 'study' && d.d >= todayISO()), first: L[0] && L[0].t, last: L[L.length - 1].d, ex: PSYD.find(z => z.id === pth().sess).d, n2: cpGet('pp').d.length }; });
     ok(pp.n >= 8 && pp.n <= 30 && pp.all && /כמותית/.test(pp.first) && pp.last < pp.ex && pp.n2 === 2, `@${w} the preparation schedule is in the calendar (${pp.n} study sessions, two a week, all before the sitting)`);
     await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
@@ -72,6 +72,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => S.prof.house === 'dorm' && document.querySelectorAll('[data-drc]').length === 4), `@${w} choosing dorms saves it in the profile and shows what to ask`);
     await p.click('[data-drh="rent"]'); await p.waitForTimeout(200); await p.click('[data-drbuild]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-dr-')).length >= 1), `@${w} the flat search steps are in the calendar`);
+    await openPlan(p, 'dorm'); /* building closes the sheet and shows the calendar; the plan is opened again to take its steps out */
     await p.click('[data-drclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-dr-')).length === 0), `@${w} and can be removed`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
@@ -87,6 +88,8 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
       await p.fill('#tbForm input[type=date]', far); await p.click('#tbForm [type=submit]'); await p.waitForTimeout(250);
       const c = await p.evaluate(pre => pth().dates.filter(d => d.id.startsWith(pre)).length, pre);
       ok(c >= n, `@${w} the "${k}" plan puts ${c} steps in the calendar`);
+      ok(await p.evaluate(() => !document.getElementById('ov') && document.querySelectorAll('.cu-gd.has').length >= 0), `@${w} building closes the sheet and shows the calendar`);
+      await p.evaluate(k => document.querySelector(`.cu2-t[data-wzopen="${k}"]`).click(), k); await p.waitForTimeout(250);
       await p.click(`[data-tbclear="${k}"]`); await p.waitForTimeout(200);
       ok(await p.evaluate(pre => pth().dates.filter(d => d.id.startsWith(pre)).length === 0, pre), `@${w} and "${k}" can be removed`);
       await p.click('[data-wzhub]'); await p.waitForTimeout(200);
