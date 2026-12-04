@@ -103,7 +103,6 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => pth().dates.find(d => d.id === 'my-late1').d === isoD(new Date(today0().getTime() + 864e5)) && !document.querySelector('[data-mcmove]')), `@${w} and it moves to tomorrow`);
     await roadPage(p);
     /* phase 9: one screen: the header, the step, the explained stage, the calendar, the plans and the illustrated map, with no views to switch between */
-    await p.evaluate(() => { document.getElementById('rvMore').open = true; });
     const pg = await p.evaluate(() => ({ head: document.getElementById('rvHead').innerText.includes(plan().X.d.n) && /עוד|בוצעו/.test(document.getElementById('rvGoal').innerText), mission: !!document.getElementById('mzCard'), tools: document.querySelectorAll('#mzBot .mz-rowb').length === 2, sw: document.querySelectorAll('.rvs-b').length, plans: document.querySelectorAll('.cu2-t').length, stages: document.querySelectorAll('#rdStrip .rt-s').length, z: plan().zones.length,
       shown: document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length, bey: !!document.querySelector('#rdPanel [data-jmbey]'), curStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t)).length, fogN: +((document.querySelector('#rdPanel .rt-more') || { innerText: '' }).innerText.match(/עוד (\d+)/) || [0, 0])[1], doneStage: plan().zones.find(z => z.id === plan().cur).tasks.filter(t => !mzOff(t) && mzDoneT(t)).length }));
     ok(pg.head && pg.mission && pg.tools && pg.sw === 2 && pg.plans === 0, `@${w} the road page: the degree, the step, the two tools folded in "more"; the two pages switch at the top, and the plans and calendar live on the other page`);
@@ -124,33 +123,22 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     /* phase 14-15: Vecti is with me; and the page is calm: no points, levels, streaks or per-step confetti */
     await roadPage(p);
     ok(await p.evaluate(() => !document.getElementById('rvCmp') && !document.querySelector('[data-vcq]')), `@${w} no chat with Vecti on the road`);
-    const calm = await p.evaluate(() => ({ noGame: !document.querySelector('.jb-lv,.jb-wk,.jb-xp,.jb-f,.rw-pop') && !/נק'|ימים ברצף/.test(document.getElementById('rvHead').innerText), goal: /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test((document.getElementById('rvGoal') || {}).innerText || ''), miles: !!document.querySelector('[data-jbach]') }));
-    ok(calm.noGame && calm.goal && calm.miles, `@${w} no points, levels or streaks; a plain line says how close the next stage is; milestones stay`);
-    await p.evaluate(() => document.querySelector('[data-jbach]').click()); await p.waitForTimeout(250);
-    ok(await p.evaluate(() => document.querySelectorAll('.jm-sheet .bd').length >= 8 && /אבני הדרך/.test(document.querySelector('.jm-sheet h2').innerText)), `@${w} the milestones open in a sheet`);
-    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    const calm = await p.evaluate(() => ({ noGame: !document.querySelector('.jb-lv,.jb-wk,.jb-xp,.jb-f,.rw-pop') && !/נק'|ימים ברצף/.test(document.getElementById('rvHead').innerText), goal: /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test((document.getElementById('rvGoal') || {}).innerText || '') }));
+    ok(calm.noGame && calm.goal, `@${w} no points, levels or streaks; a plain line says how close the next stage is;`);
     await p.evaluate(() => { const pl = plan(), t = mzPick(pl, mtModel(pl)).t; mzComplete(t.id); }); await p.waitForTimeout(250);
     ok(await p.evaluate(() => !document.querySelector('.rw-pop') && !document.querySelector('.burst') && !document.getElementById('ov')), `@${w} finishing an ordinary step is quiet: no points, no confetti, nothing blocks`);
     /* wide: the step beside the steps of the stage; narrow: one under the other; focus mode */
     const lay = await p.evaluate(() => { const m = document.getElementById('rdPanel').getBoundingClientRect(), n = document.getElementById('mzNow').getBoundingClientRect(); return { side: Math.abs(m.top - n.top) < 40 && m.left !== n.left, below: m.top > n.bottom - 5 }; });
     ok(w >= 1024 ? lay.side : lay.below, `@${w} the steps of the stage are ${w >= 1024 ? 'beside the step' : 'under the step'}`);
     await p.click('[data-focus]'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('rdStrip')).display === 'none' && getComputedStyle(document.getElementById('rdPanel')).display === 'none' && getComputedStyle(document.getElementById('rvSum')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
+    ok(await p.evaluate(() => document.querySelector('.jw').classList.contains('focus') && getComputedStyle(document.getElementById('rdStrip')).display === 'none' && getComputedStyle(document.getElementById('rdPanel')).display === 'none' && !!document.getElementById('mzCard')), `@${w} focus mode shows only the step`);
     await p.click('[data-focus]'); await p.waitForTimeout(150);
     /* small steps inside a step, the plain summary, and the off-ramp */
     await p.evaluate(() => { KP.mzFocus = 'bagCore'; KP.mzOpen = 'bagCore'; mzRefresh({}); }); await p.waitForTimeout(250);
     const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-b').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
     if (mt.n) { await p.click('#mzCard .mt-b'); await p.waitForTimeout(150); }
     ok(mt.n >= 2 && (!mt.n || await p.evaluate(() => /1 מתוך/.test(document.querySelector('#mzCard .mt-h').textContent) && Object.keys(Object.values(pth().mt || {})[0] || {}).length === 1)), `@${w} a step is split into small steps that tick and are saved (${mt.h})`);
-    await p.evaluate(() => { document.getElementById('rvMore').open = true; });
-    const sm = await p.evaluate(() => ({ rows: document.querySelectorAll('#rvSum .smy-l li').length, txt: document.getElementById('rvSum').innerText }));
-    ok(sm.rows === 3 && /כבר הושג/.test(sm.txt) && /בטיפול עכשיו/.test(sm.txt) && /ממתין אחר כך/.test(sm.txt), `@${w} a plain summary: done, in hand, waiting`);
-    await p.click('[data-offr]'); await p.waitForTimeout(250);
-    ok(await p.evaluate(() => document.querySelectorAll('.off-sheet .off-b').length === 3 && /לא קרה כלום/.test(document.querySelector('.off-sheet').innerText)), `@${w} the off-ramp opens calmly with three ways in`);
-    await p.click('.off-sheet [data-offc="dir"]'); await p.waitForTimeout(250);
-    const off = await p.evaluate(() => ({ same: document.querySelectorAll('.off-sheet [data-kpick]').length, imp: document.querySelectorAll('.off-sheet [data-wzopen]').length, dir: !!document.querySelector('.off-sheet [data-go="dir"]'), bad: /נכשל|כישלון/.test(document.querySelector('.off-sheet').innerText) }));
-    ok(off.imp === 2 && off.dir && !off.bad, `@${w} after "my direction changed": roads to improve, a way to re-check the direction (${off.same} other places for the degree), and no word of failure`);
-    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    ok(await p.evaluate(() => !document.getElementById('rvMore') && !document.getElementById('rvSum') && !document.getElementById('rvOff') && !document.querySelector('[data-offr],[data-jbach]') && document.querySelectorAll('#mzBot .mz-rowb').length === 2), `@${w} no "where am I", no "something changed?" and no milestones: only the two tools, grades and my details`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
