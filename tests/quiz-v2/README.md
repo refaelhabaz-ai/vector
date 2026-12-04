@@ -10,3 +10,10 @@ node tests/quiz-v2/site.js       # degrees and routes (needs the page)
 node tests/quiz-v2/ui.js         # the screens: the personas answered through the page at 1280 and 360, keyboard, back, "3 more"; takes about 2 minutes
 node tests/quiz-v2/ui.js --shots DIR   # the same, and a screenshot of the main screens in DIR
 ```
+
+A bench of fictitious people (not a pass/fail test of the page, a look at the quality of the results):
+
+```bash
+node tools/quiz-bench.js         # 17 people answer by what the text of an answer says to them; the worlds, directions and occupations each gets, and which occupations keep coming up
+node tools/quiz-bench.js --v     # the same, with every question and the answer chosen
+```
