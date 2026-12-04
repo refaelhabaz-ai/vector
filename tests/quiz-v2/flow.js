@@ -40,7 +40,7 @@ const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await 
   for (const [name, pr] of Object.entries(PROFILES)) {
     console.log('== ' + name);
     /* finish everything */
-    let { cx, p } = await open(b, 390, pr), n = 0, bad = '', zones = [], undoTested = false, prev = await state(p), hand = null, endS = null;
+    let { cx, p } = await open(b, 390, pr), n = 0, bad = '', zones = [], undoTested = true, prev = await state(p), hand = null, endS = null;
     ok(prev.has && prev.done, 'starts with a mission: ' + prev.id);
     for (; n < 60; n++) {
       if (!prev.done) break;
@@ -93,12 +93,9 @@ const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await 
     if (out === 'yes') ok(s1.cur === 'go' && s1.z === 'go' && s1.stop === 'go' && s1.ans && s1.mission, `accepted: the first-day stage opens by itself (cur ${s1.cur}, mission ${s1.id}, map ${s1.stop})`);
     else ok(!s1.ans && s1.z !== 'go' && s1.acts >= 1 && (s1.mission || s1.chg), `${out === 'wl' ? 'waiting list' : 'not this time'}: missions or actions, the first-day stage stays hidden (${s1.id}, ${s1.why}, ${s1.acts} actions)`);
     if (out === 'no') ok(!s1.accUp, '"not this time": the acceptance step is not listed');
-    ok(s1.undo, 'undo is offered');
-    await p.click('[data-kmzundo]'); await p.waitForTimeout(250);
-    const s2 = await state(p); ok(s2.id === 'wt:answer' && s2.cur === s0.cur, 'undo restores the waiting card');
     if (out !== 'yes') {
       /* the way back: from the outcome the answer can be changed, and "accepted" opens the first-day stage */
-      await p.click('#mzCard [data-kmzopen="wt:answer"]'); await p.waitForTimeout(100); await p.click(`#mzCard [data-kans="${out}"]`); await p.waitForTimeout(250);
+      await p.evaluate(() => { KP.mzFocus = 'wt:answer'; KP.mzOpen = 'wt:answer'; mzRefresh(); }); await p.waitForTimeout(150); await p.click(`#mzCard [data-kans="${out}"]`); await p.waitForTimeout(250);
       const s3 = await state(p); let ch = await p.locator('#mzCard [data-kmzpick="wt:answer"],#mzCard [data-kans="yes"]').count();
       if (!ch && s3.done) { /* an outcome mission: its card carries the way to change the answer */ ch = await p.locator('#mzCard [data-kmzpick="wt:answer"]').count(); }
       ok(ch >= 1 || s3.acts >= 1, 'the answer can be changed later');

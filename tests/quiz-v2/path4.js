@@ -18,8 +18,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     const cp = await p.evaluate(() => ({ tiles: document.querySelectorAll('.cu2-t[data-wzopen]').length, grid: !!document.querySelector('#cuMain'), sw: document.querySelectorAll('.rvs-b').length, say: !!document.getElementById('cuSay') || !!document.querySelector('.cu-hero,.cu-em,.cu-of'), words: (() => { const c = document.querySelector('.cu2').cloneNode(true); c.querySelectorAll('#cuMain').forEach(e => e.remove()); return c.innerText.split(/\s+/).length; })() }));
     ok(cp.tiles === 9 && cp.grid && cp.sw === 2 && !cp.say, `@${w} the calendar page: the two pages switch, nine plans, the calendar, none of the old paragraphs`);
     ok(cp.words < 260, `@${w} the calendar page is short (${cp.words} words)`);
-    await roadPage(p);
-    await p.evaluate(() => { KP.mzFocus = 'bagImp'; KP.mzOpen = 'bagImp'; mzRefresh({}); }); await p.waitForTimeout(400);
+    await openPlan(p, 'bag');
     ok(await p.evaluate(() => document.querySelectorAll('[data-bpt]').length >= 5), `@${w} the plan lists the subjects I entered (with units and grade)`);
     await p.click('[data-bpt="math"]'); await p.waitForTimeout(200);
     const t1 = await p.evaluate(() => ({ bp: JSON.stringify(pth().bp), n: document.querySelectorAll('.bp-m').length, fx: !!document.querySelector('.bp-fx') }));
@@ -36,15 +35,16 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.click('[data-bpt="math"]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().bp.length === 0), `@${w} taking the subject out empties the plan`);
     /* phase 5: the psychometric plan, the journey card, the tips, the week line */
-    await p.evaluate(() => { S.sc = { b: 86 }; store.set('sc', S.sc); S.prof = { ...S.prof, psy: 'plan' }; store.set('prof', S.prof); PLC = null; KP.mzFocus = 'prep'; KP.mzOpen = 'prep'; mzRefresh({}); }); await p.waitForTimeout(400);
+    await p.evaluate(() => { S.sc = { b: 86 }; store.set('sc', S.sc); S.prof = { ...S.prof, psy: 'plan' }; store.set('prof', S.prof); PLC = null; }); await p.evaluate(() => { const o = document.getElementById('ov'); if (o) closeOv(true); }); await openPlan(p, 'psy');
     ok(await p.evaluate(() => document.querySelectorAll('[data-pse]').length >= 2 && !!document.querySelector('[data-psg]') && document.querySelectorAll('.cp-y').length === 7), `@${w} the psychometric plan offers the sittings, a target and the days of the week`);
     ok(await p.evaluate(() => document.querySelector('[data-psbuild]').disabled), `@${w} the schedule cannot be built before a sitting is chosen`);
     await p.evaluate(() => document.querySelectorAll('[data-pse]')[1].click()); await p.waitForTimeout(200);
     await p.click('[data-cpd="pp:2"]'); await p.waitForTimeout(150); await p.click('[data-psbuild]'); await p.waitForTimeout(300);
     const pp = await p.evaluate(() => { const L = pth().dates.filter(d => d.id.startsWith('my-pp-')); return { n: L.length, sess: !!pth().sess, all: L.every(d => d.kind === 'study' && d.d >= todayISO()), first: L[0] && L[0].t, last: L[L.length - 1].d, ex: PSYD.find(z => z.id === pth().sess).d, n2: cpGet('pp').d.length }; });
     ok(pp.n >= 8 && pp.n <= 30 && pp.all && /כמותית/.test(pp.first) && pp.last < pp.ex && pp.n2 === 2, `@${w} the preparation schedule is in the calendar (${pp.n} study sessions, two a week, all before the sitting)`);
-    await p.click('[data-psclear]'); await p.waitForTimeout(200);
+    await openPlan(p, 'psy'); await p.click('[data-psclear]'); await p.waitForTimeout(200);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-pp-')).length === 0), `@${w} the schedule can be removed`);
+    await p.evaluate(() => { const o = document.getElementById('ov'); if (o) closeOv(true); }); await roadPage(p);
     ok(await p.evaluate(() => { const h = document.getElementById('rvHead').innerText, g = document.getElementById('rvGoal').innerText; return h.includes(plan().X.d.n) && h.includes(plan().X.I.n) && /עוד \d+ צעדים|עוד צעד אחד|בוצעו/.test(g) && [...document.querySelectorAll('#rdStrip .rt-s')].length === plan().zones.length; }), `@${w} the header: the degree and the institution; the band of stages; one line says what is left`);
     await p.evaluate(() => cuOpenSheet({ d: todayISO(), kind: 'task' })); await p.waitForTimeout(300);
     ok(await p.evaluate(() => { const sh = document.querySelector('.sheet.cu-sheet'); return !!sh && ['cuT', 'cuD', 'cuN'].every(id => sh.contains(document.getElementById(id))) && !!sh.querySelector('fieldset.cu-kn'); }), `@${w} the add-to-calendar form sits inside the sheet (every field, the kinds in one fieldset)`);
@@ -53,10 +53,8 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => closeOv(true));
     /* phase 6: registration, scholarships, housing */
     await openPlan(p, 'rg');
-    const nd = await p.evaluate(() => document.querySelectorAll('[data-rgd]').length);
-    ok(nd >= 4, `@${w} the registration checklist is built from my profile (${nd} items)`);
-    await p.click('[data-rgd="id"]'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => pth().rg.docs.id === 1 && /1 מתוך/.test(document.getElementById('wzOv').innerText)), `@${w} ticking a document is saved and counted`);
+    const nd = await p.evaluate(() => ({ n: document.querySelectorAll('#wzOv .wz-i li').length, boxes: document.querySelectorAll('#wzOv [data-rgd],#wzOv .wz-c').length }));
+    ok(nd.n >= 4 && nd.boxes === 0, `@${w} the registration list is information built from my profile (${nd.n} items), with nothing to tick`);
     const close = await p.evaluate(() => isoD(new Date(today0().getTime() + 40 * 864e5)));
     await p.fill('#rgD', close); await p.click('#rgForm [type=submit]'); await p.waitForTimeout(300);
     ok(await p.evaluate(c => { const L = pth().dates.filter(d => d.id.startsWith('my-rg-')); return L.length === 4 && L.some(d => d.d === c && d.kind === 'event') && L.every(d => d.d >= todayISO()); }, close), `@${w} a closing date from the institution becomes four steps in the calendar`);
@@ -69,7 +67,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     await openPlan(p, 'dorm');
     await p.click('[data-drh="dorm"]'); await p.waitForTimeout(200);
-    ok(await p.evaluate(() => S.prof.house === 'dorm' && document.querySelectorAll('[data-drc]').length === 4), `@${w} choosing dorms saves it in the profile and shows what to ask`);
+    ok(await p.evaluate(() => S.prof.house === 'dorm' && document.querySelectorAll('#wzOv .wz-i li').length === 4 && !document.querySelector('[data-drc]')), `@${w} choosing dorms saves it in the profile and shows what to ask`);
     await p.click('[data-drh="rent"]'); await p.waitForTimeout(200); await p.click('[data-drbuild]'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-dr-')).length >= 1), `@${w} the flat search steps are in the calendar`);
     await openPlan(p, 'dorm'); /* building closes the sheet and shows the calendar; the plan is opened again to take its steps out */
@@ -77,7 +75,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(await p.evaluate(() => pth().dates.filter(d => d.id.startsWith('my-dr-')).length === 0), `@${w} and can be removed`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     await p.reload(); await p.waitForTimeout(700);
-    ok(await p.evaluate(() => { const P = pth(); return P.rg && P.rg.docs.id === 1 && Array.isArray(P.bp) && P.pp && P.pp.n >= 2; }), `@${w} the plan data survives a reload`);
+    ok(await p.evaluate(() => { const P = pth(); return Array.isArray(P.bp) && P.cp && P.cp.pp && P.cp.pp.d.length === 2; }), `@${w} the plan data (the days of my practice) survives a reload`);
     /* phase 7: the planning centre and four more plans */
     await p.evaluate(() => { const e = document.querySelector('[data-ktgt]'); if (e) e.click(); }); await p.waitForTimeout(900);
     await calPage(p);
@@ -135,9 +133,8 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.click('[data-focus]'); await p.waitForTimeout(150);
     /* small steps inside a step, the plain summary, and the off-ramp */
     await p.evaluate(() => { KP.mzFocus = 'bagCore'; KP.mzOpen = 'bagCore'; mzRefresh({}); }); await p.waitForTimeout(250);
-    const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-b').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
-    if (mt.n) { await p.click('#mzCard .mt-b'); await p.waitForTimeout(150); }
-    ok(mt.n >= 2 && (!mt.n || await p.evaluate(() => /1 מתוך/.test(document.querySelector('#mzCard .mt-h').textContent) && Object.keys(Object.values(pth().mt || {})[0] || {}).length === 1)), `@${w} a step is split into small steps that tick and are saved (${mt.h})`);
+    const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-l li').length, boxes: document.querySelectorAll('#mzCard .mt-b,#mzCard .wz-c').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
+    ok(mt.n >= 2 && mt.boxes === 0, `@${w} a step says how to do it in a few plain lines (${mt.n}), and there is nothing to tick`);
     ok(await p.evaluate(() => !document.getElementById('rvMore') && !document.getElementById('rvSum') && !document.getElementById('rvOff') && !document.querySelector('[data-offr],[data-jbach]') && document.querySelectorAll('#mzBot .mz-rowb').length === 2), `@${w} no "where am I", no "something changed?" and no milestones: only the two tools, grades and my details`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));

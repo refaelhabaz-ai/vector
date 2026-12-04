@@ -55,9 +55,11 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     const t0 = await title(p);
     await p.click('#mzCard [data-kmzdone]'); await p.waitForTimeout(500);
     const d = await p.evaluate(t => ({ now: (document.querySelector('#mzCard .mz-t') || {}).textContent, undo: !!document.querySelector('.mz-undo [data-kmzundo]'), open: !!document.getElementById('mzOpen'), md: Object.keys(pth().md || {}).length }), t0);
-    ok(d.now !== t0 && d.undo && !d.open && d.md >= 1, `"done" moves to the next mission (${(d.now || '').slice(0, 24)}) and shows an undo`);
-    await p.click('[data-kmzundo]'); await p.waitForTimeout(400);
-    ok(await title(p) === t0 && await p.evaluate(() => !document.querySelector('.mz-undo')), 'undo brings the mission back');
+    ok(d.now !== t0 && !d.undo && !d.open && d.md >= 1, `"done" moves to the next mission (${(d.now || '').slice(0, 24)}), quietly: no bar under the step`);
+    await p.evaluate(() => { const pl = plan(); const t = [...document.querySelectorAll('#rdPanel [data-jmn]')]; });
+    await p.evaluate(id => { jmSheet(id); }, await p.evaluate(() => Object.keys(pth().md)[0].replace(/^[^.]*\./, ''))); await p.waitForTimeout(300);
+    await p.evaluate(() => document.querySelector('.jm-sheet [data-kmzunmark]').click()); await p.waitForTimeout(400);
+    ok(await title(p) === t0 && await p.evaluate(() => !document.getElementById('ov')), 'a step marked by mistake is opened from its stage and one button takes the mark back');
     /* skip, the skipped list */
     const t1 = await title(p);
     await p.click('#mzCard [data-kmzskip]'); await p.waitForTimeout(400);
