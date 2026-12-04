@@ -39,10 +39,10 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     ok(!c.gone && c.skip.every(x => x === 'דלג/י' || x === 'סגירה'), '"not now", previous / next and "what else is possible" are gone; the only skip wording is "דלג/י" (a coach card is closed with "סגירה")');
     const mid = await title(p);
     /* the map and the bottom section */
-    const m = await p.evaluate(() => { const pl = plan(), s = [...document.querySelectorAll('.mz-s')]; return { n: s.length, z: pl.zones.length, cur: s.filter(x => x.getAttribute('aria-current') === 'step').length, st: s.map(x => x.className.replace('mz-s ', '').split(' ')[0]), v: !!document.querySelector('.mz-s.cur .mz-v'), words: /\d+%|מד המרחק|דלק|סגור|נעול/.test(document.getElementById('mzMap').innerText), ol: document.querySelector('.mz-stops').tagName, below: !!(document.getElementById('mzNow').compareDocumentPosition(document.getElementById('mzMap')) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
-    ok(m.n === m.z && m.cur === 1 && m.v && m.ol === 'OL', `the map shows all ${m.z} stages, one current stop with Vecti: ${m.st.join(',')}`);
-    const bt = await p.evaluate(() => ({ open: [...document.querySelectorAll('.mz-acc')].filter(x => x.open).length, rows: [...document.querySelectorAll('#mzBot > *')].map(x => (x.querySelector('summary') || x.querySelector('span') || x).textContent.trim().slice(0, 14)), bey: document.getElementById('kpBeyond') ? document.getElementById('kpBeyond').children.length : -1, below: innerWidth >= 1024 ? document.getElementById('mzBot').getBoundingClientRect().top >= document.getElementById('mzNow').getBoundingClientRect().bottom - 1 : document.getElementById('mzBot').getBoundingClientRect().top >= document.getElementById('mzMap').getBoundingClientRect().bottom - 1, skl: !!document.getElementById('mzSkL') && !document.getElementById('mzSkL').hidden }));
-    ok(bt.open === 0 && !bt.skl, `the extras are all closed on load: ${bt.rows.join(' | ')}`);
+    const m = await p.evaluate(() => { const pl = plan(), s = [...document.querySelectorAll('.rt-s')]; return { n: s.length, z: pl.zones.length, cur: s.filter(x => x.getAttribute('aria-current') === 'step').length, st: s.map(x => x.className.split(' ')[1]), ol: document.querySelector('.rt-l').tagName, noPct: !/\d+%/.test(document.getElementById('rdStrip').innerText), across: document.getElementById('rdStrip').getBoundingClientRect().width > innerWidth * 0.6 }; });
+    ok(m.n === m.z && m.cur === 1 && m.ol === 'OL' && m.noPct, `the band shows all ${m.z} stages, one of them current: ${m.st.join(',')}`);
+    if (w >= 1024) ok(m.across, 'on a wide screen the band runs across the page');
+    ok(await p.evaluate(() => [...document.querySelectorAll('.mz-acc')].filter(x => x.open).length === 0 && !(document.getElementById('mzSkL') && !document.getElementById('mzSkL').hidden)), 'the extras are all closed on load');
     /* open in place */
     await p.evaluate(() => { document.getElementById('mzCard').scrollIntoView({ block: 'center', behavior: 'instant' }); }); await p.waitForTimeout(150);
     await p.evaluate(() => { window.__card = document.getElementById('mzCard'); window.__y = scrollY; });
@@ -80,7 +80,7 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     ok(await title(p) === cur || true, 'the mission that was shown comes back after it');
     /* the old map tab */
     await p.evaluate(() => gotoTab('map')); await p.waitForTimeout(400);
-    ok(await p.evaluate(() => KP.tab === 'now' && !!document.getElementById('mzMap') && document.querySelectorAll('.mz-s').length === plan().zones.length), 'the old map tab leads to the main screen, whose map is the one map');
+    ok(await p.evaluate(() => KP.tab === 'now' && !!document.getElementById('rdStrip') && document.querySelectorAll('.rt-s').length === plan().zones.length), 'the old map tab leads to the main screen, whose band of stages is the one map');
     /* phase 4: "next steps" and "what I did" are gone; the calendar card is in their place */
     ok(await p.evaluate(() => !document.getElementById('mzAccNext') && !document.getElementById('mzAccDone') && !/הצעדים הבאים|מה כבר עשיתי/.test(document.getElementById('mzBot').innerText) && !!document.getElementById('rvHead')), 'the rows "next steps" and "what I already did" are removed (the slim top and the map take their place)');
     await p.reload(); await p.waitForTimeout(900); await p.evaluate(() => { KP.first = false; KP.view = 'road'; KP.tab = 'now'; render(); }); await p.waitForTimeout(400);
@@ -91,20 +91,18 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
   console.log('== the map: states, taps');
   {
     const p = await open(b, PROFILES['grade 10, Electrical Engineering at Afeka'], 390);
-    const r = await p.evaluate(() => { const pl = plan(); return { n: document.querySelectorAll('.mz-s').length, z: pl.zones.length, names: [...document.querySelectorAll('.mz-s b')].map(x => x.textContent.trim()), st: [...document.querySelectorAll('.mz-s')].map(x => x.className.split(' ')[1]) }; });
+    const r = await p.evaluate(() => { const pl = plan(); return { n: document.querySelectorAll('.rt-s').length, z: pl.zones.length, names: [...document.querySelectorAll('.rt-s b')].map(x => x.textContent.trim()), st: [...document.querySelectorAll('.rt-s')].map(x => x.className.split(' ')[1]) }; });
     ok(r.n === r.z && r.n >= 5 && r.st[0] === 'cur' && r.st.slice(1).every(x => x === 'next'), `a 10th grader sees the longer road: ${r.names.join(' > ')}`);
-    await p.evaluate(() => { const d = document.getElementById('rvTrail'); if (d) d.open = true; }); await p.waitForTimeout(100);
-    await p.evaluate(() => { document.getElementById('rvMapBox').open = true; }); await p.waitForTimeout(150);
-    await p.click('.mz-s.next .mz-sb'); await p.waitForTimeout(200);
-    ok(await p.evaluate(() => { const t = [...document.querySelectorAll('.mz-tip')].filter(x => !x.hidden); return t.length === 1 && t[0].textContent.length > 8; }), 'a tap on a future stop shows one short line about it');
-    await p.click('.mz-s.cur .mz-sb'); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => document.activeElement.id === 'mzH'), 'a tap on the current stop leads to the mission');
+    await p.click('.rt-s.next .rt-n'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => { const on = document.querySelectorAll('.rt-s.on'); return on.length === 1 && on[0].classList.contains('next') && document.querySelector('#rdPanel h2').textContent === on[0].querySelector('b').textContent && document.querySelectorAll('#rdPanel .rt-c').length >= 1; }), 'a tap on a future stage shows its steps in the panel');
+    await p.click('.rt-s.cur .rt-n'); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => document.querySelector('.rt-s.cur').classList.contains('on') && !!document.querySelector('#rdPanel .rt-c.cur')), 'a tap on the current stage brings back its steps, with the step I am on marked');
     /* finish a whole stage: a finished stop with a tick and its one line */
     await p.evaluate(() => { const pl = plan(), z = pl.zones[0]; z.tasks.forEach(t => { const P = pth(); P.md[t.id] = todayISO(); if (!t.nm) setMark(t.id, Date.now()); }); pthSave(); PLC = null; mzRefresh(); }); await p.waitForTimeout(300);
-    const f = await p.evaluate(() => ({ st: [...document.querySelectorAll('.mz-s')].map(x => x.className.split(' ')[1]), tick: !!document.querySelector('.mz-s.done svg') }));
+    const f = await p.evaluate(() => ({ st: [...document.querySelectorAll('.rt-s')].map(x => x.className.split(' ')[1]), tick: !!document.querySelector('.rt-s.done svg') }));
     ok(f.st[0] === 'done' && f.st[1] === 'cur' && f.tick, 'a finished stage becomes a finished stop with a tick, and the next stop is lit: ' + f.st.join(','));
-    await p.click('.mz-s.done .mz-sb'); await p.waitForTimeout(150);
-    ok(await p.evaluate(() => { const t = [...document.querySelectorAll('.mz-tip')].filter(x => !x.hidden); return t.length === 1 && /^סיימת/.test(t[0].textContent); }), 'a tap on a finished stop gives a one-line summary');
+    await p.click('.rt-s.done .rt-n'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.querySelector('.rt-s.done').classList.contains('on') && document.querySelectorAll('#rdPanel .rt-c').length <= 1 && /בוצע/.test(document.getElementById('rdPanel').innerText)), 'a tap on a finished stage shows what was done there');
     await p.cx.close();
   }
   console.log('== missions with numbers, "done" with empty fields, the grade lab');

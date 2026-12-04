@@ -30,9 +30,9 @@ async function open(b, w, pr) {
 }
 /* what the page shows right now */
 const state = p => p.evaluate(() => {
-  const pl = plan(), c = document.getElementById('mzCard'), pk = mzPick(pl, mtModel(pl)), cur = document.querySelector('.mz-s.cur .mz-sb');
+  const pl = plan(), c = document.getElementById('mzCard'), pk = mzPick(pl, mtModel(pl)), cur = document.querySelector('.rt-s.cur .rt-n');
   return { has: !!c, text: c ? c.innerText.replace(/\s+/g, ' ') : '', done: !!document.querySelector('#mzCard [data-kmzdone], #mzCard .dc-os'), /* a decision card has no "done": its options are the way on */ acts: c ? c.querySelectorAll('button,a[href]').length : 0, id: pk.t ? pk.t.id : '', z: pk.t ? pk.t.z : '', why: pk.why, calm: !!pk.calm, fin: !!pk.fin,
-    cur: pl.cur, stop: cur ? cur.getAttribute('data-kmzstop') : '', stage: KP.mzStage || '', left: pl.tasks.filter(t => !mzDoneT(t)).length };
+    cur: pl.cur, stop: cur ? cur.getAttribute('data-rdz') : '', stage: KP.mzStage || '', left: pl.tasks.filter(t => !mzDoneT(t)).length };
 });
 const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await b.count())) return false; await b.click(); await p.waitForTimeout(40); return true; };
 (async () => {
@@ -89,7 +89,7 @@ const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await 
     await p.click('#mzCard [data-kmzopen="wt:answer"]'); await p.waitForTimeout(150);
     ok(await p.locator('#mzCard [data-kans]').count() === 3, 'opened in place: three plain choices');
     await p.click(`#mzCard [data-kans="${out}"]`); await p.waitForTimeout(250);
-    const s1 = await p.evaluate(() => { const pl = plan(), pk = mzPick(pl, mtModel(pl)), st = document.querySelector('.mz-s.cur .mz-sb'), c = document.getElementById('mzCard'); return { cur: pl.cur, z: pk.t && pk.t.z, id: pk.t ? pk.t.id : '', why: pk.why, stop: st ? st.dataset.kmzstop : '', acts: c ? c.querySelectorAll('button,a[href]').length : 0, mission: !!document.querySelector('#mzCard [data-kmzdone]'), undo: !!document.querySelector('[data-kmzundo]'), ans: answered(pl), goVis: pl.tasks.filter(t => t.z === 'go').some(t => mzUpTasks(pl, '').includes(t)), chg: !!document.querySelector('#mzCard [data-kmzpick="wt:answer"],#mzCard [data-kans]'), accUp: mzUpTasks(pl, '').some(t => t.id === 'acc') }; });
+    const s1 = await p.evaluate(() => { const pl = plan(), pk = mzPick(pl, mtModel(pl)), st = document.querySelector('.rt-s.cur .rt-n'), c = document.getElementById('mzCard'); return { cur: pl.cur, z: pk.t && pk.t.z, id: pk.t ? pk.t.id : '', why: pk.why, stop: st ? st.dataset.rdz : '', acts: c ? c.querySelectorAll('button,a[href]').length : 0, mission: !!document.querySelector('#mzCard [data-kmzdone]'), undo: !!document.querySelector('[data-kmzundo]'), ans: answered(pl), goVis: pl.tasks.filter(t => t.z === 'go').some(t => mzUpTasks(pl, '').includes(t)), chg: !!document.querySelector('#mzCard [data-kmzpick="wt:answer"],#mzCard [data-kans]'), accUp: mzUpTasks(pl, '').some(t => t.id === 'acc') }; });
     if (out === 'yes') ok(s1.cur === 'go' && s1.z === 'go' && s1.stop === 'go' && s1.ans && s1.mission, `accepted: the first-day stage opens by itself (cur ${s1.cur}, mission ${s1.id}, map ${s1.stop})`);
     else ok(!s1.ans && s1.z !== 'go' && s1.acts >= 1 && (s1.mission || s1.chg), `${out === 'wl' ? 'waiting list' : 'not this time'}: missions or actions, the first-day stage stays hidden (${s1.id}, ${s1.why}, ${s1.acts} actions)`);
     if (out === 'no') ok(!s1.accUp, '"not this time": the acceptance step is not listed');
@@ -113,14 +113,14 @@ const press = async (p, sel) => { const b = p.locator(sel).first(); if (!(await 
     console.log('== finished: ' + name);
     const o = await open(b, 390, PROFILES[name]), p = o.p;
     await p.evaluate(() => { const P = pth(); plan().tasks.forEach(t => { P.md[mdk(t.id)] = todayISO(); setMark(t.id, Date.now()); }); pthSave(); PLC = null; KP.mzUndo = null; mzRefresh(); });
-    const f = await p.evaluate(() => { const c = document.getElementById('mzCard'), pk = mzPick(plan(), mtModel(plan())); return { fin: !!pk.fin, cls: c && c.classList.contains('fin'), go: !!c.querySelector('[data-go="degrees"].btn.primary'), back: !!c.querySelector('[data-khub]'), n: c.querySelectorAll('button,a[href]').length, txt: c.innerText.replace(/\s+/g, ' '), done: document.querySelectorAll('.mz-s.done').length === document.querySelectorAll('.mz-s').length }; });
+    const f = await p.evaluate(() => { const c = document.getElementById('mzCard'), pk = mzPick(plan(), mtModel(plan())); return { fin: !!pk.fin, cls: c && c.classList.contains('fin'), go: !!c.querySelector('[data-go="degrees"].btn.primary'), back: !!c.querySelector('[data-khub]'), n: c.querySelectorAll('button,a[href]').length, txt: c.innerText.replace(/\s+/g, ' '), done: document.querySelectorAll('.rt-s.done').length === document.querySelectorAll('.rt-s').length }; });
     ok(f.fin && f.cls && f.go && f.back && f.n === 2 && f.done && !/מחכים|ברשימת המתנה|לא התקבלתי/.test(f.txt), 'the finished card: two actions, all stops done, no waiting copy');
     await o.cx.close();
   }
   /* the reproduced case: 11th grade, social work: after g11 and g12 the next mission is from the service stage and the map agrees */
   console.log('== regression: g11, social work, Hebrew University');
   let { cx, p } = await open(b, 390, PROFILES['g11 (social work, Hebrew University)']);
-  const R = await p.evaluate(() => { let n = 0; const seq = []; while (n++ < 80) { const pl = plan(), pk = mzPick(pl, mtModel(pl)); if (!pk.t || pk.t.z !== pl.cur && !pk.t.mw) break; if (pk.t.z !== 'g11' && pk.t.z !== 'g12') break; seq.push(pk.t.z); mzComplete(pk.t.id); } const pl = plan(), pk = mzPick(pl, mtModel(pl)); return { seq: [...new Set(seq)].join(','), cur: pl.cur, z: pk.t && pk.t.z, stop: (document.querySelector('.mz-s.cur .mz-sb') || {}).dataset && document.querySelector('.mz-s.cur .mz-sb').dataset.kmzstop, zones: pl.zones.map(z => z.id + ':' + z.tasks.filter(t => !mzDoneT(t)).length + '/' + z.tasks.length).join(' '), card: document.getElementById('mzCard').innerText.replace(/\s+/g, ' ').slice(0, 80) }; });
+  const R = await p.evaluate(() => { let n = 0; const seq = []; while (n++ < 80) { const pl = plan(), pk = mzPick(pl, mtModel(pl)); if (!pk.t || pk.t.z !== pl.cur && !pk.t.mw) break; if (pk.t.z !== 'g11' && pk.t.z !== 'g12') break; seq.push(pk.t.z); mzComplete(pk.t.id); } const pl = plan(), pk = mzPick(pl, mtModel(pl)); return { seq: [...new Set(seq)].join(','), cur: pl.cur, z: pk.t && pk.t.z, stop: (document.querySelector('.rt-s.cur .rt-n') || {}).dataset && document.querySelector('.rt-s.cur .rt-n').dataset.rdz, zones: pl.zones.map(z => z.id + ':' + z.tasks.filter(t => !mzDoneT(t)).length + '/' + z.tasks.length).join(' '), card: document.getElementById('mzCard').innerText.replace(/\s+/g, ' ').slice(0, 80) }; });
   console.log('   ' + JSON.stringify(R));
   ok(R.seq.indexOf('g11') >= 0 && R.cur === 'svc' && R.z === 'svc' && R.stop === 'svc', 'after finishing g11 and g12 the next mission is from svc and the current stop of the map is svc');
   ok(!DEAD.test(R.card), 'the card is not the old dead end');

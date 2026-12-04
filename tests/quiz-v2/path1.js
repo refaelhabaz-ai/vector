@@ -21,7 +21,7 @@ const PROFILES = {
     await p.goto(URL); await p.waitForTimeout(600);
     await p.evaluate(() => { document.body.insertAdjacentHTML('beforeend', '<button id="tpadd" data-padd="d20" style="position:fixed;top:0;left:0">x</button>'); document.getElementById('tpadd').click(); }); await p.waitForTimeout(1200);
     await p.evaluate(() => { const e = document.querySelector('[data-ppick]'); if (e) e.click(); }); await p.waitForTimeout(1500);
-    const road = await p.evaluate(() => { const pl = plan(), z = [...document.querySelectorAll('.mz-s b')].map(x => x.textContent.trim()), st = [...document.querySelectorAll('.mz-s')].map(x => x.className.split(' ')[1]);
+    const road = await p.evaluate(() => { const pl = plan(), z = [...document.querySelectorAll('.rt-s b')].map(x => x.textContent.trim()), st = [...document.querySelectorAll('.rt-s')].map(x => x.className.split(' ')[1]);
       return { n: pl.zones.length, vis: z, st, nstg: [...document.querySelectorAll('.nstg')].map(x => x.textContent.replace(/\s+/g, ' ').trim()).join('|'), pct: /\d+% מהדרך/.test(document.body.innerText), title: (document.querySelector('#mzCard .mz-t') || {}).textContent || '', cur: pl.cur }; });
     ok(road.vis.length === road.n && road.st.filter(x => x === 'cur').length === 1, `the map shows every stage of the road (${road.n}): ${road.vis.join(' > ')}`);
     ok(/שלב 1\/\d/.test(road.nstg) && road.title.length > 3 && !road.pct, `"stage 1 of ${road.n}" in the nav, the mission in the card, no percent anywhere: ${road.nstg} / ${road.title}`);
@@ -32,7 +32,7 @@ const PROFILES = {
     await p.evaluate(() => { setMark('answer', false); render(); }); await p.waitForTimeout(300);
     /* the old map tab leads to the one map on the main screen */
     await p.evaluate(() => gotoTab('map')); await p.waitForTimeout(600);
-    const map = await p.evaluate(() => ({ tab: KP.tab, n: document.querySelectorAll('.mz-s').length, dup: document.querySelectorAll('.vx-feats,#kpWhy,.vx-notes').length, pct: /\d+% מהדרך/.test(document.body.innerText) }));
+    const map = await p.evaluate(() => ({ tab: KP.tab, n: document.querySelectorAll('.rt-s').length, dup: document.querySelectorAll('.vx-feats,#kpWhy,.vx-notes').length, pct: /\d+% מהדרך/.test(document.body.innerText) }));
     ok(map.tab === 'now' && map.n === road.n && map.dup === 0 && !map.pct, 'the map tab leads to the main screen, whose map is the only map (nothing repeated)');
     /* the goal card */
     await p.evaluate(() => { KP.view = 'hub'; render(); }); await p.waitForTimeout(800);
