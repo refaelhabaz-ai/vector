@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-VCylCvXffpGxiN51sakeA9jcP4cXLuI+KfljaJEA4X8=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4jX2Ei3Y+atO3BHgsIRnpB2ggDreFnsGFiC9zX9Erl4=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -6737,6 +6737,12 @@ html[data-qs] .jr-d{background:#fff;border-color:#767B96;color:#3B4670}
 html[data-qs] .jr-o li.done::before,html[data-qs] .jr-o li.cur::before{background:#1F2544}
 html[data-qs] .jr-o li.done .jr-d{background:#1F2544;border-color:#1F2544;color:#fff}
 html[data-qs] .jr-o li.cur .jr-d{background:#fff;border-color:#1F2544;color:#1F2544;box-shadow:0 0 0 4px #DCE3F7}
+/* v3.1: what the profile already says, on the first screen */
+.qi-k{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;max-width:560px}
+.qi-kh{display:block;font-size:var(--fs-2);color:var(--ink);margin-bottom:8px}
+.qi-kc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.qi-kc li{padding:4px 10px;border-radius:99px;background:#F1F4FA;color:var(--ink);font-size:var(--fs-1,14px)}
+.qi-kn{margin:4px 0 0;color:var(--vq-ink-2,#3B4670);font-size:var(--fs-1,14px)}
 </style>
 <button type="button" class="skip" id="skipLnk">דלג לתוכן הראשי</button>
 <header class="hdr vn" id="hdr">
@@ -12204,8 +12210,10 @@ VQR.scores=st=>{
     const o=C.occ[id],pt=VQR.parts(st,o,P,F),hits=VQR.redHits(st,o);
     const red=Math.min(E.penalty.redCap,hits.reduce((s,h)=>s+(h.strong?E.penalty.redStrong:E.penalty.redWeak),0));
     const yrs=st.set.years!=null&&o.years>st.set.years+1?E.penalty.years:0,bonus=st.bonus[id]||0;
+    /* the profile says that no route to it is open to me now (a degree I do not meet the conditions of, and no practical route): a small step down, never out of the list */
+    const rch=((st.env&&st.env.profile&&st.env.profile.reach)||{})[id]===0?0.05:0;
     const S0=E.weights.W*pt.W+E.weights.F*pt.F+E.weights.V*pt.V+bonus;
-    out.push({id,S:S0-red-yrs,S0,W:pt.W,F:pt.F,V:pt.V,hits,red,yrs,bonus,w:o.w,w2:o.w2})}
+    out.push({id,S:S0-red-yrs-rch,rch,S0,W:pt.W,F:pt.F,V:pt.V,hits,red,yrs,bonus,w:o.w,w2:o.w2})}
   out.sort((a,b)=>b.S-a.S);
   out.forEach((x,i)=>{x.rank=i+1;x.top=(i+1)/out.length});
   return out;
@@ -12311,7 +12319,17 @@ function vqDegScores(S){
    The state is only the list of answers (saved at once in dir2); everything else is computed from it by the engine. */
 const VQU={mode:'intro',cur:null,sel:[],lock:0,pre:'',preDone:'',day:{pick:'',never:''},region:'',t0:0,tq:0,why:false,answers:[],more:0,done:0,sid:'',st:0,loaded:false};
 const vqT=t=>VQX.text(t,sex()); /* every text goes through the gender form */
-const vqEnv=()=>({profile:{math:(S.prof||{}).mathQ?undefined:(S.prof||{}).math,reg:(S.prof||{}).reg,subj:safe(()=>bagRows().filter(r=>r.u>=3&&r.g>0).map(r=>({k:r.k,u:r.u,g:r.g})),[])}}); /* a math value that came from this questionnaire is not "already in the profile" (the answer is in the list) */
+/* which occupations have no open route for me now (from the profile and the grades the site already checks): 0 = none open, 1 = at least one. Computed once per profile, only with a complete profile */
+let VQ_REACH={key:'',map:{}};
+function vqReachMap(){
+  if(!safe(()=>profileOK(),false))return {};
+  const key=JSON.stringify([S.prof,S.sc]);if(VQ_REACH.key===key)return VQ_REACH.map;
+  const m={};
+  safe(()=>{for(const id in OC){const rt=vqRoutes(id,{},S.prof);
+    if(rt.practical.length||rt.degrees.some(x=>x.adm&&x.adm.s==='yes'))m[id]=1;
+    else if(rt.degrees.length&&rt.degrees.every(x=>x.adm&&x.adm.s==='no'))m[id]=0}});
+  VQ_REACH={key,map:m};return m}
+const vqEnv=()=>({profile:{math:(S.prof||{}).mathQ?undefined:(S.prof||{}).math,reg:(S.prof||{}).reg,stage:(S.prof||{}).stage,reach:vqReachMap(),subj:safe(()=>bagRows().filter(r=>r.u>=3&&r.g>0).map(r=>({k:r.k,u:r.u,g:r.g})),[])}}); /* a math value that came from this questionnaire is not "already in the profile" (the answer is in the list) */
 const vqSt=()=>{const st=VQE.replay(VQU.answers,vqEnv());st.more=VQU.more||0;return st};
 function vqLoad(){
   if(VQU.loaded)return;VQU.loaded=true;
@@ -12342,6 +12360,14 @@ function vqLeft(st,nx){
   return Math.max(1,E.coreBudget+3-n)+P+2;
 }
 /* the words of a question that depend on where I am: {core}, {world}, {occ1}, {occ2} */
+/* the line under a question: the practical ones say what the profile already knows, so that it is clear why they are (not) asked */
+function vqHint(q){
+  const p=S.prof||{};
+  if(q.id==='P1'&&p.reg&&REGN[p.reg])return 'אזור המגורים שלך בפרופיל: '+REGN[p.reg]+'. אפשר לשנות אותו שם.';
+  if(q.id==='P2'){
+    if(p.stage==='g10'||p.stage==='g11')return 'עוד יש זמן. זו הערכה ראשונה, ואפשר לענות שוב בהמשך.';
+    if(NO_CERT(p.bag))return 'גם בלי בגרות מלאה יש דרכי כניסה. בתוצאות נסמן מה אפשר להתחיל ממנו.'}
+  return q.hint||''}
 function vqQText(q,nx,st){
   let t=q.q;
   if(q.id==='HB'){t=t.replace('{core}',(VQW[nx.w]||{}).core||'')}
@@ -12412,6 +12438,20 @@ function vqDemoCard(){
   return `<div class="qd-card" aria-hidden="true"><div class="qd-pg"><i></i></div><p class="qd-q">${esc(vqT(q.q))}</p>
     <ul class="qd-os">${o.map((x,i)=>`<li class="qd-o qd-o${i}"><span>${esc(vqT(x.t))}</span><b></b></li>`).join('')}</ul></div>`}
 const vqDeco=g=>`<div class="qd qd-${g}" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;
+/* what the profile already says: shown on the first screen, so that it is clear what is not asked again and what the results are matched to */
+function vqKnown(){
+  const p=S.prof||{},L=[],lab=(arr,k)=>((arr.find(x=>x[0]===k))||[])[1];
+  const st=lab(STAGES,p.stage);if(st)L.push(st);
+  if(p.reg&&REGN[p.reg])L.push(REGN[p.reg]);
+  const bq=((PROF_Q.find(q=>q.k==='bag')||{}).o||[]),bg=PF_SCHOOL(p.stage)?null:lab(bq,p.bag);if(bg)L.push(bg);
+  const rows=safe(()=>bagRows(),[]);if(rows.length)L.push(rows.length+' מקצועות בגרות עם ציון');
+  if(p.math&&!p.mathQ)L.push('מתמטיקה '+p.math+' יח"ל');
+  const ps={has:'יש ציון פסיכומטרי',plan:'פסיכומטרי: בתכנון',no:'בלי פסיכומטרי'}[p.psy];if(ps)L.push(ps);
+  let nudge='';
+  if(!p.stage)nudge=`<button type="button" class="linkbtn" data-prof="">למלא פרופיל (דקה אחת)</button> והתוצאות יותאמו לאזור, לציונים ולתנאי הקבלה שלך.`;
+  else if(!rows.length&&p.bag!=='none')nudge=`<button type="button" class="linkbtn" data-go="calc">להוסיף ציוני בגרות</button> ונדייק את נקודת הפתיחה לפי המקצועות שהצלחת בהם.`;
+  if(!L.length&&!nudge)return '';
+  return `<div class="qi-k" role="note"><b class="qi-kh">מה שכבר ידוע עליך</b>${L.length?`<ul class="qi-kc">${L.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="qi-kn">את זה לא נשאל שוב, ובתוצאות נסמן מה קרוב אליך ומה אפשר להתקבל אליו. <button type="button" class="linkbtn" data-prof="">לעדכן בפרופיל</button></p>`:''}${nudge?`<p class="qi-kn">${nudge}</p>`:''}</div>`}
 function vqIntro(){
   vqLoad();const n=VQU.answers.length,part=n>0&&!VQU.done,rec=VQU.done&&Date.now()-VQU.done>30*864e5;
   const cta=part?`<button class="btn xl vq-cta qi-go" data-vqresume>להמשיך מאיפה שעצרתי</button><button class="btn xl qi-alt" data-vqstart>להתחיל מחדש</button>`
@@ -12420,6 +12460,7 @@ function vqIntro(){
   return `<section class="qi">${vqDeco('intro')}<div class="wrap qi-w">
     <div class="qi-t">${BACK}<h1 class="qi-h" id="vqH">${vqT('בוא/י נמצא את הכיוון שלך')}</h1><p class="qi-l">כ-5 דקות, והכיוון אצלך.</p>
       <div class="qi-cta">${cta}</div>
+      ${vqKnown()}
       ${!VQU.done&&!n&&((store.get('dir',null)||{}).done)?`<p class="qi-q vq-new" role="note"><b>יש שאלון חדש וקצר.</b> ${vqT('ענית פעם על השאלון הארוך. החדש לוקח כ-5 דקות, מנחש ומדייק, ואפשר לענות עליו שוב.')}</p>`:''}
       ${rec?`<p class="qi-q">עברו יותר מ-30 יום מאז שענית. תחומי עניין משתנים, ושווה לענות שוב.</p>`:''}
       <p class="qi-q">התשובות נשמרות אוטומטית. זה כלי לחקירה, לא מבחן פסיכולוגי.</p></div>
@@ -12465,7 +12506,7 @@ function vqQuestion(){
   return `<section class="dirq">${vqDeco(vqGroup())}<div class="wrap">${vqBar(st,nx)}<div class="vq-stage"><div class="vq-card in" role="group" aria-labelledby="vqH" data-fmt="${q.fmt}">
     <div class="vq-qband"><span class="dq-sec">${esc(q.title)}</span>
     <h2 class="vq-t" id="vqH">${esc(vqQText(q,nx,st))}</h2>
-    ${q.hint?`<p class="dq-h">${esc(vqT(q.hint))}</p>`:''}</div>
+    ${vqHint(q)?`<p class="dq-h">${esc(vqT(vqHint(q)))}</p>`:''}</div>
     <div class="vq-opts ${q.fmt}" ${q.fmt==='chips'?'':'role="'+(multi?'group':'radiogroup')+'"'} aria-label="${esc(q.title)}">${opts}</div>
     ${reg}
     ${(multi||q.fmt==='chips')?`<button class="btn xl vq-cta vq-go" data-vqnext${can?'':' disabled'}>המשך</button>`:''}

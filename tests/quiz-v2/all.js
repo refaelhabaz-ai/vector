@@ -38,7 +38,8 @@ const T=[
   ['forum: my activity area (page)','forum.js',120],
   ['photos: every page has a photo that exists, is small and is credited (page)','photos.js',60],
   ['perf: scrolling stays on the browser\'s fast path (page)','perf.js',90],
-  ['questionnaire design: the colour journey, start screen, three days, arrival (page)','qdesign.js',240],
+  ['questionnaire design: one calm design: start screen, questions, three days, the way to the results (page)','qdesign.js',240],
+  ['questionnaire and the profile: the start from the subjects, the soft step down, what the first screen knows, hints, no repeated questions (engine + page)','profile.js',150],
   ['day screen: the card is the control, answer data unchanged, back, old saved rejection (page)','day.js',150],
   ['questionnaire contrast: WCAG AA over every screen, the colour journey, accents and states; one primary button (page)','contrast.js',420],
 ];
