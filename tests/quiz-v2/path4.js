@@ -109,8 +109,8 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.evaluate(() => document.querySelector('#rdPanel [data-jmbey]').click()); await p.waitForTimeout(400);
     ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && /הרחבת אופקים/.test(sh.innerText) && !!sh.querySelector('#kpBeyond [data-ktf]'); }), `@${w} enrichment is a card in the panel and opens its programs`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
-    await p.evaluate(() => document.querySelector('#rdPanel [data-jmn]').click()); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return !!sh && sh.innerText.length > 60 && !!sh.querySelector('[data-stfocus],.jm-ch.ok'); }), `@${w} a step of the panel opens a sheet that explains it`);
+    await p.evaluate(() => { const d = document.querySelector('#rdPanel [data-jmn]'); if (d) d.click(); else document.querySelector('#rdPanel [data-kmzpick]').click(); }); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => { const sh = document.querySelector('.jm-sheet'); return sh ? sh.innerText.length > 60 && !!sh.querySelector('[data-stfocus],.jm-ch.ok') : !!document.getElementById('mzOpen') && (document.querySelector('#mzCard .mz-t') || {}).textContent.length > 3; }), `@${w} a step of the panel shows its explanation`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     const nBefore = await p.evaluate(() => document.querySelectorAll('#rdPanel .rt-g > li .rt-c:not(.rt-more):not(.rt-bey)').length);
     await p.evaluate(() => document.querySelector('#rdPanel .rt-more').click()); await p.waitForTimeout(250);

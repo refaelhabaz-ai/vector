@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OY9gcGlJgQpmtuNWq2iKirysX6h7id5vxKQHqKy7fZ0=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5EzkFbBVajbLSL5wsluzN+Ohl1xXN+oFSmSPk8MF4Bw=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -6789,6 +6789,8 @@ html[data-qs] .jr-o li.cur .jr-d{background:#fff;border-color:#1F2544;color:#1F2
 .bp-h5{margin:12px 0 4px;font-weight:700;color:var(--ink)}.bp-un{margin:4px 0;color:var(--muted);min-height:1.4em}.bp-er{grid-template-columns:1fr 84px 96px}
 .ce-ser{list-style:none}.ce-ser>details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px}.ce-ser summary{cursor:pointer;list-style:none;display:flex}.ce-ser summary::-webkit-details-marker{display:none}.ce-sb{display:grid;gap:2px}.ce-sb b{color:var(--ink)}.ce-sb small{color:var(--muted)}.ce-ser .ce-l{margin-top:10px}
 .gd-pr{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gd-pr li{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.gd-pr b{color:var(--ink)}.gd-pr span{color:var(--ink2,#3B4670);line-height:1.55}.gd-src{margin:8px 0 0;color:var(--muted)}
+@media(min-width:1000px){.rd-grid .rt-p{position:sticky;top:96px;align-self:start}}
+.rt-c small{display:block}
 </style>
 <button type="button" class="skip" id="skipLnk">דלג לתוכן הראשי</button>
 <header class="hdr vn" id="hdr">
@@ -15167,8 +15169,8 @@ function guideHTML(pl,t){
   const it=x=>`<li><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.f?factChip(x.f):''}${x.a?(/^data-link=/.test(x.a[0])?`<a class="linkbtn" href="${esc(x.a[0].slice(11,-1))}" target="_blank" rel="noopener noreferrer">${esc(x.a[1])}</a>`:`<button type="button" class="linkbtn" ${x.a[0]}>${esc(x.a[1])}</button>`):''}</li>`;
   const nx=gdNext(pl,t);
   return `<div class="gd">${g.why?`<p class="gd-why">${esc(g.why)}</p>`:''}
-    ${g.steps.length?`<h3>מה עושים, לפי הסדר</h3><ol class="gd-st">${g.steps.map(it).join('')}</ol>`:''}
     ${g.mine.length?`<h3>במצב שלי</h3><ul class="gd-mine">${g.mine.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${g.steps.length?`<h3>מה עושים, לפי הסדר</h3><ol class="gd-st">${g.steps.map(it).join('')}</ol>`:''}
     ${(g.lists||[]).map(l=>`${l.fold?`<details class="gd-more"><summary>${esc(l.h)}</summary>`:`<h3>${esc(l.h)}</h3>`}<ul class="gd-pr">${l.rows.map(r=>`<li><b>${esc(r.t)}</b><span>${esc(r.d)}</span></li>`).join('')||'<li><span>אין כרגע תוכנית מתאימה בנתונים שלנו.</span></li>'}</ul>${l.fold?'</details>':''}`).join('')}
     ${g.watch.length?`<details class="gd-more"><summary>על מה כדאי לשים לב</summary><ul>${g.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
     ${g.src?`<p class="gd-src">המקור: <a href="${esc(g.src.u)}" target="_blank" rel="noopener noreferrer">${esc(g.src.l)}<span class="sr"> (נפתח בלשונית חדשה)</span></a></p>`:''}
@@ -15770,21 +15772,19 @@ function rdPanelHTML(pl){
   const S0=mzStops(pl),x=rdSel(pl,S0),z=x.z,all=z.tasks.filter(t=>!mzOff(t)),M=safe(()=>mtModel(pl),null),cur=(safe(()=>mzPick(pl,M),{})||{}).t,curId=cur?cur.id:'',hs=/^g1[012]$/.test(pl.X.stg);
   const open=all.filter(t=>!mzDoneT(t)),done=all.filter(mzDoneT),full=(KP.rdx||[]).includes(z.id),K=x.st==='cur'?4:3;
   const ord=[...open.filter(t=>t.id===curId),...open.filter(t=>t.id!==curId)],show=full?[...ord,...done]:ord.slice(0,K),hid=full?0:ord.length-show.length;
-  /* every step is open, with its guide, and can be closed; the step that is the mission now is open on the right, so its row is only a pointer to it */
-  const card=t=>{const d=mzDoneT(t),c=t.id===curId&&x.st==='cur',late=t.due&&!d&&!t.approx;
-    const head=`<span class="rt-ci" aria-hidden="true">${d?ki('check'):ki(t.ic||z.ic||'flag')}</span><span class="rt-ct"><b>${esc(t.t)}</b><small>${c?'עכשיו':d?'בוצע':late?esc(dueN(t)):t.dc?'החלטה':''}</small></span>`;
-    if(c||d)return `<li><button type="button" class="rt-c${d?' done':' cur'}${t.dc?' dc':''}" data-jmn="${esc(t.id)}">${head}</button></li>`;
-    const op=!(KP.rtc||new Set()).has(t.id);
-    return `<li><details class="rt-x" data-rtx="${esc(t.id)}"${op?' open':''}><summary class="rt-c${t.dc?' dc':''}">${head}<span class="rt-tg" aria-hidden="true">${ki('chevd')}</span></summary><div class="rt-body">${op?safe(()=>rvStepDetail(pl,t),''):''}</div></details></li>`};
+  /* the list of the stage is an outline, not a second copy of the steps: one line per step (its name, and a few words on what it is). The step I am on is open in the big card; a tap on another one makes it the big card.
+     So there is one place where a step is read, and one place where the steps are chosen. */
+  const card=t=>{const d=mzDoneT(t),c=t.id===curId&&x.st==='cur',late=t.due&&!d&&!t.approx,sub=c?'עכשיו, פתוח בכרטיס':d?'בוצע':late?dueN(t):t.dc?'החלטה':(t.s?mzFirst(t.s,52):'');
+    const head=`<span class="rt-ci" aria-hidden="true">${d?ki('check'):ki(t.ic||z.ic||'flag')}</span><span class="rt-ct"><b>${esc(t.t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>`;
+    if(c)return `<li><button type="button" class="rt-c cur${t.dc?' dc':''}" data-kmzfocus="${esc(t.id)}" aria-current="step">${head}</button></li>`;
+    return `<li><button type="button" class="rt-c${d?' done':''}${t.dc?' dc':''}" ${d?`data-jmn="${esc(t.id)}"`:`data-kmzpick="${esc(t.id)}"`}>${head}</button></li>`};
   const more=full?`<li class="rt-mi"><button type="button" class="rt-c rt-more" data-rdx="${esc(z.id)}" aria-expanded="true"><span class="rt-ct"><b>להציג פחות</b></span></button></li>`
     :hid>0||done.length?`<li class="rt-mi"><button type="button" class="rt-c rt-more" data-rdx="${esc(z.id)}" aria-expanded="false"><span class="rt-ci" aria-hidden="true">${ki('more')}</span><span class="rt-ct"><b>${hid>0?`עוד ${hid} ${hid===1?'צעד':'צעדים'}`:`${done.length} ${done.length===1?'צעד שבוצע':'צעדים שבוצעו'}`}</b><small>${hid>0&&done.length?`${done.length} בוצעו`:'לחיצה להצגה'}</small></span></button></li>`:'';
   const bey=hs&&x.st==='cur'?`<li><button type="button" class="rt-c rt-bey" data-jmbey><span class="rt-ci" aria-hidden="true">${ki('star')}</span><span class="rt-ct"><b>הרחבת אופקים</b><small>אופציונלי</small></span></button></li>`:'';
   return `<section class="rt-p" id="rdPanel" aria-labelledby="rtH" style="--zc:${zDark(z.id)}"><div class="rt-ph"><div><h2 id="rtH">${esc(z.t)}</h2><p>${esc((ZN[z.id]||{}).s||'')}</p></div><button type="button" class="linkbtn" data-jmz="${esc(z.id)}">על השלב</button></div>
     <ul class="rt-g">${show.map(card).join('')}${more}${bey}</ul></section>`}
-document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details.rt-x'))return;const id=d.dataset.rtx,pl=safe(plan,null);if(!id)return;KP.rtc=KP.rtc||new Set();
-  if(d.open){KP.rtc.delete(id);const b=d.querySelector('.rt-body');if(b&&!b.innerHTML.trim()&&pl){const t=pl.tasks.find(x=>x.id===id);if(t)b.innerHTML=safe(()=>rvStepDetail(pl,t),'')}}else KP.rtc.add(id)},true);
 function rdRefresh(pl){const a=$('#rdStrip'),b=$('#rdPanel');if(a)a.outerHTML=rdStripHTML(pl);if(b)b.outerHTML=rdPanelHTML(pl)}
-document.addEventListener('click',e=>{
+document.addEventListener('click',e=>{const f=e.target.closest&&e.target.closest('[data-kmzfocus]');if(f){jump('mzNow');return}
   const b=e.target.closest&&e.target.closest('[data-rdz],[data-rdx]');if(!b)return;const pl=safe(plan,null);if(!pl)return;
   if(b.dataset.rdz!==undefined)KP.rdz=b.dataset.rdz;else{const L=new Set(KP.rdx||[]),id=b.dataset.rdx;L.has(id)?L.delete(id):L.add(id);KP.rdx=[...L]}
   rdRefresh(pl);refocus(b.dataset.rdz!==undefined?'[data-rdz="'+b.dataset.rdz+'"]':'[data-rdx="'+b.dataset.rdx+'"]')});
@@ -15945,7 +15945,7 @@ document.addEventListener('click',e=>{
   if(d.kmzundo!==undefined){mzUndo();return}
   if(d.kmzun!==undefined){if(P){Object.keys(P.qs).filter(k=>k.startsWith('mz:')).forEach(k=>delete P.qs[k]);pthSave();PLC=null;mzRefresh({focus:true})}return}
   if(d.kmzsk!==undefined){KP.mzSkOpen=!KP.mzSkOpen;const l=$('#mzSkL');a.setAttribute('aria-expanded',KP.mzSkOpen);if(l){l.hidden=!KP.mzSkOpen;if(KP.mzSkOpen){const f=l.querySelector('button');if(f)f.focus()}}return}
-  if(d.kmzpick!==undefined){KP.mzFocus=d.kmzpick;KP.mzOpen=d.kmzpick;KP.mzSkOpen=false;mzRefresh({focus:true});return}
+  if(d.kmzpick!==undefined){KP.mzFocus=d.kmzpick;KP.mzOpen=d.kmzpick;if(KP.mzClosed)KP.mzClosed.delete(d.kmzpick);KP.mzSkOpen=false;mzRefresh({focus:true});if(innerWidth<1000)jump('mzNow');return}
   if(d.kmzstop!==undefined){
     const li=a.closest('.mz-s'),tip=li&&li.querySelector('.mz-tip'),z=(plan()||{zones:[]}).zones.find(z=>z.id===d.kmzstop);if(!li||!z)return;
     if(a.dataset.st==='cur'){const n=$('#mzNow');if(n)n.scrollIntoView({block:'start',behavior:RM()?'instant':'smooth'});const h=$('#mzH');if(h)h.focus({preventScroll:true});return}
