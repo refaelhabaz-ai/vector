@@ -39,6 +39,7 @@ const T=[
   ['photos: every page has a photo that exists, is small and is credited (page)','photos.js',60],
   ['perf: scrolling stays on the browser\'s fast path (page)','perf.js',90],
   ['questionnaire design: one calm design: start screen, questions, three days, the way to the results (page)','qdesign.js',240],
+  ['guides: every step explains itself in my situation, with my numbers, and finishing one says what the next is for (page)','guide.js',240],
   ['the advisor of the road: my grades and scores against the target, the ways to get closer compared, per stage (page)','advisor.js',180],
   ['questionnaire and the profile: the start from the subjects, the soft step down, what the first screen knows, hints, no repeated questions (engine + page)','profile.js',150],
   ['day screen: the card is the control, answer data unchanged, back, old saved rejection (page)','day.js',150],

@@ -9,6 +9,7 @@ node tests/quiz-v2/gx.js         # the double forms ("אוהב/ת"): every form,
 node tests/quiz-v2/site.js       # degrees and routes (needs the page)
 node tests/quiz-v2/ui.js         # the screens: the personas answered through the page at 1280 and 360, keyboard, back, "3 more"; takes about 2 minutes
 node tests/quiz-v2/ui.js --shots DIR   # the same, and a screenshot of the main screens in DIR
+node tests/quiz-v2/guide.js     # the guides of the steps: every step in my situation, with my numbers, finishing a step says what is next
 node tests/quiz-v2/advisor.js   # the advisor of the road: my grades and scores against the target, the ways to get closer compared, per stage (fictitious people)
 node tests/quiz-v2/profile.js    # the questionnaire and the profile: the start from the subjects, the soft step down, what the first screen knows, the hints
 ```
