@@ -46,8 +46,8 @@ const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'n
     /* open in place */
     await p.evaluate(() => { document.getElementById('mzCard').scrollIntoView({ block: 'center', behavior: 'instant' }); }); await p.waitForTimeout(150);
     await p.evaluate(() => { window.__card = document.getElementById('mzCard'); window.__y = scrollY; });
-    ok(await p.evaluate(() => !!document.getElementById('mzOpen') && document.querySelector('#mzCard .mz-act-top .btn.primary') && document.querySelector('#mzCard [data-kmzdone]') && /סיימתי/.test(document.querySelector('#mzCard .mz-act-top').innerText)), 'the step is open by default: its explanation and, on top, "done" as the main button');
-    await p.click('#mzCard .mz-act-top [data-kmzopen]'); await p.waitForTimeout(400);
+    ok(await p.evaluate(() => !!document.getElementById('mzOpen') && document.querySelector('#mzCard .mz-act-end .btn.primary') && document.querySelector('#mzCard [data-kmzdone]') && /סיימתי/.test(document.querySelector('#mzCard .mz-act-end').innerText)), 'the step is open by default: its explanation and, on top, "done" as the main button');
+    await p.click('#mzCard .mz-act-end [data-kmzopen]'); await p.waitForTimeout(400);
     const o = await p.evaluate(() => ({ same: window.__card === document.getElementById('mzCard') && document.body.contains(window.__card), y: Math.abs(scrollY - window.__y), closed: !document.getElementById('mzOpen'), btn: (document.querySelector('#mzCard .btn.primary[data-kmzopen]') || {}).getAttribute && document.querySelector('#mzCard .btn.primary[data-kmzopen]').getAttribute('aria-expanded') }));
     ok(o.same && o.closed && o.btn === 'false', 'it can be closed in place (same element), and the one button below opens it again');
     await p.click('#mzCard .btn.primary[data-kmzopen]'); await p.waitForTimeout(300);
