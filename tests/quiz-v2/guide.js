@@ -46,7 +46,7 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     /* the sheet and the open card show the guide */
     const id = own.find(x => x.id === 'know') ? 'know' : own[0].id;
     await p.evaluate(id => jmSheet(id), id); await p.waitForTimeout(300);
-    const SH = await p.evaluate(() => { const s = document.querySelector('.jm-sheet'); return { gd: !!s.querySelector('.gd'), steps: s.querySelectorAll('.gd-st li').length, mine: !!s.querySelector('.gd-mine'), done: /איך אדע שסיימתי/.test(s.innerText), sw: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    const SH = await p.evaluate(() => { const s = document.querySelector('.jm-sheet'); return { gd: !!s.querySelector('.gd'), steps: s.querySelectorAll('.gd-st li').length, mine: !!s.querySelector('.gd-mine'), done: /איך אדע שסיימתי/.test(s.textContent), sw: document.documentElement.scrollWidth <= innerWidth + 1 }; });
     ok(SH.gd && SH.steps >= 2 && SH.done, 'the step sheet is a guide: ' + SH.steps + ' actions, "how do I know I am done"');
     await p.evaluate(() => closeOv(true));
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
