@@ -20,11 +20,12 @@ const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.wa
     ok(g.nodes === g.z && g.cur === 1, `@${w} the band has a node for every stage (${g.nodes}), one of them is where I am`);
     ok(!g.old && !g.more, `@${w} there is one map: the band (no second, long map), and no folded "more"`);
     ok(w < 1024 ? g.under && g.col <= innerW(w) : g.side && g.col >= 1100 && g.stripW >= 1100, `@${w} the layout uses the width: ${w < 1024 ? 'one column on a phone' : 'the step beside the steps, the band across ' + g.stripW + 'px'}`);
-    const nx = await p.evaluate(() => ({ n: document.querySelectorAll('#rdPanel .rt-c[data-jmn]').length, cur: document.querySelectorAll('#rdPanel .rt-c.cur').length }));
+    const nx = await p.evaluate(() => ({ n: document.querySelectorAll('#rdPanel .rt-c[data-jmn],#rdPanel .rt-c[data-kmzpick],#rdPanel .rt-c[data-kmzfocus]').length, cur: document.querySelectorAll('#rdPanel .rt-c.cur').length }));
     ok(nx.n >= 1 && nx.n <= 5 && nx.cur === 1, `@${w} the panel shows the nearest steps of my stage (${nx.n}), the one I am on is marked`);
-    await p.evaluate(() => document.querySelector('#rdPanel .rt-c[data-jmn]').click()); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => !!document.querySelector('.jm-sheet') && document.querySelector('.jm-sheet h2').textContent.length > 3), `@${w} a step of the panel opens its explanation`);
-    await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
+    const pk = await p.evaluate(() => { const r = document.querySelector('#rdPanel [data-kmzpick]'); return { id: r.dataset.kmzpick, title: r.querySelector('b').textContent }; });
+    await p.evaluate(() => document.querySelector('#rdPanel [data-kmzpick]').click()); await p.waitForTimeout(400);
+    ok(await p.evaluate(t => (document.querySelector('#mzCard .mz-t') || {}).textContent === t && !!document.getElementById('mzOpen') && document.querySelector('#rdPanel .rt-c.cur b').textContent === t, pk.title), `@${w} a step of the list becomes the step in the card, open, and is marked in the list (one place to read a step)`);
+    ok(await p.evaluate(() => document.querySelectorAll('#rdPanel .rt-body, #rdPanel details').length === 0 && document.querySelectorAll('#mzOpen').length === 1), `@${w} the list is only an outline: a step is never shown twice`);
     await p.evaluate(() => document.querySelector('#rdPanel [data-jmz]').click()); await p.waitForTimeout(300);
     ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} "about the stage" explains the stage`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
