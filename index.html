@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5EzkFbBVajbLSL5wsluzN+Ohl1xXN+oFSmSPk8MF4Bw=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-LUEc/M4lX1Hl7yFJXgVq3maQ7vFvkf6UaRbhCbZH7Cs=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -14455,7 +14455,7 @@ function stepsHTML(pl){
       <div class="rd-top"><div class="rd-hd"><div id="rvHead">${safe(()=>rvHeadHTML(pl),'')}</div><div id="rvGoal">${safe(()=>rvGoalHTML(pl),'')}</div></div><div class="rd-tools" id="rvTools">${rvToolsHTML()}</div></div>
       ${safe(()=>rdStripHTML(pl),'')}
       <div class="rd-grid">
-        <div class="jw-now">${mzNowHTML(pl)}${safe(()=>advStripHTML(pl),'')}${extra?`<div class="vx-notes">${extra}</div>`:''}
+        <div class="jw-now">${mzNowHTML(pl)}${extra?`<div class="vx-notes">${extra}</div>`:''}
           ${kind==='score'?coachScoreHTML():kind==='lost'?coachLostHTML():''}</div>
         ${safe(()=>rdPanelHTML(pl),'')}
       </div>
@@ -14797,7 +14797,7 @@ function needsHTML(pl,t){
     else{rows.push(`הסף ל${X.d.n} ${bIn(X.I.n)}: ${r2(V.thr)} ב${V.scale}`,`הסכם שלי: ${r2(V.score)}${V.ok===true?', מעל הסף':''}`);
       if(V.ok===true&&V.gapP!=null&&isFinite(V.gapP)&&V.gapP<0)rows.push(`יש מרווח של ${-V.gapP} נקודות בפסיכומטרי`)}}
   else if(st.h)rows.push(st.h+(st.s?`. ${st.s}`:''));
-  return rows.length?`<div class="br-n"><h3>איפה אני מול היעד</h3><ul>${rows.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><button type="button" class="linkbtn" data-advopen>השוואת דרכים להתקרב ליעד</button></p></div>`:''}
+  return rows.length?`<div class="br-n"><h3>איפה אני מול היעד</h3><ul>${rows.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
 /* for a bagrut improvement: the subjects that give the most back, from the same calculation */
 function bpAdviceHTML(pl){
   const A=safe(()=>bpAdvice(pl.X),[]);if(!A.length)return '';
@@ -14947,15 +14947,6 @@ function advSheetHTML(pl){
   return `<div class="adv-sh"><h2>איפה אני מול היעד</h2><p class="adv-lead ${ADV_KIND[M.kind]||''}">${esc(M.head)}</p>${sn}${cert}${facts}${miss}${req}${lv}${src}${advWhereHTML(M)}${rec}${note}
     <p class="adv-m"><b>לבדוק מול המוסד:</b> ${[pl.X.q.th&&pl.X.q.th.calc&&httpUrl(pl.X.q.th.calc)?`<a href="${esc(httpUrl(pl.X.q.th.calc))}" target="_blank" rel="noopener noreferrer">המחשבון הרשמי</a>`:'',pl.X.q.th&&pl.X.q.th.src&&httpUrl(pl.X.q.th.src)?`<a href="${esc(httpUrl(pl.X.q.th.src))}" target="_blank" rel="noopener noreferrer">דף הקבלה</a>`:''].filter(Boolean).join(' · ')||'באתר המוסד'}. הנוסחה והסף כאן הם של המחזור האחרון שפורסם. אם המוסד אומר משהו אחר, מה שהוא אומר קובע.</p>
     <p class="fine">החישוב לפי הציונים שהזנתי ולפי הנוסחאות והספים שפורסמו (${esc(I)} ומוסדות אחרים). הספים משתנים משנה לשנה, וזה לא הבטחה לקבלה. "שינוי קטן, בינוני או גדול" אומר רק כמה גדול המספר שצריך להשתנות.</p></div>`}
-/* the band on the road: one sentence about where I stand, and the way in to the comparison */
-function advStripHTML(pl){
-  if(!pl||!pl.X||!pl.X.d||/^go$/.test(pl.cur))return '';
-  const M=safe(()=>advModel(pl),null);if(!M||!M.head)return '';
-  const ways=[...new Set([...M.req.length?['תנאי סף במקצועות']:[],...M.levers.map(l=>l.t)])],more=M.levers.length||M.where.length||M.miss.length||M.rec.length||M.req.length||M.note||M.src;
-  const first=M.miss[0];
-  return `<section class="adv ${ADV_KIND[M.kind]||''}" id="advStrip" aria-label="איפה אני מול היעד"><div class="adv-tx"><b class="adv-k">איפה אני מול היעד</b><p class="adv-h">${esc(M.head)}</p>${ways.length?`<small class="adv-w2">דרכים: ${ways.map(esc).join(' · ')}${M.where.some(x=>x.k==='yes')?' · מוסד אחר':''}</small>`:''}</div>
-    ${more?`<button type="button" class="btn soft adv-b" data-advopen>${first&&!M.levers.length&&!M.where.length?'מה חסר':'השוואת דרכים'}</button>`:''}</section>`}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-advopen]');if(!b)return;const pl=safe(plan,null);if(!pl)return;openOv(advSheetHTML(pl),'jm-sheet adv-sheet')});
 /* ================= phase 27: a guide for every step =================
    A step is not one line and a tick. Opened, it is a short guide in my own situation: why it matters for me (with my numbers), what to do in order (dates, fees and links from the site's own
    facts), what applies to me and what does not, what people get wrong, and how I know I am done and what comes after. Everything that is a number or a rule comes from the site's facts (FACTS: the
@@ -15025,12 +15016,12 @@ const GUIDE={
       watch:['דרישה ברמת מקצוע לא נסגרת בשיפור הפסיכומטרי.',`תעודת בגרות מלאה דורשת ${gdF('bagrut.cert.rules')}.`],facts:['bagrut.cert.rules'],done:'כל דרישת רמה של התוכנית מתקיימת, או שיש לי דרך ומועד לסגור אותה.'}},
   thr:(X,pl,A)=>{const mine=[];if(A){A.levers.forEach(l=>mine.push(l.list&&l.list[0]?`${l.t}: הכי משתלם ${l.list[0].txt} (${l.list[0].gainTxt||'הפסיכומטרי שצריך יורד ב-'+l.list[0].gain})`:`${l.t}: ${l.n||''}${l.size?` (שינוי ${l.size})`:''}`));
       const y=A.where.filter(x=>x.k==='yes').slice(0,3).map(x=>x.n);if(y.length)mine.push(`אותו תואר, ואפשר להתקבל לפי הציונים שלי: ${y.join(', ')}.`)}
-    return {why:A&&A.head||'המטרה: להגיע לסף הקבלה של התואר והמוסד.',steps:[{t:'לפתוח את השוואת הדרכים',d:'שם רואים את כל הדרכים להתקרב לסף, עם מספרים ומועדים.',a:['data-advopen','השוואת דרכים']},
-        {t:'לבחור דרך אחת או שילוב',d:'פסיכומטרי, בגרויות או מוסד אחר. כל בחירה נכנסת ליומן כתוכנית.'},{t:'לבדוק שוב אחרי כל שיפור',d:'כשמגיע ציון חדש מעדכנים אותו, והחישוב מתעדכן.'}],mine,
+    return {why:A&&A.head||'המטרה: להגיע לסף הקבלה של התואר והמוסד.',steps:[{t:'לקרוא את הדרכים להתקרב לסף',d:'הן מפורטות מתחת, עם מספרים ומועדים.'},
+        {t:'לבחור דרך אחת או שילוב',d:'פסיכומטרי, בגרויות או מוסד אחר. כל בחירה נכנסת ליומן כתוכנית.'},{t:'לבדוק שוב אחרי כל שיפור',d:'כשמגיע ציון חדש מעדכנים אותו, והחישוב מתעדכן.'}],mine,lists:[...(A&&A.levers&&A.levers.length?[{h:'דרכים להתקרב',rows:A.levers.map(l=>({t:l.t,d:[l.n,l.list?l.list.map(m=>`${m.txt} (${m.gainTxt||'הפסיכומטרי שצריך יורד ב-'+m.gain})`).join(' · '):'',l.when?'מתי: '+l.when:''].filter(Boolean).join('. ')}))}]:[]),...(A&&A.where&&A.where.length?[{h:'אותו תואר במוסדות אחרים',rows:A.where.map(x=>({t:x.n,d:x.k==='yes'?'עומד בסף שפורסם':x.k==='open'?'אין סף בציונים':x.k==='need'?`צריך פסיכומטרי ${x.needP}`:x.k==='needB'?`צריך ממוצע ${advN(x.needB)}`:x.gp?`חסרות ${x.gp} נקודות בפסיכומטרי`:x.gs?`חסרות ${advN(x.gs)} נקודות בסכם`:'עוד חסר'}))}]:[])],
       watch:['החישוב לפי הציונים שהזנתי ולפי הספים שפורסמו, ואינו הבטחה לקבלה.'],done:'עברתי את הסף לפי החישוב, או שיש לי תוכנית ברורה ועם מועדים לסגור את הפער.'}},
   planB:(X,pl,A)=>{const ys=A?A.where.filter(x=>x.k==='yes'||x.k==='open').slice(0,3):[];
     return {why:'תוכנית גיבוי מורידה לחץ. היא לא סימן שאני מוותר על המטרה: היא דרך להישאר בתנועה אם הסף יזוז או שהמקום ימלא.',
-      steps:[{t:'לבחור תואר או מוסד אחד לגיבוי',d:ys.length?`לפי הציונים שלי אפשר להתקבל ל: ${ys.map(x=>x.n).join(', ')}.`:'בהשוואת הדרכים רואים אילו מוסדות מתאימים למספרים שלי.',a:['data-advopen','השוואת דרכים']},
+      steps:[{t:'לבחור תואר או מוסד אחד לגיבוי',d:ys.length?`לפי הציונים שלי אפשר להתקבל ל: ${ys.map(x=>x.n).join(', ')}.`:'בהשוואת הדרכים רואים אילו מוסדות מתאימים למספרים שלי.'},
         {t:'לבדוק את מועד ההרשמה שלו',d:'לא בהכרח אותו מועד כמו של התוכנית הראשית.'},{t:'להוסיף אותו כיעד',d:'כך אפשר לראות את שתי התוכניות זו לצד זו.'}],
       mine:ys.map(x=>`${x.n}: ${x.k==='open'?'ההרשמה פתוחה לכולם':'אפשר להתקבל לפי הציונים'}`),watch:['גיבוי טוב דומה למטרה בתוכן, ולא רק קל יותר להתקבל אליו.'],done:'יש לי לפחות גיבוי אחד שבדקתי את הסף ואת מועד ההרשמה שלו.'}},
   atuda:(X)=>{const P=gdMy(X).P,mine=[];
@@ -15153,7 +15144,7 @@ const GUIDE={
     mine:[gdF('mod.prep')?`מימון מכינה: ${gdF('mod.prep')}.`:'',gdF('deposit')?`פיקדון אישי: ${gdF('deposit')}.`:'',gdF('rights.reserve')?`למי שבמילואים: ${gdF('rights.reserve')}.`:''].filter(Boolean),
     watch:['הסכומים והתנאים משתנים, ולכן בודקים באתר הרשמי לפני החלטה.'],facts:['discharged.funding'],done:'רשמתי מה מגיע לי ומתי להגיש.'}),
   answer:(X)=>({why:'אחרי ההגשה מחכים לתשובה. כל תשובה פותחת החלטה, ולכן כדאי לדעת מראש מה עושים בכל אחת.',
-    steps:[{t:'אם התקבלתי: לקרוא את מכתב הקבלה עד הסוף',d:'במכתב יש תאריך אישור, תשלום ראשון ושלבים להמשך. מפספסים כאן הכי הרבה.'},{t:'אם ברשימת המתנה: להמשיך במקביל',d:'לא מחכים בשקט. בודקים את תוכנית הגיבוי ושומרים אותה פתוחה.'},{t:'אם לא התקבלתי: לבדוק מה אפשר',d:'ערעור או הרשמה מאוחרת, תוכנית גיבוי, או שיפור ציון ובחינה חוזרת. בהשוואת הדרכים רואים מה חסר.',a:['data-advopen','השוואת דרכים']}],
+    steps:[{t:'אם התקבלתי: לקרוא את מכתב הקבלה עד הסוף',d:'במכתב יש תאריך אישור, תשלום ראשון ושלבים להמשך. מפספסים כאן הכי הרבה.'},{t:'אם ברשימת המתנה: להמשיך במקביל',d:'לא מחכים בשקט. בודקים את תוכנית הגיבוי ושומרים אותה פתוחה.'},{t:'אם לא התקבלתי: לבדוק מה אפשר',d:'ערעור או הרשמה מאוחרת, תוכנית גיבוי, או שיפור ציון ובחינה חוזרת. בהשוואת הדרכים רואים מה חסר.'}],
     mine:[],watch:['לא התקבלתי הפעם אינו פסק דין על הכיוון. הוא מידע על הסף של השנה.'],done:'התשובה נקלטה אצלי, וקבעתי מה הצעד הבא.'})
 };
 /* a guide that every step without its own text gets from what the site already says about the step */
@@ -15200,9 +15191,9 @@ function mzCardHTML(pl,t,pk,M,open){
     :`<button type="button" class="btn primary" data-kmzopen="${esc(t.id)}" aria-expanded="false" aria-controls="mzOpen">${esc(KP.away>=7&&!coachCalm(pth())?'5 דקות: '+mzBtn(t):coachCalm(pth())?'בקטן: '+mzBtn(t):mzBtn(t))}</button>`;
   const zi=t.ic||(ZN[t.z]||{}).ic||'target';
   /* an open step (the normal state) has its actions on top, so they are in sight; a closed one has its one button below */
-  const topAct=open?`<div class="mz-act mz-act-top">${num?`<button type="submit" form="mzNum" class="btn primary">שמירה</button>`:`<button type="button" class="btn primary" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button>`}<span class="mz-two">${num?`<button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button>`:''}<button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button><button type="button" class="mz-sec" data-kmzopen="${esc(t.id)}" aria-expanded="true" aria-controls="mzOpen"><span>סגירה</span></button></span></div>`:'';
-  return `<div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki(zi)}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">${esc(t.t)}</h2>${why?`<p class="mz-why">${why}</p>`:''}${(L=>L.length&&!open&&!t.wt?`<p class="mz-mt">${L.length} צעדים קטנים</p>`:'')(mtItems(t))}${open&&!t.wt&&!t.dc&&(coachCalm(pth())||KP.away>=7)?`<p class="mz-mt mz-small">${KP.away>=7&&!coachCalm(pth())?'5 דקות':'בקטן'}: ${esc(mzBtn(t))}</p>`:''}</div></div>${topAct}${inner}
-    ${open?'':`<div class="mz-act">${main}<span class="mz-two"><button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button><button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button></span></div>`}`}
+  const topAct=open?`<div class="mz-act mz-act-end">${num?`<button type="submit" form="mzNum" class="btn primary">שמירה</button>`:`<button type="button" class="btn primary" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button>`}<span class="mz-two">${num?`<button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button>`:''}<button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button><button type="button" class="mz-sec" data-kmzopen="${esc(t.id)}" aria-expanded="true" aria-controls="mzOpen"><span>סגירה</span></button></span></div>`:'';
+  return `<div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki(zi)}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">${esc(t.t)}</h2>${why?`<p class="mz-why">${why}</p>`:''}${(L=>L.length&&!open&&!t.wt?`<p class="mz-mt">${L.length} צעדים קטנים</p>`:'')(mtItems(t))}${open&&!t.wt&&!t.dc&&(coachCalm(pth())||KP.away>=7)?`<p class="mz-mt mz-small">${KP.away>=7&&!coachCalm(pth())?'5 דקות':'בקטן'}: ${esc(mzBtn(t))}</p>`:''}</div></div>${open?'':''}${inner}
+    ${open?topAct:`<div class="mz-act">${main}<span class="mz-two"><button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button><button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button></span></div>`}`}
 function mzChipHTML(sk){
   if(!sk.length)return '';
   const open=!!KP.mzSkOpen;

@@ -86,7 +86,7 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     const T = await p.evaluate(() => { const pl = plan(), g = id => { const t = pl.tasks.find(x => x.id === id); return t ? guideHTML(pl, t).replace(/<[^>]*>/g, ' ') : ''; }; return { psy: g('psyRe') || g('prep') || g('psy'), bag: g('bagImp'), thr: g('thr'), know: g('know') }; });
     ok(/640/.test(T.psy) && /דצמבר|אפריל/.test(T.psy) && /ההרשמה עד/.test(T.psy), 'the psychometric guide has my score and the sittings with their deadlines');
     ok(/הסכם עולה ב-/.test(T.bag) && /20\d\d/.test(T.bag), 'the bagrut guide has the subjects that give the most and the next sittings');
-    ok(/חסרות/.test(T.thr) && /השוואת דרכים/.test(T.thr), 'the threshold guide says how much is missing and opens the comparison');
+    ok(/חסרות/.test(T.thr) && /דרכים להתקרב/.test(T.thr), 'the threshold guide says how much is missing and lists the ways to get closer');
     ok(/91/.test(T.know) && /בטכניון/.test(T.know), 'the "what is required" guide has the threshold of my institution');
     await cx.close();
   }
