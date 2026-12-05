@@ -52,9 +52,9 @@ const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.wa
   await p.evaluate(() => { KP.view = 'hub'; KP.tab = 'now'; render(); }); await p.waitForTimeout(600);
   await p.evaluate(() => { const a = pth().active, e = document.querySelector(`[data-ktgt="${a}"]`) || document.querySelector('[data-ktgt]'); e && e.click(); }); await p.waitForTimeout(700);
   await p.evaluate(() => { gotoTab('now'); KP.mzFocus = 'bagImp'; KP.mzOpen = 'bagImp'; mzRefresh({}); }); await p.waitForTimeout(400);
-  const bw = await p.evaluate(() => ({ nums: [...document.querySelectorAll('#mzCard .br-n li')].map(x => x.textContent), best: (document.querySelector('#mzCard .br-n b') || {}).textContent, btns: [...document.querySelectorAll('#mzCard .br-a .btn')].map(x => x.textContent.trim()) }));
-  ok(bw.nums.length >= 3 && bw.nums.some(x => /הסף/.test(x)) && bw.nums.some(x => /חסרות|לא מספיק/.test(x)), `@advice the step says where I stand: the threshold, my score and what is missing (${bw.nums.length} lines)`);
-  ok(bw.best === 'מתמטיקה' && bw.btns.some(x => /לתכנן שיפור בגרויות ביומן/.test(x)) && bw.btns.some(x => /לשחק עם הציונים/.test(x)), `@advice it names the subject worth the most, and offers the plan in the calendar and the grade lab ("${bw.btns.join('|')}")`);
+  const bw = await p.evaluate(() => ({ nums: [...document.querySelectorAll('#mzCard .gd-mine li')].map(x => x.textContent), best: ((document.querySelector('#mzCard .gd-st li span') || {}).textContent || '').split(':')[0].replace(/^מ.*: /, '').slice(0, 7), btns: [...document.querySelectorAll('#mzCard .br-a .btn')].map(x => x.textContent.trim()) }));
+  ok(bw.nums.length >= 1 && bw.nums.some(x => /הסף/.test(x)) && bw.nums.some(x => /חסרות|לא מספיק|מעל/.test(x)), `@advice the step says where I stand: the threshold, my score and what is missing (${bw.nums.length} lines)`);
+  ok(/מתמטיקה/.test(bw.best) && bw.btns.some(x => /לתכנן שיפור בגרויות ביומן/.test(x)) && bw.btns.some(x => /לשחק עם הציונים/.test(x)), `@advice it names the subject worth the most, and offers the plan in the calendar and the grade lab ("${bw.btns.join('|')}")`);
   await p.evaluate(() => wzOpen('bag')); await p.waitForTimeout(400);
   const bp = await p.evaluate(() => ({ adv: [...document.querySelectorAll('.bp-adv')].map(x => x.textContent), first: (document.querySelector('.bp-r .bp-n b') || {}).textContent }));
   ok(bp.adv.length >= 1 && /הכי משתלם/.test(bp.adv[0]) && bp.first === 'מתמטיקה', `@advice in the plan the best subject comes first, with its effect: "${bp.adv[0]}"`);

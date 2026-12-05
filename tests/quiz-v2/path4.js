@@ -20,6 +20,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     ok(cp.words < 260, `@${w} the calendar page is short (${cp.words} words)`);
     await openPlan(p, 'bag');
     ok(await p.evaluate(() => document.querySelectorAll('[data-bpt]').length >= 5), `@${w} the plan lists the subjects I entered (with units and grade)`);
+    await p.evaluate(() => { const d = document.querySelector('.bp-more'); if (d) d.open = true; }); await p.waitForTimeout(100);
     await p.click('[data-bpt="math"]'); await p.waitForTimeout(200);
     const t1 = await p.evaluate(() => ({ bp: JSON.stringify(pth().bp), n: document.querySelectorAll('.bp-m').length, fx: !!document.querySelector('.bp-fx') }));
     ok(/"k":"math","to":90/.test(t1.bp) && t1.n >= 1 && t1.fx, `@${w} choosing a subject sets a first target (8 points up, on a multiple of five), offers the real sittings, and shows the effect on the average`);
@@ -133,7 +134,7 @@ const openPlan = async (p, k) => { if (!(await p.evaluate(() => !!document.query
     await p.click('[data-focus]'); await p.waitForTimeout(150);
     /* small steps inside a step, the plain summary, and the off-ramp */
     await p.evaluate(() => { KP.mzFocus = 'bagCore'; KP.mzOpen = 'bagCore'; mzRefresh({}); }); await p.waitForTimeout(250);
-    const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-l li').length, boxes: document.querySelectorAll('#mzCard .mt-b,#mzCard .wz-c').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
+    const mt = await p.evaluate(() => ({ n: document.querySelectorAll('#mzCard .mt-l li, #mzCard .gd-st li').length, boxes: document.querySelectorAll('#mzCard .mt-b,#mzCard .wz-c').length, h: (document.querySelector('#mzCard .mt-h') || {}).textContent }));
     ok(mt.n >= 2 && mt.boxes === 0, `@${w} a step says how to do it in a few plain lines (${mt.n}), and there is nothing to tick`);
     ok(await p.evaluate(() => !document.getElementById('rvMore') && !document.getElementById('rvSum') && !document.getElementById('rvOff') && !document.querySelector('[data-offr],[data-jbach]') && document.querySelectorAll('#mzBot .mz-rowb').length === 2), `@${w} no "where am I", no "something changed?" and no milestones: only the two tools, grades and my details`);
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `@${w} no sideways scroll`);
