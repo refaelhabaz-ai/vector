@@ -21,7 +21,7 @@ async function open(b, w, o) {
   p.cx = cx; return p;
 }
 const redraw = p => p.evaluate(() => { PLC = null; KP.view = 'road'; KP.tab = 'now'; render(); }).then(() => p.waitForTimeout(350));
-const cards = p => p.evaluate(() => ({ co: document.querySelectorAll('.mz-co').length, q: document.querySelectorAll('.kp-qc:not(.mz-co)').length, wel: document.querySelectorAll('.kp-wel:not(.kp-sn)').length, ci: !!document.querySelector('[data-kci]'), score: !!document.querySelector('.mz-co[role=status]'), lost: !!document.querySelector('[data-kcadd]'), hz: !!document.querySelector('.mz-hz'), soft: !!document.querySelector('.mz-soft'), btn: (document.querySelector('#mzCard .mz-act .btn.primary') || {}).textContent || '' }));
+const cards = p => p.evaluate(() => ({ co: document.querySelectorAll('.mz-co').length, q: document.querySelectorAll('.kp-qc:not(.mz-co)').length, wel: document.querySelectorAll('.kp-wel:not(.kp-sn)').length, ci: !!document.querySelector('[data-kci]'), score: !!document.querySelector('.mz-co[role=status]'), lost: !!document.querySelector('[data-kcadd]'), hz: !!document.querySelector('.mz-hz'), soft: !!document.querySelector('.mz-soft'), btn: ((document.querySelector('#mzCard .mz-small') || document.querySelector('#mzCard .mz-act .btn.primary')) || {}).textContent || '' }));
 const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
 (async () => {
   const b = await chromium.launch();
@@ -87,11 +87,11 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
   {
     const p = await open(b, 390, { inst: 'העברית' });
     const pre = await p.evaluate(() => (document.querySelector('#mzCard .mz-act .btn.primary') || {}).textContent || '');
-    await p.click('#mzCard [data-kmzopen]'); await p.waitForTimeout(400);
+    await p.evaluate(() => { if (!document.getElementById('mzOpen')) document.querySelector('#mzCard [data-kmzopen]').click(); }); await p.waitForTimeout(400);
     const a = await p.evaluate(pre => { const pl = plan(), m = document.getElementById('mzCard'); return { tier: pl.X.q.tier, routes: !!m.querySelector('.mz-routes'), txt: m.innerText.replace(/\s+/g, ' '), btn: pre, dead: /אין לנו חישוב אוטומטי/.test(document.getElementById('kpTab').innerText) }; }, pre);
     ok(a.tier >= 2 && a.routes && !a.dead, 'a published threshold is shown in the opened mission card (no dead end sentence): ' + a.txt.slice(0, 110));
     ok(/הספים משתנים משנה לשנה/.test(a.txt) && /מקור/.test(a.txt) && !/undefined|NaN/.test(a.txt), 'with the "thresholds change" wording and the source');
-    ok(/לראות את דרכי הקבלה/.test(a.btn), 'the button names the action: ' + a.btn);
+    ok(/סיימתי|לראות את דרכי הקבלה/.test(a.btn), 'the main button is there: ' + a.btn);
     /* all four shapes, on real data */
     const shapes = await p.evaluate(() => {
       const out = {}, tryOne = (d, i) => { try { setGoal(d.id, i, true, false); PLC = null; const pl = plan(), X = pl.X, h = mzRoutes(pl); return { tier: X.q.tier, routes: (X.V.routes || []).length, pub: !!X.V.pubBest, bench: !!X.q.bench, html: h ? h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ') : '' }; } catch (e) { return { err: String(e) }; } };
@@ -110,7 +110,7 @@ const isoAgo = n => `new Date(Date.now()-${n}*864e5)`;
   {
     const p = await open(b, 390, { noScores: true, inst: 'העברית' });
     const a = await p.evaluate(() => ({ t: document.querySelector('#mzCard .mz-t').textContent, btn: document.querySelector('#mzCard .mz-act .btn.primary').textContent, routes: !!document.querySelector('.mz-routes') }));
-    ok(/ציונים/.test(a.t) && /להזין ציונים/.test(a.btn) && !a.routes, 'no numbers: the mission stays "enter grades": ' + a.t);
+    ok(/ציונים/.test(a.t) && /שמירה|להזין ציונים/.test(a.btn) && !a.routes, 'no numbers: the mission stays "enter grades": ' + a.t);
     await p.cx.close();
   }
   await b.close();

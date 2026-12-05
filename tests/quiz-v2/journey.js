@@ -19,7 +19,7 @@ let fails=0;const ok=(c,m)=>{if(!c)fails++;console.log((c?'  ok   ':'  FAIL ')+m
   await p.click('[data-vqstart]');await p.waitForTimeout(400);
   ok(await p.evaluate(()=>VQU.mode)==='prof','starting the questionnaire without a profile opens the profile step');
   let Q=await pQ(p);
-  ok(Q.n===1&&/איפה אני עכשיו/.test(Q.q)&&Q.opts===6&&!Q.unk&&!Q.back&&/ראשונה/.test(Q.prog),'one question at a time, the first is "where I am now": no "I don\'t know" (the road needs it), no back yet: '+Q.q+' / '+Q.prog);
+  ok(Q.n===1&&/איפה אני עכשיו/.test(Q.q)&&Q.opts===7&&!Q.unk&&!Q.back&&/ראשונה/.test(Q.prog),'one question at a time, the first is "where I am now": no "I don\'t know" (the road needs it), no back yet: '+Q.q+' / '+Q.prog);
   ok(await p.evaluate(()=>document.querySelectorAll('.jr-f,.jr-c').length)===0,'the old stacked layout is gone');
   await pAns(p,'g10');Q=await pQ(p);
   ok(Q.n===1&&/גר/.test(Q.q)&&Q.unk&&Q.back&&/שאלה 2 מתוך 4/.test(Q.prog),'grade 10: four questions in all (no certificate, no average): '+Q.prog);
