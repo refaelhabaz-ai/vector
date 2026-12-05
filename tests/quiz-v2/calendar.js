@@ -86,6 +86,20 @@ const setDate = (p, sel, n) => p.evaluate(([sel, n]) => { const i = document.que
     ok(p.errs.length === 0, `@${w} no page errors ${p.errs.join(' ; ')}`);
     await cx.close();
   }
+  /* a long practice plan is one line in the list, and a plan counted back from a near date keeps all its steps */
+  {
+    const { cx, p } = await open(b, 1280, 1, false, false);
+    await p.evaluate(() => { const e = document.querySelector('[data-ktgt]'); e && e.click(); }); await p.waitForTimeout(800);
+    await calPage(p);
+    await p.evaluate(() => { closeOv(true); wzOpen('rg'); }); await p.waitForTimeout(400);
+    await setDate(p, '#rgD', 5); await p.click('#rgForm button[type=submit]'); await p.waitForTimeout(700);
+    const R1 = await p.evaluate(() => ({ n: pth().dates.filter(x => x.id.startsWith('my-rg-')).length, msg: document.getElementById('toast').innerText, ds: pth().dates.filter(x => x.id.startsWith('my-rg-') && x.kind !== 'event').every(x => x.d >= todayISO()) }));
+    ok(R1.n === 4 && R1.ds && /הוזזו לימים הקרובים/.test(R1.msg), 'a plan counted back from a date that is five days away keeps all four steps, moves the ones that fell before today, and says so: ' + R1.msg);
+    await p.evaluate(() => { closeOv(true); const P = pth(), d = new Date(); d.setDate(d.getDate() + 30); for (let i = 0; i < 24; i++) { const x = new Date(d); x.setDate(x.getDate() + i * 2); P.dates.push({ id: 'my-pp-t' + i, t: 'הכנה לפסיכומטרי: חשיבה כמותית', d: x.toISOString().slice(0, 10), kind: 'study', grp: 'my-pp-g', len: 90 }); } pthSave(); PLC = null; KC.v = 'list'; cuRepaint(); }); await p.waitForTimeout(400);
+    const L = await p.evaluate(() => ({ ser: document.querySelectorAll('.ce-ser').length, top: document.querySelectorAll('#cuMain .cu-gp > .ce-l > li:not(.ce-ser)').length, sum: (document.querySelector('.ce-sb') || {}).innerText, closed: !document.querySelector('.ce-ser details').open }));
+    ok(L.ser === 1 && /24 מפגשים/.test(L.sum) && L.closed, 'twenty-four practice sessions are one closed line with their count and dates: ' + (L.sum || '').replace(/\n/g, ' | '));
+    await cx.close();
+  }
   await b.close();
   console.log(fails ? `\n${fails} FAILED` : '\nall passed'); process.exit(fails ? 1 : 0);
 })();

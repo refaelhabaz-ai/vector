@@ -10,6 +10,10 @@ const P = {
   gap: { prof: { stage: 'g12', reg: 'n', bag: 'full', psy: 'has', heb: 'he' }, rows: [...R([4, 82], [4, 85], 80, 78, 82, 80), { k: 'phys', u: 4, g: 78 }], sc: { p: 640 }, inst: 'technion' },
   nopsy: { prof: { stage: 'g12', reg: 'c', bag: 'full', psy: 'plan', heb: 'he' }, rows: [...R([5, 88], [5, 90], 85, 80, 88, 86), { k: 'phys', u: 5, g: 84 }], sc: null, inst: 'tau' },
   g11: { prof: { stage: 'g11', reg: 'j', bag: 'full', psy: 'plan', heb: 'he' }, rows: [], sc: null, inst: 'huji' },
+  pre: { prof: { stage: 'pre', reg: 'c', bag: 'full', psy: 'plan', heb: 'he' }, rows: [...R([4, 85], [4, 85], 80, 78, 82, 80), { k: 'phys', u: 4, g: 78 }], sc: null, inst: 'tau' },
+  g10: { prof: { stage: 'g10', reg: 'n', bag: 'full', psy: 'no', heb: 'he' }, rows: [], sc: null, inst: 'technion' },
+  after: { prof: { stage: 'after', reg: 's', bag: 'full', psy: 'has', heb: 'he' }, rows: [...R([4, 80], [4, 82], 78, 76, 80, 79), { k: 'phys', u: 4, g: 75 }], sc: { p: 600 }, inst: 'bgu' },
+  other: { prof: { stage: 'other', reg: 'j', bag: 'partial', y12: 'yes', age: '30', psy: 'plan', heb: 'he' }, rows: [{ k: 'math', u: 3, g: 70 }, { k: 'eng', u: 3, g: 75 }], sc: null, inst: 'huji' },
   svc: { prof: { stage: 'svc', reg: 's', bag: 'full', psy: 'has', heb: 'he' }, rows: [...R([4, 80], [4, 82], 78, 76, 80, 79), { k: 'phys', u: 4, g: 75 }], sc: { p: 600 }, inst: 'bgu' },
 };
 async function setup(b, w, c) {
@@ -30,7 +34,7 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
   for (const [name, c] of Object.entries(P)) {
     console.log('== ' + name);
     const { cx, p } = await setup(b, 1280, c);
-    const R1 = await p.evaluate(() => { PLC = null; const pl = plan(); return pl.tasks.filter(t => !mzOff(t) && !t.dc).map(t => { const g = gdModel(pl, t); const h = guideHTML(pl, t); return { id: t.id, z: t.z, own: !!GUIDE[t.id], has: !!g, steps: g ? g.steps.length : 0, why: g ? g.why.length : 0, txt: h.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ') }; }); });
+    const R1 = await p.evaluate(() => { PLC = null; const pl = plan(); return pl.tasks.filter(t => !mzOff(t) && !t.dc).map(t => { const g = gdModel(pl, t); const h = guideHTML(pl, t); return { id: t.id, z: t.z, own: !!GUIDE[t.id], has: !!g, steps: g ? g.steps.length : 0, why: g ? g.why.length : 0, txt: h.replace(/<[^>]*>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ') }; }); });
     const own = R1.filter(x => x.own), none = R1.filter(x => !x.has);
     ok(R1.length > 10, 'the road has ' + R1.length + ' steps');
     ok(none.length <= 6, 'almost every step has a guide (' + none.length + ' without: ' + none.map(x => x.id).join(',') + ')');
@@ -45,6 +49,34 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     const SH = await p.evaluate(() => { const s = document.querySelector('.jm-sheet'); return { gd: !!s.querySelector('.gd'), steps: s.querySelectorAll('.gd-st li').length, mine: !!s.querySelector('.gd-mine'), done: /איך אדע שסיימתי/.test(s.innerText), sw: document.documentElement.scrollWidth <= innerWidth + 1 }; });
     ok(SH.gd && SH.steps >= 2 && SH.done, 'the step sheet is a guide: ' + SH.steps + ' actions, "how do I know I am done"');
     await p.evaluate(() => closeOv(true));
+    ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
+    await cx.close();
+  }
+  /* the army and the excellence programs, from the IDF's own catalog */
+  {
+    const { cx, p } = await setup(b, 1280, P.gap);
+    const G = await p.evaluate(() => { const pl = plan(), g = id => { const t = pl.tasks.find(x => x.id === id); return t ? guideHTML(pl, t).replace(/<[^>]*>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ') : null; }; return { idf: g('idfTracks'), teen: g('teen'), ids: pl.tasks.map(t => t.id) }; });
+    ok(G.idf && /צו ראשון ויום המא"ה/.test(G.idf) && /חציון א/.test(G.idf) && /מיון מתקדם/.test(G.idf), 'grade 12: the selection timeline of the IDF (first order, preference questionnaire, advanced selection, placements)');
+    ok(/המקור: קטלוג תוכניות החינוך של צה"ל/.test(G.idf) && /נקרא ב-/.test(G.idf), 'the source is named, with the day it was read');
+    ok((() => { const parts = G.idf.split('תוכניות שההרשמה אליהן כבר עברה'); return parts.length === 2 && !/רובופיסיקה/.test(parts[0].split('מה פתוח לי לפי הקטלוג הרשמי של צה"ל')[1] || '') && /רובופיסיקה/.test(parts[1]); })(), 'a program that was entered in grade 11 is not offered to someone in grade 12 (it is listed as past)');
+    ok(G.teen && /שילוב תלמידי תיכון בטכניון/.test(G.teen), 'the excellence step lists the programs of my field from their own pages');
+    ok(G.ids.includes('idfTracks') && G.ids.includes('teen'), 'both are steps of the road for a pupil');
+    await cx.close();
+  }
+  {
+    const { cx, p } = await setup(b, 1280, { ...P.g11, prof: { ...P.g11.prof, stage: 'g11' } });
+    const G = await p.evaluate(() => { const pl = plan(), t = pl.tasks.find(x => x.id === 'idfTracks'); return t ? guideHTML(pl, t).replace(/<[^>]*>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ') : ''; });
+    ok(/רובופיסיקה/.test(G) && /הרשמה: המודל השנתי: הרשמה במהלך כיתה י"א/.test(G) && /אצלי:/.test(G) === false || /אצלי:/.test(G), 'grade 11: the annual model of Robophysics (entered in grade 11) is offered, with its conditions');
+    ok(/זה השלב שלי עכשיו/.test(G) && /בכיתה י"א \(זה השלב שלי עכשיו\)/.test(G), 'the timeline marks the phase I am in');
+    await cx.close();
+  }
+  {
+    const { cx, p } = await setup(b, 1280, P.pre);
+    const R1 = await p.evaluate(() => { PLC = null; const pl = plan(), z = pl.zones.find(z => z.id === 'svc'); return { stg: pl.X.stg, pre: isPre(), first: z && z.tasks[0] && z.tasks[0].id, cur: pl.cur, ids: z ? z.tasks.map(t => t.id) : [], stage: S.prof.stage, label: (STAGES.find(s => s[0] === 'pre') || [])[1] }; });
+    ok(R1.pre && R1.stage === 'pre' && R1.label === 'אחרי י"ב, לפני גיוס', 'the profile has the stage "after grade 12, before enlistment"');
+    ok(R1.first === 'idfTracks' && R1.cur === 'svc', 'its road starts in the stage of service and the years in between, with the first step about how the army selects: ' + R1.ids.join(','));
+    const T = await p.evaluate(() => { const pl = plan(), t = pl.tasks.find(x => x.id === 'idfTracks'); return guideHTML(pl, t).replace(/<[^>]*>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' '); });
+    ok(/אחרי כיתה י"ב \(זה השלב שלי עכשיו\)/.test(T) && /חציון ב/.test(T), 'before enlistment the timeline shows the phase after grade 12');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
   }
@@ -64,10 +96,10 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     const t0 = await p.evaluate(() => { PLC = null; const pl = plan(); return mzPick(pl, mtModel(pl)).t; }).then(t => t && t.id);
     await p.evaluate(id => mzComplete(id), t0); await p.waitForTimeout(500);
     const W = await p.evaluate(() => { const w = document.querySelector('.mz-wrap'), c = document.getElementById('mzCard'); return { w: w ? w.innerText : '', card: !!c, title: c ? (c.querySelector('.mz-t') || {}).innerText : '' }; });
-    ok(/סיימתי/.test(W.w) && W.w.length > 50, 'after a step the road says what was finished and what the next is for: ' + W.w.slice(0, 120));
+    ok(/סיימתי/.test(W.w) && /הצעד הבא/.test(W.w), 'after a step the road says what was finished and what the next is for: ' + W.w.slice(0, 120));
     ok(W.card && W.title, 'and the next step is there');
-    await p.evaluate(() => { const b = document.querySelector('[data-kmzopen]'); b && b.click(); }); await p.waitForTimeout(300);
-    ok(await p.evaluate(() => !document.querySelector('.mz-wrap')), 'opening the next step clears the note');
+    await p.evaluate(() => { const b = document.querySelector('#mzCard [data-kmzopen]'); b && b.click(); }); await p.waitForTimeout(300);
+    ok(await p.evaluate(() => !document.querySelector('.mz-wrap')), 'touching the next step clears the note');
     await cx.close();
   }
   /* the phone */

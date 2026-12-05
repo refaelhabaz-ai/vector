@@ -29,10 +29,10 @@ const roadPage = async p => { await p.evaluate(() => gotoTab('now')); await p.wa
     ok(await p.evaluate(() => /איך עוברים/.test((document.querySelector('.jm-sheet') || {}).innerText || '')), `@${w} "about the stage" explains the stage`);
     await p.evaluate(() => closeOv(true)); await p.waitForTimeout(150);
     /* the relevant steps first, the rest on request */
-    const fg = await p.evaluate(() => { const pl = plan(), z = pl.zones.find(z => z.id === pl.cur), tot = z.tasks.filter(t => !mzOff(t)).length, m = document.querySelector('#rdPanel .rt-more'); return { tot, shown: document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length, m: !!m, txt: m ? m.innerText : '' }; });
+    const fg = await p.evaluate(() => { const pl = plan(), z = pl.zones.find(z => z.id === pl.cur), tot = z.tasks.filter(t => !mzOff(t)).length, m = document.querySelector('#rdPanel .rt-more'); return { tot, shown: document.querySelectorAll('#rdPanel .rt-g > li .rt-c:not(.rt-more):not(.rt-bey)').length, m: !!m, txt: m ? m.innerText : '' }; });
     ok(fg.tot > 4 && fg.shown === 4 && fg.m && /עוד \d+ צעדים/.test(fg.txt), `@${w} only the nearest steps are shown (${fg.shown} of ${fg.tot}); the rest is one tap away`);
     await p.click('#rdPanel .rt-more'); await p.waitForTimeout(250);
-    ok(await p.evaluate(n => document.querySelectorAll('#rdPanel .rt-g > li > .rt-c:not(.rt-more):not(.rt-bey)').length >= n && /להציג פחות/.test(document.querySelector('#rdPanel .rt-more').innerText), fg.tot), `@${w} "more" opens the whole stage and closes again`);
+    ok(await p.evaluate(n => document.querySelectorAll('#rdPanel .rt-g > li .rt-c:not(.rt-more):not(.rt-bey)').length >= n && /להציג פחות/.test(document.querySelector('#rdPanel .rt-more').innerText), fg.tot), `@${w} "more" opens the whole stage and closes again`);
     await p.click('#rdStrip .rt-s.next .rt-n'); await p.waitForTimeout(250);
     ok(await p.evaluate(() => document.querySelectorAll('#rdStrip .rt-s.on').length === 1 && document.querySelector('#rdStrip .rt-s.on').classList.contains('next') && document.querySelector('#rdPanel h2').textContent === document.querySelector('#rdStrip .rt-s.on b').textContent), `@${w} a tap on a stage of the band shows that stage's steps`);
     await p.click('#rdStrip .rt-s.cur .rt-n'); await p.waitForTimeout(200);

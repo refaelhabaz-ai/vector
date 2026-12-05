@@ -63,5 +63,15 @@ const openPlan = async p => { await p.evaluate(() => { document.body.insertAdjac
     ok(!C.length, 'over a grid of averages, "even 800 is not enough" is said exactly when the formula gives less than the threshold at 800' + (C.length ? ': ' + C.slice(0, 3).join('; ') : ''));
     await cx.close();
   }
+  console.log('== numbers that do not belong together');
+  {
+    const { cx, p } = await setup(b, 1280, prof, [], { b: 93, bi: { tau: 87.02 }, p: 626, est: true, estP: true }, 'ביו-רפואית', 'tau');
+    const T = await p.evaluate(() => { PLC = null; const pl = plan(); return { B: pl.X.V.B, basis: pl.X.V.basis, head: advModel(pl).head }; });
+    ok(T.B === 93, 'an institution average that is lower than the plain average beside it (a leftover of older grades) is not used: ' + T.B);
+    ok(/ועם הגדולים שבהם הסכם יכול להגיע/.test(T.head), 'with a plain average only, the advisor shows the range the bonuses allow, not a verdict: ' + T.head.slice(0, 120));
+    const U = await p.evaluate(() => { S.sc = { b: 90, bi: { tau: 97 }, bk: 88, p: 626 }; PLC = null; return { a: biOf(S.sc, 'tau'), b: (S.sc = { b: 90, bi: { tau: 97 }, bk: 90 }, biOf(S.sc, 'tau')) }; });
+    ok(U.a === 0 && U.b === 97, 'an institution average is used only while it belongs to the average beside it');
+    await cx.close();
+  }
   console.log(fails ? `\n${fails} FAILED` : '\nall checks passed'); await b.close(); process.exit(fails ? 1 : 0);
 })();

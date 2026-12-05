@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-CZohZxKCbXy3uk1FngrNZyegBtpLA4l+GmjBFXt+sCI=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OY9gcGlJgQpmtuNWq2iKirysX6h7id5vxKQHqKy7fZ0=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -6787,6 +6787,8 @@ html[data-qs] .jr-o li.cur .jr-d{background:#fff;border-color:#1F2544;color:#1F2
 .bp-bo{margin:8px 0;font-weight:700;color:var(--ink)}.bp-more{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:8px 12px}.bp-more summary{cursor:pointer;font-weight:700;color:var(--ink)}.bp-ed{margin:8px 0 0}
 @media(max-width:700px){.bp-er{grid-template-columns:1fr 72px 84px}}
 .bp-h5{margin:12px 0 4px;font-weight:700;color:var(--ink)}.bp-un{margin:4px 0;color:var(--muted);min-height:1.4em}.bp-er{grid-template-columns:1fr 84px 96px}
+.ce-ser{list-style:none}.ce-ser>details{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px}.ce-ser summary{cursor:pointer;list-style:none;display:flex}.ce-ser summary::-webkit-details-marker{display:none}.ce-sb{display:grid;gap:2px}.ce-sb b{color:var(--ink)}.ce-sb small{color:var(--muted)}.ce-ser .ce-l{margin-top:10px}
+.gd-pr{list-style:none;margin:0;padding:0;display:grid;gap:8px}.gd-pr li{display:grid;gap:3px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.gd-pr b{color:var(--ink)}.gd-pr span{color:var(--ink2,#3B4670);line-height:1.55}.gd-src{margin:8px 0 0;color:var(--muted)}
 </style>
 <button type="button" class="skip" id="skipLnk">דלג לתוכן הראשי</button>
 <header class="hdr vn" id="hdr">
@@ -7182,8 +7184,11 @@ function uniAverage(uid,rows,ar){
 /* The bagrut average a formula may use for an institution. exact: the institution's own average (its bonuses counted), or an average above 100, which only a bonus can make.
    Otherwise it is a plain average: the bonuses of 4 and 5 unit subjects can only add to it. part: fewer than 20 units were entered, so no average with bonuses exists at all. */
 const BONUS_MAX=20; /* the most the bonuses of the big universities can add to an average: five 5-unit subjects at the top rates add about 19 */
+/* an institution's own average (bi) is only trusted while it still belongs to the average beside it: it was computed from the same grades (bk, the plain average at that moment), and bonuses can only add, so a value under the plain average is a leftover of older grades */
+const biOk=(sc,x)=>!!x&&!!sc&&(sc.b==null||x>=sc.b-0.01)&&(sc.bk==null||sc.bk===sc.b);
+const biOf=(sc,inst)=>{const x=sc&&sc.bi&&sc.bi[inst];return biOk(sc,x)?x:0};
 const bagB=(sc,inst)=>{const x=sc&&sc.bi&&sc.bi[inst];
-  if(x)return {B:x,exact:true};
+  if(biOk(sc,x))return {B:x,exact:true};
   if(!(sc&&sc.b))return {B:0,exact:false};
   const part=sc.u!=null&&sc.u<20;
   return {B:sc.b,exact:!part&&sc.b>100,part}};
@@ -7252,7 +7257,7 @@ function runCalc(){
 }
 function saveCalc(){
   const c=window.__calc; if(!c||c.raw==null)return;
-  S.sc={...(S.sc||{}),b:c.raw,bi:c.bi,reali:c.reali,est:false}; store.set('scores',S.sc);
+  S.sc={...(S.sc||{}),b:c.raw,bi:c.bi,bk:c.raw,reali:c.reali,est:false}; store.set('scores',S.sc);
   S.prof={...(S.prof||{})}; if(!S.prof.bag)S.prof.bag='full'; store.set('prof',S.prof);
   toast('הממוצע נשמר בפרופיל'); const fromPath=NAV.stack.length>1&&NAV.stack[NAV.stack.length-2]==='path'; go(fromPath?'path':'me'); if(!profileOK()&&!fromPath)setTimeout(openProfile,120);
 }
@@ -7718,7 +7723,7 @@ function certItem(){
 const hebItem=()=>S.prof.heb==='he'?{s:'yes',t:'עברית (למדתי בעברית)'}:{s:'no',t:'בחינת ידע בעברית (יע"ל)',how:'מי שלמד בשפה אחרת נבחן בדרך כלל ביע"ל. הציון הנדרש משתנה בין המוסדות.'};
 function instChecklist(d,iid){
   if(iid==='open')return {s:'yes',items:[{s:'yes',t:'אין תנאי קבלה, לפי הידיעון',how:'לפי האוניברסיטה הפתוחה ההרשמה פתוחה לכולם, בלי בגרות ובלי פסיכומטרי. כדאי לוודא באתר.',src:NEED_SRC.openu,sl:'ידיעון האוניברסיטה הפתוחה'}]};
-  const p=S.prof, sc=S.sc||{}, B=(sc.bi&&sc.bi[iid])||sc.b, P=sc.p;
+  const p=S.prof, sc=S.sc||{}, B=biOf(sc,iid)||sc.b, P=sc.p;
   const fRows=primaryRows(d,iid).filter(r=>r.f&&r.v!=null), lines=progLines(iid,d)||[];
   const numLines=lines.filter(l=>lineMeets(l)!==null||/פסיכומטרי[^\d]{0,30}\d{3}|ממוצע (?:ה)?בגרות[^\d]{0,30}\d{2,3}/.test(l));
   if(!fRows.length&&!numLines.length){
@@ -7739,7 +7744,7 @@ function instChecklist(d,iid){
     else items.push({s:'no',t:'ציון פסיכומטרי',how:g&&B&&g.needP<=800?`עם ממוצע הבגרות שלי צריך ${g.needP} לפחות.${bagB(sc,iid).exact?'':' זה לפי ממוצע רגיל, ובונוסים יכולים להוריד את המספר.'}`:(B&&bagB(sc,iid).exact?'עם הממוצע הנוכחי גם 800 לא מספיק.':'')});
     // bagrut average
     if(p.bag==='full'){
-      if(B)items.push({s:'yes',t:'ממוצע בגרות: '+fmt(B,2)+(sc.bi&&sc.bi[iid]?' (לפי חישוב המוסד)':'')});
+      if(B)items.push({s:'yes',t:'ממוצע בגרות: '+fmt(B,2)+(biOf(sc,iid)?' (לפי חישוב המוסד)':'')});
       else items.push({s:'no',t:'ממוצע בגרות',how:(g&&P&&g.needB!==Infinity?`עם הפסיכומטרי שלי צריך ${fmt(g.needB,2)} לפחות. `:'')+'אפשר לחשב אותו במחשבון.',go:'calc',gl:'למחשבון הממוצע'});
     }
     // the threshold itself
@@ -10796,7 +10801,7 @@ function degAns(d){
   facts.push(nI===1?'<b>מוסד אחד</b> מלמד את התואר':`<b>${nI} מוסדות</b> מלמדים את התואר`);
   if(s.psy&&(exact||d.pro))facts.push(`<b class="num">${fmt(s.psy)}</b> פסיכומטרי ממוצע של המתקבלים`);
   if(profileOK()){const ok=d.of.filter(o=>{const k=instChecklist(d,o.i);return k&&k.s==='yes'}).length; /* the same rule as the "אפשר להתקבל ל-N מוסדות" line below, so the two never disagree */
-    facts.push(ok?`<b class="good">אפשר להתקבל ל-${ok} מתוך ${nI}</b> לפי הפרופיל שלי`:`<b>עוד אי אפשר להתקבל</b> מה צריך להשלים: ראו למטה`)}
+    facts.push(ok?`<b class="good">אפשר להתקבל ל-${ok} מתוך ${nI}</b> לפי הפרופיל שלי`:`<b>עוד חסרים תנאים להתקבלות</b> מה צריך להשלים: ראו למטה`)}
   const em=safe(()=>f?empFact((f.anaf||[]).map(a=>({n:a.n,p:a.p}))):'','');if(em)facts.push(em);
   return {pay,work,rz:safe(()=>rzSrcDeg(d),null),facts,none:f||d.pro?'':`לתואר הזה אין עמוד תואם ב<a href="${AVURL}" target="_blank" rel="noopener">עבודאטה</a> (משרד העבודה), ולכן אין לנו נתון רשמי על השכר ועל התעסוקה של בוגריו.${relOccHTML(d)||' אפשר לחפש שם תחום קרוב.'}`,workNo:f||d.pro?'לא פורסם שיעור תעסוקה לתואר הזה.':'לתואר הזה אין עמוד תואם בעבודאטה, ולכן אין לנו נתון רשמי על התעסוקה.',
     src:`מקור: <a href="${AVURL}" target="_blank" rel="noopener">עבודאטה</a> (משרד העבודה, לפי נתוני הלמ"ס). השכר הוא ממוצע של כל הבוגרים, לא שכר פתיחה.`}}
@@ -13137,12 +13142,13 @@ const inN=n=>n<0?'עבר':n===0?'היום':n===1?'מחר':n<=60?`בעוד ${n} �
 const isoOf=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 
 /* ---------- me: grade, gender, language, region (all optional, all in the profile) ---------- */
-const STAGES=[['g10','כיתה י\''],['g11','כיתה י"א'],['g12','כיתה י"ב'],['svc','בשירות צבאי או לאומי'],['after','סיימתי שירות, לפני לימודים'],['other','אחר (מבוגר/ת, עבודה, חו"ל)']];
+const STAGES=[['g10','כיתה י\''],['g11','כיתה י"א'],['g12','כיתה י"ב'],['pre','אחרי י"ב, לפני גיוס'],['svc','בשירות צבאי או לאומי'],['after','סיימתי שירות, לפני לימודים'],['other','אחר (מבוגר/ת, עבודה, חו"ל)']];
 const GRD={g10:10,g11:11,g12:12};
 const yearsSince=t=>{const a=new Date(t),b=window.__TODAY?new Date(window.__TODAY+'T00:00:00'):new Date();let n=0;
   for(let y=a.getFullYear();y<=b.getFullYear();y++){const s=new Date(y,8,1);if(s>a&&s<=b)n++}return n};
 /* the grade moves up by itself on 1 September; after 12th grade I am "after school" (service or a gap year) */
-function stageNow(){const p=S.prof||{},s=p.stage||'';if(!GRD[s])return s;const g=GRD[s]+yearsSince(p.stageAt||Date.now());return g<=12?'g'+g:'svc'}
+const isPre=()=>(S.prof||{}).stage==='pre'; /* after grade 12, before enlistment: the road is the one of service and the years in between, with its own first steps */
+function stageNow(){const p=S.prof||{},s=p.stage||'';if(s==='pre')return 'svc';if(!GRD[s])return s;const g=GRD[s]+yearsSince(p.stageAt||Date.now());return g<=12?'g'+g:'svc'}
 const sex=()=>(S.prof&&S.prof.sex)||'';
 /* gx(m,f): the right grammatical form; when I did not say, the neutral "עומד/ת" */
 const gx=(m,f,n)=>{const s=sex();if(m===f||s==='m')return m;if(s==='f')return f;if(n)return n;let i=0;while(i<m.length&&i<f.length&&m[i]===f[i])i++;return i===m.length?m+'/'+f.slice(i):m+'/'+f};
@@ -13383,7 +13389,7 @@ function lvlItem(c){
   return {...out,s:'na',d:h&&h.low?'לפי הפרופיל יש 5 יח"ל בציון 55 לפחות, והתוכנית מבקשת ציון גבוה מזה. מזינים את הציון ב"כמה חסר לי?" ונבדוק.':`${nm} עוד לא הוזן. מזינים אותו ב"כמה חסר לי?" ונבדוק אם זה מתקיים.`}}
 /* a threshold without a formula: only the side conditions (minimum psychometric, a bagrut-only route) can be checked */
 function pubEval(inst,r,sc){
-  const P=sc&&sc.p||0,B=sc&&((sc.bi&&sc.bi[inst])||sc.b)||0,cond=[];let ok=null;
+  const P=sc&&sc.p||0,B=sc&&(biOf(sc,inst)||sc.b)||0,cond=[];let ok=null;
   if(r.minP)cond.push({t:r.andor==='או'?`או פסיכומטרי ${r.minP} לפחות`:`פסיכומטרי ${r.minP} לפחות`,alt:r.andor==='או',ok:P?P>=r.minP:null});
   if(r.bag)cond.push({t:`או ממוצע בגרות ${r.bag} לפחות (לפי חישוב המוסד)`,alt:true,ok:B?B>=r.bag:null});
   if(cond.some(c=>c.alt&&c.ok===true))ok=true;
@@ -13416,7 +13422,7 @@ function scFrom(rows,P,inst){
   const R=rows.filter(r=>r.k&&r.u>0&&r.g>0);if(!R.length)return P?{...(S.sc||{}),p:P}:(S.sc||null);
   const bi={};(inst?[inst]:Object.keys(UNI_RULES)).forEach(u=>{if(!UNI_RULES[u])return;const x=uniAverage(u,R,CALC_AR);if(!x.err)bi[u]=x.capped||x.avg});
   const reali=R.some(r=>r.k==='math'&&r.u>=5&&r.g>=55)&&R.some(r=>r.k==='phys'&&r.u>=5&&r.g>=55);
-  return {p:P||undefined,b:rawAverage(R)||undefined,bi,reali,u:R.reduce((a,r)=>a+r.u,0)}; /* u: the units counted, so a scenario of fewer than 20 is not taken for an average */
+  return {p:P||undefined,b:rawAverage(R)||undefined,bi,bk:rawAverage(R)||undefined,reali,u:R.reduce((a,r)=>a+r.u,0)}; /* u: the units counted, so a scenario of fewer than 20 is not taken for an average */
 }
 function withSim(sc,fn,real){const s0=S.sc,p0=S.prof,pp=p0||{};
   S.sc=sc;
@@ -13490,7 +13496,7 @@ const medStage=(d,i)=>d.pro==='md'||d.pro==='dmd'||famOf(d)==='med'||famOf(d)===
 /* one normalized answer for "where do I stand for this target": tier 1 official formula, 2 published number routes, 3 averages only, 0 open to all */
 function verdict(t,sc,real){
   const d=BY[t.d],q=reqOf(d,t.i),out={t,q,tier:q.tier,P:sc&&sc.p||0,ok:null};
-  const B=sc&&((sc.bi&&sc.bi[t.i])||sc.b)||0;out.B=B;
+  const B=sc&&(biOf(sc,t.i)||sc.b)||0;out.B=B;
   if(q.tier===0){out.ok=true;return out}
   if(q.tier===1){
     const e=tEval(t,sc,real);if(!e||!e.best){out.err='rows';return out}
@@ -13711,6 +13717,7 @@ function planBuild(){
   const dcAdd=(k,zid)=>{const D=DCS[k],c=dcGet(k),o=D.o.find(x=>x.k===c);add(zid,{id:'dc_'+k,dc:k,ic:'compass',t:D.t,s:o?'בחרתי: '+o.t:D.s,done:!!o,body:()=>''})};
 
   /* ----- the first zone: where I am now ----- */
+  if(isPre()&&Z.svc)add(Z.svc,{id:'idfTracks',ic:'shield',t:'לפני הגיוס: איך ממיינים ואיזה מסלולים פתוחים לי',s:'ציר המיון והשיבוץ של צה"ל',body:()=>''});
   add(Z.now,{id:'goal',nm:1,ic:'target',t:`בחרתי יעד: ${d.n}`,s:`${I.n}${P.auto?' (מוסד לדוגמה)':''}`,done:true,
     body:()=>`<p>היעד שלי הוא <b>${esc(d.n)}</b> ${bIn(I.n)}. כל התוכנית כאן בנויה סביב היעד הזה.${P.auto?' זה מוסד לדוגמה: בכלי "מה עוד אפשר?" אפשר להוסיף ליעדים שלי מוסד אחר לאותו תואר.':''}</p>${BTNS([KB(`data-open="${d.id}"`,'לעמוד התואר'),...(P.auto?[KB('data-kgo="opt"','מוסדות נוספים לאותו תואר')]:[])])}`});
   /* the numbers come first: without them nothing else can be measured, and with them the next step is clear */
@@ -13789,6 +13796,7 @@ function planBuild(){
     const ex=extras(X);
     if(ex.length)add(Z.ready,{id:'ext',ic:'star',t:ex.length===1?ex[0].t:'דרישות נוספות מעבר למספרים',s:ex.length===1?'דרישה נוספת מעבר למספרים':ex.map(e=>e.t).join(' · '),
       body:()=>`${ex.map(e=>`<p><b>${e.t}.</b> ${e.d}</p>`).join('')}${q.lines.length?`<p>מתוך התנאים שפורסמו:</p>${UL(q.lines.filter(l=>RQF.iv.test(l)||RQF.test.test(l)||RQF.port.test(l)||RQF.prep.test(l)||RQF.mor.test(l)).slice(0,5).map(esc))}`:''}${BTNS([KB('data-kmark="ext"',M.ext?'✓ מסודר':'סימון: מסודר'),q.srcs[0]?KA(q.srcs[0],'תנאי הקבלה באתר'):''].filter(Boolean))}`});
+    if(['g10','g11','g12'].includes(stg))add(Z.ready,{id:'idfTracks',ic:'shield',t:'שירות צבאי: איך ממיינים ואיזה מסלולים פתוחים לי',s:'ציר המיון של צה"ל ותוכניות המצוינות (קטלוג רשמי)',body:()=>''});
     if(['g10','g11','g12'].includes(stg))add(Z.ready,{id:'atuda',ic:'shield',t:'לבדוק עתודה אקדמית (אם מתאים)',s:'ההרשמה בדרך כלל בכיתה י"ב (לא אומת)',
       /* no date and no countdown: the closing date is not confirmed, the text sends to the IDF page */
       body:()=>`<p>בעתודה האקדמית לומדים תואר לפני השירות ואחר כך משרתים שירות מקצועי. ההרשמה מיועדת בדרך כלל לתלמידי י"ב.${factChip('atuda.grade12')} הפרטים שלהלן לפי אתר "מתגייסים" של צה"ל, ועוד לא אומתו מחדש:</p>${UL([`נדרש פסיכומטרי. הציון המינימלי להמשך המיונים ${fact('atuda.min')}${factChip('atuda.min')}`,`נדרשים תנאי קבלה לפי המקצוע וקבלה למוסד אקדמי${factChip('atuda.bagrut')}`,`השאלון באתר נפתח בקיץ ונסגר ${fact('atuda.deadline')} (נבדק לאחרונה במחזור הקודם). את התאריך המדויק למחזור שלי בודקים באתר צה"ל${factChip('atuda.deadline')}`,`אחרי האישור הסופי מתגייסים לפי הנוהל שמפרסם צה"ל, ומשרתים אחרי הלימודים${factChip('atuda.induction')}`,`לפני האישור הסופי אין חובה לשלם שכר לימוד או מקדמה${factChip('atuda.tuition')}`])}${tip('המועדים משתנים משנה לשנה. את הנוסח המחייב קוראים באתר "מתגייסים".')}${BTNS([KA(IDF_ATUDA,'עתודה אקדמית באתר צה"ל','primary'),KB('data-kmark="atuda"',M.atuda?'✓ בדקתי':'בדקתי, מתאים או לא')])}`});
@@ -13800,6 +13808,7 @@ function planBuild(){
     body:()=>`<p>${prof2certText(X.prof)}${['handesai','foreign'].includes(X.prof.bag)?'':factChip('mod.prep')}</p>${['handesai','foreign'].includes(X.prof.bag)?'':bagBlock({all:true,max:6,how:true})}${BTNS([KA(NEED_SRC.mod,'מכינות קדם-אקדמיות (משרד הביטחון)','primary'),KB('data-kmark="cert"',M.cert?'✓ יש לי תעודה':'סיימתי, יש לי תעודה')])}`});
 
   /* ----- before registration ----- */
+  if(['g10','g11','g12'].includes(stg))add(Z.mid,{id:'teen',ic:'star',t:'תוכניות מצוינות והעשרה שמתאימות לי',s:'לתלמידי תיכון, בתחום שבחרתי',body:()=>''});
   add(Z.mid,{id:'openDay',ic:'compass',t:'להכיר את המוסד מקרוב',s:'יום פתוח, סיור או שיחה עם סטודנטים',
     body:()=>`<p>ימים פתוחים של מוסדות נערכים בדרך כלל לפני תקופת ההרשמה ובמהלכה, והמועדים מתפרסמים באתר המוסד. אפשר גם לשאול סטודנטים ובוגרים ישירות.</p>${BTNS([instKA(I,'לאתר המוסד','primary'),KB(`data-kfq="deg:${d.id}"`,'לשאול בפורום'),KB('data-kmark="openDay"',M.openDay?'✓ הייתי':'הייתי / התעדכנתי')])}`});
   /* ----- service: the road continues ----- */
@@ -13879,7 +13888,7 @@ function regWindow(X,long){
   const typ=uni?'באוניברסיטאות הגדולות ההרשמה נפתחה בשנה האחרונה בתחילת פברואר, הרגילה נסגרה בסביבות סוף אפריל ותחילת מאי, ואחריה הרשמה מאוחרת על בסיס מקום פנוי עד הקיץ. תוכניות תחרותיות כמו רפואה ואדריכלות נסגרו מוקדם יותר, בלי הרשמה מאוחרת':'במכללות רבות ההרשמה נפתחת בחורף ונמשכת עד הקיץ, בכפוף למקומות פנויים. תוכניות עם מיון מוקדם יותר נסגרות קודם';
   if(X.q.open)return long?'לפי הידיעון של האוניברסיטה הפתוחה, ההרשמה פתוחה לכולם לאורך השנה.':'פתוחה לכולם, לפי הידיעון';
   return Y?(long?`${X.startE?`לפי תאריך הסיום שהזנתי, ההתחלה המוקדמת שמתאימה לי היא אוקטובר ${Y}. `:''}כדי להתחיל באוקטובר ${Y}: ${typ}.`:`לימודים מאוקטובר ${Y}: ההרשמה לרוב מפברואר עד הקיץ של ${Y}`):(long?`${typ}.`:'בשנה שלפני תחילת הלימודים')}
-const psyTip=X=>`<p>הציון מגיע עד 45 ימים אחרי הבחינה,${factChip('psy.results')} ולכן כדאי להיבחן לפחות חודשיים לפני סגירת ההרשמה למוסד, ולהשאיר זמן לבחינה חוזרת אם צריך. ${X.P.i==='technion'||X.P.i==='huji'?`ב${X.I.n}, בשנה האחרונה, הציון נדרש עד מועד אפריל להרשמה הרגילה${X.fam==='med'||X.fam==='dent'?', וברפואה מועד אפריל היה האחרון התקף':''}.${factChip('psy.april')}`:'כדאי לבדוק עד איזה מועד הציון נדרש במוסד שבחרתי.'}</p>`;
+const psyTip=X=>`<p>הציון מגיע עד 45 ימים אחרי הבחינה,${factChip('psy.results')} ולכן כדאי להיבחן לפחות חודשיים לפני סגירת ההרשמה למוסד, ולהשאיר זמן לבחינה חוזרת אם צריך. ${X.P.i==='technion'||X.P.i==='huji'?`${bIn(X.I.n)}, בשנה האחרונה, הציון נדרש עד מועד אפריל להרשמה הרגילה${X.fam==='med'||X.fam==='dent'?', וברפואה מועד אפריל היה האחרון התקף':''}.${factChip('psy.april')}`:'כדאי לבדוק עד איזה מועד הציון נדרש במוסד שבחרתי.'}</p>`;
 /* provenance chips for the institution's registration dates (last published cycle) */
 const REGF={technion:'reg.technion',huji:'reg.huji',tau:'reg.tau',bgu:'reg.bgu',haifa:'reg.haifa'};
 function regChips(X){const i=X.P.i,f=X.fam,med=f==='med'||f==='dent';
@@ -14783,7 +14792,7 @@ function needsHTML(pl,t){
   const X=pl.X,V=X.V,st=pl.stand||{},rows=[],r2=n=>Math.round(n*100)/100;
   if(V.tier===1&&V.score!=null&&V.thr){
     if(V.ok===false)rows.push(...safe(()=>DCS.lever.facts(X),[]));
-    else{rows.push(`הסף ל${X.d.n} ב${X.I.n}: ${r2(V.thr)} ב${V.scale}`,`הסכם שלי: ${r2(V.score)}${V.ok===true?', מעל הסף':''}`);
+    else{rows.push(`הסף ל${X.d.n} ${bIn(X.I.n)}: ${r2(V.thr)} ב${V.scale}`,`הסכם שלי: ${r2(V.score)}${V.ok===true?', מעל הסף':''}`);
       if(V.ok===true&&V.gapP!=null&&isFinite(V.gapP)&&V.gapP<0)rows.push(`יש מרווח של ${-V.gapP} נקודות בפסיכומטרי`)}}
   else if(st.h)rows.push(st.h+(st.s?`. ${st.s}`:''));
   return rows.length?`<div class="br-n"><h3>איפה אני מול היעד</h3><ul>${rows.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><button type="button" class="linkbtn" data-advopen>השוואת דרכים להתקרב ליעד</button></p></div>`:''}
@@ -14833,7 +14842,8 @@ function advScoreMoves(t,rows,P,V){
     if(s3!=null){const left=advR(V.thr-s3);both={txt:`שני המהלכים הגדולים ביותר יחד מעלים את הסכם ל-${advN(s3)}. ${left<=0?'זה מעל הסף.':`עדיין חסרות ${advN(left)} נקודות, ולכן כדאי לשלב עם הפסיכומטרי או עם מוסד אחר.`}`}}}
   const pick=(f,n)=>{const seen=new Set();return ev.filter(f).sort((a,b)=>b.gain-a.gain).filter(m=>{if(seen.has(m.k+m.diff.type))return false;seen.add(m.k+m.diff.type);return true}).slice(0,n).map(m=>({lbl:m.lbl,gain:m.gain,size:m.sz,k:m.k,type:m.diff.type,to:m.diff.g,when:m.k&&m.k!=='+'?advBagWhen(m.k):''}))};
   return {moves:top,both,grades:pick(m=>m.diff.type==='g',3),levels:pick(m=>m.diff.type!=='g',2)}}
-function advModel(pl){
+function advModel(pl){return pl.__adv||(pl.__adv=advModel0(pl))} /* one computation per plan: every guide of the page reads it */
+function advModel0(pl){
   const X=pl.X,V=X.V,rows=X.rows||[],sc=X.sc||{},I=advB(mtShort(X.I)).slice(1),D=X.d.n,P=sc.p&&!sc.estP?sc.p:(sc.p||0),B=V.B||0,t={d:X.P.d,i:X.P.i},tier=X.q.tier;
   const M={kind:'',head:'',facts:[],levers:[],miss:[],where:[],rec:[],req:[],cert:null,note:'',stage:X.stg,tier};
   const lab=`${D} ב${I}`;/* I: the institution without the preposition's letter, so that "ב${I}" is right with and without the article */
@@ -14853,7 +14863,7 @@ function advModel(pl){
       if(/^g1[01]$/.test(X.stg))M.stageNote='עוד יש זמן: כל שיפור בציונים או בפסיכומטרי עד י"ב נחשב, ואפשר לבחור כבר עכשיו אילו מקצועות להעלות ל-5 יח"ל.';
       M.where=safe(()=>advWhere(X),[]);return M}
     else if(V.err==='bagrut'){M.kind='half';M.miss.push({t:'להזין ממוצע בגרות או ציונים',s:'בלי זה אי אפשר לבדוק מול הסף',a:'data-vxlab'});
-      M.head=P?(V.needB!=null&&isFinite(V.needB)?`עם פסיכומטרי ${P} צריך ממוצע בגרות ${advN(V.needB)} כדי להתקבל ל${lab}.`:`עם פסיכומטרי ${P} אי אפשר להתקבל ל${lab}, גם עם ממוצע בגרות גבוה.`):'כדי לבדוק מול הסף צריך ממוצע בגרות וציון פסיכומטרי, גם כהערכה.';
+      M.head=P?(V.needB!=null&&isFinite(V.needB)?`עם פסיכומטרי ${P} צריך ממוצע בגרות ${advN(V.needB)} כדי להתקבל ל${lab}.`:(()=>{const cap=(UNI_RULES[t.i]&&UNI_RULES[t.i].cap)||120,x=V.row&&F[V.row.f]?safe(()=>Math.round(F[V.row.f](cap,P,V.row,sc)*10)/10,null):null;return x!=null?`עם פסיכומטרי ${P} גם ממוצע מחושב של ${cap} (התקרה) נותן סכם ${advN(x)} מול סף ${advN(V.thr)}, לפי הנוסחה שפורסמה. כדאי לבדוק מוסד אחר או את המחשבון הרשמי.`:`עם פסיכומטרי ${P} הסכם לא מגיע לסף ב${lab}, גם עם ממוצע בגרות גבוה, לפי הנוסחה שפורסמה.`})()):'כדי לבדוק מול הסף צריך ממוצע בגרות וציון פסיכומטרי, גם כהערכה.';
       if(V.needB!=null&&isFinite(V.needB))M.facts.push(['ממוצע בגרות נדרש (עם הפסיכומטרי שלי)',advN(V.needB)]);return M}
     if(V.err==='psy'){M.kind='half';const nP=V.needP;
       M.head=nP!=null&&isFinite(nP)?`עם ממוצע בגרות ${advN(B)} צריך פסיכומטרי ${nP} כדי להתקבל ל${lab}.`:`עם ממוצע בגרות ${advN(B)} גם פסיכומטרי 800 נותן סכם ${V.at800!=null?advN(V.at800):'נמוך'} מול סף ${advN(V.thr)}, לפי הנוסחה שפורסמה. כדאי לבדוק איך משפרים את הבגרות, או מוסד אחר.`;
@@ -14868,7 +14878,9 @@ function advModel(pl){
       if(V.gapP!=null&&isFinite(V.gapP))M.levers.push({id:'psy',t:'הפסיכומטרי',n:`לעלות מ-${P} ל-${V.needP} (${V.gapP>0?'+':''}${V.gapP} נקודות)`,size:advSize(V.gapP,15,40),when:advPsyWhen(),how:'מתכוננים בקביעות, ומתרגלים בחינות מלאות בתנאי אמת. אפשר לגשת שוב, והמוסדות בדרך כלל מחשיבים את הציון הגבוה.',btn:['data-wzopen="psy"','לתכנן הכנה ביומן']});
       else if(V.gapP===Infinity)M.levers.push({id:'psy',t:'הפסיכומטרי',n:V.at800!=null?`גם עם 800 הסכם יהיה ${advN(V.at800)} מול סף ${advN(V.thr)}, לפי הנוסחה שפורסמה. לכן צריך גם שיפור בבגרות, או מוסד אחר.`:'לבד לא מספיק: גם 800 לא סוגר את הפער בלי שיפור בבגרות',when:'',how:''});
       if(V.needB!=null&&isFinite(V.needB)&&V.gapB>0)M.facts.push(['ממוצע בגרות נדרש (עם הפסיכומטרי שלי)',`${advN(V.needB)} (כרגע ${advN(B)})`])}
-    else{M.kind='unclear';M.head=V.plain?`החישוב לפי ממוצע רגיל נותן סכם ${advN(V.plain.score)} מול סף ${advN(V.plain.thr)}. הנוסחה של המוסד מוסיפה בונוסים, ולכן אי אפשר להכריע בלי ציונים לפי מקצוע.`:'אי אפשר להכריע עדיין, חסרים נתונים.';needsG()}
+    else{M.kind='unclear';
+      const hi=V.plain&&V.row&&F[V.row.f]?safe(()=>Math.round(F[V.row.f](B+BONUS_MAX,P,V.row,sc)*10)/10,null):null;
+      M.head=V.plain?`עם ממוצע רגיל הסכם הוא ${advN(V.plain.score)} מול סף ${advN(V.plain.thr)}. הנוסחה של המוסד מוסיפה בונוסים על יחידות מוגברות${hi!=null?`, ועם הגדולים שבהם הסכם יכול להגיע לכ-${advN(hi)} לכל היותר`:''}. לכן אי אפשר להכריע בלי ציונים לפי מקצוע.`:'אי אפשר להכריע עדיין, חסרים נתונים.';needsG()}
     /* the bagrut: the subjects that give the most back, priced in psychometric points, and the two best together */
     if(rows.length&&M.kind==='gap'&&UNI_RULES[t.i]&&V.score!=null){
       const L=safe(()=>advScoreMoves(t,rows,P,V),[]);
@@ -14897,6 +14909,10 @@ function advModel(pl){
     if(st&&st.s==='no'){M.cert={t:st.t,how:st.how||[]};M.head=`קודם כול התעודה: ${st.t.replace(/^צריך להשלים:\s*/,'צריך ')}. ${M.head}`}}
   /* the conditions of the programme itself, in subjects: a level or a grade it asks for (not points). Only what my own numbers contradict, with the program's own alternatives to close it */
   M.req=safe(()=>bagGaps(X).map(c=>({t:lvlLine(c.r),mine:`${SN[c.k]}: ${c.h.u} יח"ל בציון ${c.h.g}`,ways:bagWays(c).map(w=>({txt:w.txt,when:advBagWhen(c.k)}))})),[]);
+  /* which numbers this is computed from, and what average would make the best psychometric enough: the lab shows scenarios, this is the profile */
+  if(tier===1&&V.row&&B&&!V.err||tier===1&&V.row&&B&&V.err==='psy'){
+    M.facts.unshift(['המספרים שבפרופיל',`ממוצע ${V.basis==='full'?'מחושב לפי המוסד':'רגיל'} ${advN(B)}${sc.est?' (צפוי)':''}${P?`, פסיכומטרי ${P}${sc.estP?' (צפוי)':''}`:''}`]);
+    if(M.kind==='gap'||M.kind==='half'){const g8=safe(()=>gapRow(V.row,null,800),null);if(g8&&g8.needB!=null&&isFinite(g8.needB)&&g8.needB>B)M.facts.push(['ממוצע מחושב נדרש עם פסיכומטרי 800',advN(g8.needB)])}}
   /* the same degree elsewhere */
   M.where=safe(()=>advWhere(X),[]);
   /* a pre-academic programme: only what the site's own sources say, and only when there is a gap or no full certificate */
@@ -15093,6 +15109,37 @@ const GUIDE={
     mine:[],watch:[],done:'אני יודע איפה, מתי ואיך מגיעים, והתיק מוכן.'}),
   arrived:(X)=>({why:'הגעתי. הדרך הארוכה של הציונים, ההחלטות וההרשמה הסתיימה, והדרך של הלימודים מתחילה.',
     steps:[{t:'לסמן שהגעתי',d:'וקצת לעצור ולהכיר בזה.'},{t:'לקבוע לעצמי יעד לחודש הראשון',d:'דבר אחד קטן: להכיר שני סטודנטים, לסגור שגרה, או לבקש עזרה בקורס קשה.'}],mine:[],watch:[],done:'הגעתי.'}),
+  idfTracks:(X,pl)=>{
+    const stg=X.stg,ph=idfPhase(stg),pre=isPre(),tf=['tech','eng','science'].includes(X.d.c),rows=X.rows||[],have=k=>rows.filter(r=>r.k===k).sort((a,b)=>b.u-a.u)[0];
+    const tl=['g11','g12','post'].map(w=>{const L=IDF_TL.filter(x=>x.w===w);return L.length?{t:({g11:'בכיתה י"א',g12:'בכיתה י"ב',post:'אחרי כיתה י"ב'})[w]+(w===ph?' (זה השלב שלי עכשיו)':''),d:L.map(x=>`${x.when}: ${x.what}${x.note?` (${x.note})`:''}`).join(' · ')}:null}).filter(Boolean);
+    const rel=p=>p.fl.includes(X.d.c)||tf&&p.fl.includes('tech'),open=IDF_PROGS.filter(p=>idfOpen(p,stg)&&rel(p)),closed=IDF_PROGS.filter(p=>!idfOpen(p,stg)&&tf&&p.fl.some(f=>['tech','eng','science'].includes(f)));
+    const cmp=p=>{const m=/מתמטיקה ב?-?5/.test(p.cond)||/5 יח"ל במתמטיקה/.test(p.cond);const out=[];
+      if(/מתמטיקה ואנגלית ב-5/.test(p.cond)){const a=have('math'),b=have('eng');out.push(a?`מתמטיקה: ${a.u} יח"ל${a.u>=5?' ✓':' (נדרש 5)'}`:'מתמטיקה: עוד לא הוזן',b?`אנגלית: ${b.u} יח"ל${b.u>=5?' ✓':' (נדרש 5)'}`:'אנגלית: עוד לא הוזן')}
+      if(/פיזיקה ב-5/.test(p.cond)){const c=have('phys');out.push(c?`פיזיקה: ${c.u} יח"ל${c.u>=5?' ✓':' (נדרש 5)'}`:'פיזיקה: עוד לא הוזן')}
+      return out.length?` אצלי: ${out.join(', ')}.`:''};
+    const L=[{h:'מה פתוח לי לפי הקטלוג הרשמי של צה"ל',rows:open.map(p=>({t:p.n,d:`${p.by} · ${p.g}. הרשמה: ${p.reg}. תנאים: ${p.cond}.${cmp(p)} ${p.t}.`}))}];
+    if(closed.length&&!pre)L.push({h:'תוכניות שההרשמה אליהן כבר עברה (בכיתה ט\' או י"א)',rows:closed.map(p=>({t:p.n,d:`${p.by}. ${p.reg}.`})),fold:1});
+    const mine=[];
+    mine.push(stg==='g10'?'ברוב תוכניות המצוינות של הקטלוג ההרשמה והמיון נערכים בכיתה ט\', ולכן את רובן אי אפשר להתחיל מכיתה י\'. מה שכן פתוח מפורט למטה, ובכיתה י"א מגיעים צו ראשון ויום המא"ה.'
+      :stg==='g11'?'בכיתה י"א מגיעים צו ראשון ויום המא"ה, ושאלון ההעדפות נפתח באוגוסט שאחריה. זה הזמן לברר מה אני רוצה, לפני שממלאים אותו.'
+      :stg==='g12'?'בכיתה י"ב ממיינים: מיון מתקדם בין נובמבר לפברואר (חציון א\') או בקיץ (חציון ב\'), ושיבוצים לתפקידי קביעה ביוני. שאלון ההעדפות כבר פתוח או נסגר, לפי המסלול.'
+      :'אחרי כיתה י"ב: חציון ב\' ממיין ביולי ואוגוסט, שיבוצים לתפקידי קביעה באוקטובר עד דצמבר, וגיוס בין דצמבר לאפריל. שאלון ההעדפות נסגר שלושה חודשים לפני הגיוס ליחידות שדה, ובאוקטובר לעורפיים ותומכי לחימה.');
+    if(tf)mine.push(`התחום שבחרתי (${(CATS[X.d.c]||{}).n||''}) הוא תחום שהקטלוג מכסה: מסלולי טכנולוגיה, סייבר והנדסה. ההכוונה לעתודה האקדמית היא אחד היעדים של תוכניות המצוינות.`);
+    else mine.push(`הקטלוג הרשמי של צה"ל שקראנו עוסק במסלולי טכנולוגיה. על מסלולים אחרים (לחימה, רפואה, חינוך, ועוד) הדפים ב"מתגייסים" לא נפתחו אצלנו, ולכן אין כאן מידע עליהם: את כולם אפשר לראות באתר הרשמי.`);
+    return {why:'השירות הוא חלק מהדרך, ולא הפסקה ממנה. אפשר לכוון אותו לתחום שרוצים ללמוד, ולפעמים הוא גם מקצר את הדרך. ההחלטה הטובה מתחילה בלהבין מתי ממיינים, מה פתוח ומה התנאים.',
+      steps:[{t:'לדעת מתי ממיינים (הציר ההרשמי)',d:'מה קורה בכל שלב, לפי הקטלוג של צה"ל. הפירוט מופיע מתחת.'},...tl,{t:'לבדוק את תוכניות המצוינות שפתוחות לי',d:'התנאים והרישום מפורטים ברשימה. ההכוונה אליהן מתחילה אצל רכז/ת בבית הספר או ברשות המקומית.'},
+        {t:'לבדוק את כל המסלולים באתר הרשמי',d:'אתר "מתגייסים" של צה"ל מרכז את כל המסלולים והיחידות. בודקים שם לפני שממלאים את שאלון ההעדפות.',a:[`data-link="${IDF_SRC.site}"`,'אתר מתגייסים']}],
+      mine,lists:L,watch:[IDF_TL_NOTE,'הקטלוג הוא של שנת הלימודים תשפ"ז. תנאים ומועדים משתנים משנה לשנה, ובכל תוכנית כתוב רק מה שהקטלוג אומר.','חלק מהתוכניות מותנות במגורים ב"יישובי עתידים". הרשימה המלאה באתר התוכנית.'],
+      src:{u:IDF_SRC.u,l:IDF_SRC.n+', נקרא ב-'+dLong(IDF_SRC.read)},done:'הבנתי מתי ממיינים, אילו תוכניות פתוחות לי, ושמרתי את הקישור לאתר הרשמי.'}},
+  teen:(X,pl)=>{
+    const f=X.d.c,tf=['tech','eng','science'].includes(f),L=TEEN.filter(p=>!p.cl&&(p.fl.includes(f))).sort((a,b)=>b.ok-a.ok),hid=TEEN.filter(p=>p.cl&&p.fl.includes(f)).length;
+    const idf=IDF_PROGS.filter(p=>idfOpen(p,X.stg)&&p.fl.includes(f));
+    return {why:`תוכניות מצוינות והעשרה מכירות לי את התחום ${(CATS[f]||{}).n?'של '+CATS[f].n:''} כבר בתיכון, לפני הרשמה לתואר. אף אחת מהן אינה תנאי קבלה, וחלקן נותנות נקודות זכות או יתרון בשירות.`,
+      steps:[{t:'לעבור על התוכניות שמתאימות לתחום שלי',d:'ברשימה למטה, עם מי מפעיל, לאיזו כיתה ואיך מצטרפים.'},{t:'לבדוק מועדי הרשמה',d:'חלקן נסגרות בכיתה ט\' וחלקן נפתחות מדי שנה. בודקים בדף של כל תוכנית.'},{t:'לבחור אחת ולהירשם',d:'אחת טובה עדיפה על שלוש שנפתחו ונעצרו.'}],
+      mine:[hid?`${hid} תוכניות בתחום נסגרו לכיתה שלי לפי הדפים שלהן, ולכן לא מוצגות.`:'',tf?'בתחום שלי יש גם תוכניות של צה"ל לתלמידי תיכון: הן מפורטות בצעד "שירות צבאי".':''].filter(Boolean),
+      lists:[{h:'תוכניות שפתוחות לכיתה שלי',rows:[...L.map(p=>({t:p.n,d:`${p.by} · ${p.g}. ${p.t}`})),...idf.map(p=>({t:p.n,d:`${p.by} · ${p.g}. ${p.reg}.`}))]}],
+      watch:['מועדים, גיל, עלות ותנאי קבלה משתנים משנה לשנה, ולכן לפני כל הרשמה בודקים בדף התוכנית.','הרשימה נקראה מהדפים הרשמיים של התוכניות ומהקטלוג של צה"ל, ולא מכסה את כל מה שקיים.'],
+      done:'בחרתי תוכנית אחת לפחות ויש לי תאריך הרשמה, או שברור לי למה אין כרגע.'}},
   svcPlan:(X)=>({why:'שירות ולימודים לא חייבים להיות שני עולמות נפרדים. מי שמתכנן מראש מגיע לשחרור עם מספרים, מועדים וכיוון, ולא מתחיל מאפס.',
     steps:[{t:'להחליט אם הלימודים מתחילים מיד אחרי השירות או אחרי שנת ביניים',d:'ההחלטה משפיעה על מועדי ההרשמה: בדרך כלל נרשמים לפני השחרור, גם אם הלימודים מתחילים אחריו.'},{t:'לקבוע כמה זמן בשבוע אפשר להשקיע',d:'גם שעה או שתיים בשבוע מספיקות לשמור על קשר עם החומר ועם הציונים.'},{t:'לבחור שלב אחד לכל רבעון',d:'למשל: לתרגל פסיכומטרי, לבדוק מימון, לקבוע יום פתוח.'}],
     mine:[X.start?`לפי הנתונים שהזנתי, הלימודים מתוכננים להתחיל ב-${X.start}.`:'עוד לא קבעתי מתי מתחילים ללמוד.'],watch:['מועדי ההרשמה לא מחכים לשחרור.'],facts:['atuda.deadline','mod.prep'],done:'יש לי תאריך משוער להתחלת הלימודים ושלב אחד לכל רבעון.'}),
@@ -15117,12 +15164,14 @@ function gdModel(pl,t){
 function gdNext(pl,t){const i=pl.tasks.indexOf(t),nx=pl.tasks.slice(i+1).find(x=>!mzDoneT(x)&&!mzOff(x)&&!x.dc);return nx?nx:null}
 function guideHTML(pl,t){
   const g=safe(()=>gdModel(pl,t),null);if(!g)return '';
-  const it=x=>`<li><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.f?factChip(x.f):''}${x.a?`<button type="button" class="linkbtn" ${x.a[0]}>${esc(x.a[1])}</button>`:''}</li>`;
+  const it=x=>`<li><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.f?factChip(x.f):''}${x.a?(/^data-link=/.test(x.a[0])?`<a class="linkbtn" href="${esc(x.a[0].slice(11,-1))}" target="_blank" rel="noopener noreferrer">${esc(x.a[1])}</a>`:`<button type="button" class="linkbtn" ${x.a[0]}>${esc(x.a[1])}</button>`):''}</li>`;
   const nx=gdNext(pl,t);
   return `<div class="gd">${g.why?`<p class="gd-why">${esc(g.why)}</p>`:''}
     ${g.steps.length?`<h3>מה עושים, לפי הסדר</h3><ol class="gd-st">${g.steps.map(it).join('')}</ol>`:''}
     ${g.mine.length?`<h3>במצב שלי</h3><ul class="gd-mine">${g.mine.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${(g.lists||[]).map(l=>`${l.fold?`<details class="gd-more"><summary>${esc(l.h)}</summary>`:`<h3>${esc(l.h)}</h3>`}<ul class="gd-pr">${l.rows.map(r=>`<li><b>${esc(r.t)}</b><span>${esc(r.d)}</span></li>`).join('')||'<li><span>אין כרגע תוכנית מתאימה בנתונים שלנו.</span></li>'}</ul>${l.fold?'</details>':''}`).join('')}
     ${g.watch.length?`<details class="gd-more"><summary>על מה כדאי לשים לב</summary><ul>${g.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
+    ${g.src?`<p class="gd-src">המקור: <a href="${esc(g.src.u)}" target="_blank" rel="noopener noreferrer">${esc(g.src.l)}<span class="sr"> (נפתח בלשונית חדשה)</span></a></p>`:''}
     ${g.done?`<p class="gd-done"><b>איך אדע שסיימתי?</b> ${esc(g.done)}</p>`:''}${nx?`<p class="gd-next"><b>ואחרי זה:</b> ${esc(nx.t)}</p>`:''}</div>`}
 function briefHTML(pl,t,h){
   const hasG=!!(GUIDE[t.id]||ZS[t.id]); /* with a guide, the numbers and the advice are in the guide: the older text stays, folded, as the full details */
@@ -15148,8 +15197,10 @@ function mzCardHTML(pl,t,pk,M,open){
   const main=open?(num?`<button type="submit" form="mzNum" class="btn primary">שמירה</button>`:`<button type="button" class="btn primary" data-kmzopen="${esc(t.id)}" aria-expanded="true" aria-controls="mzOpen">סגירה</button>`)
     :`<button type="button" class="btn primary" data-kmzopen="${esc(t.id)}" aria-expanded="false" aria-controls="mzOpen">${esc(KP.away>=7&&!coachCalm(pth())?'5 דקות: '+mzBtn(t):coachCalm(pth())?'בקטן: '+mzBtn(t):mzBtn(t))}</button>`;
   const zi=t.ic||(ZN[t.z]||{}).ic||'target';
-  return `<div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki(zi)}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">${esc(t.t)}</h2>${why?`<p class="mz-why">${why}</p>`:''}${(L=>L.length&&!open&&!t.wt?`<p class="mz-mt">${L.length} צעדים קטנים</p>`:'')(mtItems(t))}</div></div>${inner}
-    <div class="mz-act">${main}<span class="mz-two"><button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button><button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button></span></div>`}
+  /* an open step (the normal state) has its actions on top, so they are in sight; a closed one has its one button below */
+  const topAct=open?`<div class="mz-act mz-act-top">${num?`<button type="submit" form="mzNum" class="btn primary">שמירה</button>`:`<button type="button" class="btn primary" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button>`}<span class="mz-two">${num?`<button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button>`:''}<button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button><button type="button" class="mz-sec" data-kmzopen="${esc(t.id)}" aria-expanded="true" aria-controls="mzOpen"><span>סגירה</span></button></span></div>`:'';
+  return `<div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki(zi)}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">${esc(t.t)}</h2>${why?`<p class="mz-why">${why}</p>`:''}${(L=>L.length&&!open&&!t.wt?`<p class="mz-mt">${L.length} צעדים קטנים</p>`:'')(mtItems(t))}${open&&!t.wt&&!t.dc&&(coachCalm(pth())||KP.away>=7)?`<p class="mz-mt mz-small">${KP.away>=7&&!coachCalm(pth())?'5 דקות':'בקטן'}: ${esc(mzBtn(t))}</p>`:''}</div></div>${topAct}${inner}
+    ${open?'':`<div class="mz-act">${main}<span class="mz-two"><button type="button" class="mz-sec" data-kmzdone="${esc(t.id)}">${ki('check')}<span>סיימתי</span></button><button type="button" class="mz-sec" data-kmzskip="${esc(t.id)}">${ki('skip')}<span>דלג/י</span></button></span></div>`}`}
 function mzChipHTML(sk){
   if(!sk.length)return '';
   const open=!!KP.mzSkOpen;
@@ -15163,13 +15214,15 @@ function mzEndHTML(pl,pk){
   const w=pk.wait;
   return `<div class="mz-m done calm" id="mzCard" style="--zc:${zDark(pl.cur)}"><div class="mz-hd"><span class="mz-ic" aria-hidden="true">${ki('cal')}</span><div class="mz-tx"><h2 class="mz-t" id="mzH" tabindex="-1">הכול מסודר בינתיים</h2><p class="mz-why">${w?esc(w.line)+'. ':''}אפשר להשתמש בזמן הזה למשהו קטן.</p></div></div>
     <div class="mz-act"><button type="button" class="btn primary" data-vxlab>לשחק עם הציונים</button><span class="mz-two">${addB}<button type="button" class="mz-sec" data-go="sch">${ki('coin')}<span>מלגות והטבות</span></button></span></div></div>`}
+/* the step of the mission is open by default (it can be closed); a step that is a plain wait, or a question, has nothing to open */
+const mzIsOpen=t=>!!t&&!t.dc&&(t.wt?KP.mzOpen===t.id:!(KP.mzClosed||new Set()).has(t.id));
 function mzNowHTML(pl){
   const M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),t=pk.t,sk=mzSkipped(pl).filter(x=>!t||x.id!==t.id),chip=mzChipHTML(sk);
   const undo='';
   if(!t)return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו"><div class="mz-grid">${mzEndHTML(pl,pk)}${chip}</div>${undo}</section>`;
-  const open=KP.mzOpen===t.id;
+  const open=mzIsOpen(t);KP.mzOpen=open?t.id:'';
   /* after a step: what the next one is for, so that the road never just jumps */
-  const wr=KP.mzWrap&&!open?(()=>{const g=safe(()=>gdModel(pl,t),null),w=g&&g.why?g.why:'';return `<p class="mz-wrap" role="status"><b>סיימתי: ${esc(KP.mzWrap)}.</b> הצעד הבא: <b>${esc(t.t)}</b>.${w?` ${esc(w.length>200?w.slice(0,199).replace(/\s+\S*$/,'')+'…':w)}`:''}</p>`})():'';
+  const wr=KP.mzWrap?`<p class="mz-wrap" role="status"><b>סיימתי: ${esc(KP.mzWrap)}.</b> הצעד הבא: <b>${esc(t.t)}</b>${open?'':'.'}${open?', והוא פתוח למטה.':''}</p>`:'';
   return `<section class="mz-now" id="mzNow" aria-label="המשימה עכשיו">${wr}<div class="mz-grid"><div class="mz-m${open?' open':''}" id="mzCard" data-mz="${esc(t.id)}" style="--zc:${zDark(t.z)};--zt:${(ZTH[t.z]||ZTH.g10).bg}">${mzCardHTML(pl,t,pk,M,open)}</div>${chip}</div>${undo}</section>`}
 /* the map: every stage of my road, a friendly trail. The stop I am on is lit (Vecti sits on it), finished stops have a soft tick, the rest are simple stops with a name. Nothing else: no counts, no lists. */
 const zoneDone=z=>z.tasks.every(mzDoneT);
@@ -15289,7 +15342,7 @@ function bpSaveRows(root){
   const all=[...rows,...keep];
   if(!rows.length){toast('כותבים לפחות ציון אחד');return false}
   calcInit();CALC_ROWS=all;store.set('calcRows',CALC_ROWS);
-  const sc=scFrom(all,S.sc&&S.sc.p);S.sc={...(S.sc||{}),b:sc.b,bi:sc.bi,reali:sc.reali,est:S.sc&&S.sc.est?true:false};store.set('scores',S.sc);
+  const sc=scFrom(all,S.sc&&S.sc.p);S.sc={...(S.sc||{}),b:sc.b,bi:sc.bi,bk:sc.b,reali:sc.reali,est:S.sc&&S.sc.est?true:false};store.set('scores',S.sc);
   S.prof={...(S.prof||{})};if(!S.prof.bag)S.prof.bag='full';store.set('prof',S.prof);return true}
 function bpRecoHTML(pl){
   const A=safe(()=>advModel(pl),null),lv=A&&A.levers.find(l=>l.id==='bag');if(!lv)return '';
@@ -15457,7 +15510,10 @@ function mzTipsHTML(pl){
    time line. The dates I type come from the institution's own site (we never invent a deadline); the steps counted back from them go to my calendar as tasks (my-rg-*, my-dr-*). */
 const drStartY=()=>startY()||(today0().getMonth()>=9?today0().getFullYear()+1:today0().getFullYear()); /* the October of the next studies, when I did not pick a year */
 const wzEnsure=P=>{if(!P)return P;if(!P.tb||!P.tb.chk)P.tb={chk:{}};if(!P.rg||!P.rg.docs)P.rg={docs:{}};if(!P.dr||!P.dr.chk)P.dr={chk:{}};if(!P.pp)P.pp={n:3};if(!Array.isArray(P.bp))P.bp=[];return P};
-const wzKeep=L=>{const t=todayISO();return L.filter(x=>x.d>=t)};
+/* steps counted back from a date I typed: one that falls before today is not dropped (the plan would silently lose a step); a task is moved to the coming days, in order, and always before the deadline itself. Sessions of a practice and the deadline itself stay as they are */
+let WZ_SQ=0;
+const wzKeep=L=>{const t=todayISO(),tm=isoD(new Date(today0().getTime()+864e5)),ev=L.filter(x=>x.kind==='event'&&x.d>=t).map(x=>x.d).sort()[0]||'';WZ_SQ=0;let i=0;
+  return L.map(x=>{if(x.d>=t||x.kind&&x.kind!=='task')return x;const d=isoD(new Date(today0().getTime()+(1+i)*864e5));if(ev&&d>=ev)return null;i++;WZ_SQ++;return {...x,d,sq:1}}).filter(x=>x&&x.d>=t)};
 const wzTasks=(prefix,L)=>{const P=pth();if(!P)return 0;cuForget(prefix);P.dates=P.dates.filter(c=>!String(c.id).startsWith(prefix));
   const ok=wzKeep(L);ok.forEach(x=>P.dates.push({id:prefix+x.k,t:x.t,d:x.d,kind:x.kind||'task',...(x.tm?{tm:x.tm}:{}),...(x.len?{len:x.len}:{}),...(x.grp?{grp:x.grp}:{})}));return ok.length};
 /* the days of a practice: seven buttons, an hour, a length. What I choose is kept, and the preview under it shows the dates before anything is added */
@@ -15568,12 +15624,39 @@ document.addEventListener('click',e=>{
   else if(d.wzhub!==undefined)wzOpen('hub')});
 document.addEventListener('submit',e=>{
   const f=e.target;if(f.id==='tbForm'){e.preventDefault();const k=f.dataset.tb,X=safe(plan,null)&&plan().X,v=f.querySelector('input[type=date]').value;if(!X||!TBX[k])return;if(!isoOk(v)){toast('בוחרים תאריך');return}
-    const n=TBX[k].go(v,X);wzPaint(n?`נוספו ${n} שלבים ליומן`:'התאריך כבר עבר',!!n);return}
+    const n=TBX[k].go(v,X),sq=WZ_SQ;wzPaint(n?`נוספו ${n} שלבים ליומן${sq?`. ${sq} מהם היו לפני היום, ולכן הוזזו לימים הקרובים`:''}`:'התאריך כבר עבר',!!n);return}
   if(f.id!=='rgForm'&&f.id!=='drForm')return;e.preventDefault();const P=wzEnsure(pth()),X=safe(plan,null)&&plan().X;if(!P||!X)return;
   const v=f.querySelector('input[type=date]').value;if(!isoOk(v)){toast('בוחרים תאריך');return}
-  if(f.id==='rgForm'){P.rg.close=v;const k=wzTasks('my-rg-',[{k:'a',d:wzBack(v,21),t:'להשלים את המסמכים להרשמה'},{k:'b',d:wzBack(v,10),t:'לבדוק שהכול מוכן: טפסים, ציונים ותשלום'},{k:'c',d:wzBack(v,3),t:'להגיש את ההרשמה'},{k:'d',d:v,t:`סגירת ההרשמה ל${X.I.n}`,kind:'event'}]);wzPaint(k?`נוספו ${k} שלבים ליומן`:'המועד כבר עבר')}
-  else{const k=wzTasks('my-dr-',[{k:'a',d:wzBack(v,14),t:'לאסוף מסמכים להרשמה למעונות'},{k:'b',d:wzBack(v,3),t:'להגיש בקשה למעונות'},{k:'c',d:v,t:'סגירת ההרשמה למעונות',kind:'event'}]);wzPaint(k?`נוספו ${k} שלבים ליומן`:'המועד כבר עבר',!!k)}});
+  if(f.id==='rgForm'){P.rg.close=v;const k=wzTasks('my-rg-',[{k:'a',d:wzBack(v,21),t:'להשלים את המסמכים להרשמה'},{k:'b',d:wzBack(v,10),t:'לבדוק שהכול מוכן: טפסים, ציונים ותשלום'},{k:'c',d:wzBack(v,3),t:'להגיש את ההרשמה'},{k:'d',d:v,t:`סגירת ההרשמה ${lIn(X.I.n)}`,kind:'event'}]);wzPaint(k?`נוספו ${k} שלבים ליומן${WZ_SQ?`. ${WZ_SQ} מהם היו לפני היום, ולכן הוזזו לימים הקרובים`:''}`:'המועד כבר עבר')}
+  else{const k=wzTasks('my-dr-',[{k:'a',d:wzBack(v,14),t:'לאסוף מסמכים להרשמה למעונות'},{k:'b',d:wzBack(v,3),t:'להגיש בקשה למעונות'},{k:'c',d:v,t:'סגירת ההרשמה למעונות',kind:'event'}]);wzPaint(k?`נוספו ${k} שלבים ליומן${WZ_SQ?`. ${WZ_SQ} מהם היו לפני היום, ולכן הוזזו לימים הקרובים`:''}`:'המועד כבר עבר',!!k)}});
 
+/* ================= phase 29: the army, and the excellence programs, from the IDF's own catalog =================
+   The catalog "תוכניות החינוך של צה"ל במסלולי טכנולוגיה לנוער בגילאי חטיבות ביניים ותיכון, תשפ"ז (2026)" was opened and read in full on 2026-12-05 (idf.il). Only what it says is written here: the selection timeline for
+   students (page 19), and each program (pages 6-18) with who it is for, how it is entered and its conditions. The pages of mitgaisim.idf.il and the rest of idf.il could not be opened by our reader (blocked or built by a
+   script), so nothing is written here about tracks, units or conditions that appear only there: for those the road says so and sends to the official site. closed = the program's own page says it is entered in grade 9. */
+const IDF_SRC={u:'https://www.idf.il/media/ay5jimzy/111-11059200239-%D7%A7%D7%98%D7%9C%D7%95%D7%92-%D7%A6%D7%94%D7%9C-%D7%93%D7%99%D7%92%D7%99%D7%98%D7%9C%D7%99-%D7%A1%D7%95%D7%A4%D7%99.pdf',n:'קטלוג תוכניות החינוך של צה"ל במסלולי טכנולוגיה, תשפ"ז',read:'2026-12-05',site:'https://www.mitgaisim.idf.il/'};
+const IDF_TL=[
+  {w:'g11',when:'במהלך כיתה י"א',what:'צו ראשון ויום המא"ה'},
+  {w:'g11',when:'אוגוסט (מותנה ביום המא"ה)',what:'פתיחת שאלון העדפות'},
+  {w:'g12',when:'נובמבר עד פברואר',what:'מיון מתקדם, חציון א\'',note:'למיוני מודיעין: חודש מאי בכיתה י"א. למיוני סיירות: חציון א\' בינואר, חציון ב\' באוקטובר, סמוך לגיוס'},
+  {w:'g12',when:'יוני',what:'קבלת שיבוצים לתפקידי קביעה ואיתור, חציון א\''},
+  {w:'post',when:'יולי עד נובמבר',what:'שיבוץ וגיוס, חציון א\''},
+  {w:'post',when:'יולי עד אוגוסט',what:'מיון מתקדם, חציון ב\''},
+  {w:'post',when:'אוקטובר עד דצמבר',what:'קבלת שיבוצים לתפקידי קביעה ואיתור, חציון ב\''},
+  {w:'post',when:'דצמבר עד אפריל',what:'שיבוץ וגיוס, חציון ב\''}];
+const IDF_TL_NOTE='שאלון ההעדפות נסגר באוקטובר למלש"בים עורפיים ותומכי לחימה, ולמלש"בים שמיועדים ליחידות שדה הוא נסגר שלושה חודשים לפני הגיוס.';
+const IDF_PROGS=[
+  {id:'atidim-eng',n:'עתידיסטים להנדסה',by:'עתידים',fl:['eng','tech','science'],g:'כיתות י\' עד י"ב',reg:'ההרשמה והמיון בכיתה ט\', מחודש נובמבר',closed:1,cond:'4 עד 5 יח"ל במתמטיקה, 4 עד 5 יח"ל באנגלית, הגברה במגמה טכנולוגית או מדעית (יתרון), מגורים ב"יישובי עתידים". המיון: שאלון, מבחן חשיבה מתמטית ולוגית וראיון אישי',t:'לימודי הנדסה ברמה אקדמית (נקודות זכות לתואר), פרויקטים וקורס פסיכומטרי מסובסד, באוניברסיטת בן-גוריון בבאר שבע. לפי הקטלוג התוכנית נותנת יתרון משמעותי בהשתלבות ביחידות העילית ובאקדמיה של צה"ל'},
+  {id:'roboph',n:'רובופיסיקה',by:'עתידים והפקולטה להנדסת חשמל ומחשבים בטכניון',fl:['eng','tech','science'],g:'מודל תלת-שנתי בבתי ספר נבחרים, ומודל שנתי לעולים לכיתה י"ב',reg:'המודל השנתי: הרשמה במהלך כיתה י"א באתר התוכנית. המודל התלת-שנתי הוא של בית הספר, ואי אפשר להצטרף אליו באופן פרטני',closed:0,until:'g11',cond:'מגמת פיזיקה ב-5 יח"ל, מתמטיקה ואנגלית ב-5 יח"ל, מגורים ב"יישובי עתידים"',t:'פיזיקה, מתמטיקה והנדסה בגישה חוקרת, בניית רובוטים וסמינרים בטכניון. לפי הקטלוג: אפשרות להיבחן על פרויקט גמר להכרה ב-45% מציון הבגרות בפיזיקה, 2 עד 4 נקודות זכות בפקולטה להנדסת חשמל ומחשבים בטכניון, וקורס פסיכומטרי מסובסד'},
+  {id:'bom',n:'מגמת בו"ם: ביטחון ומודיעין במסלול איראן',by:'עתידים, מרכז לנוער שוחר מדע באוניברסיטת בן-גוריון',fl:['social','hum','tech'],g:'כיתות י\' עד י"ב',reg:'ההרשמה והמיון בכיתה ט\'',closed:1,cond:'5 יח"ל באנגלית, ממוצע ציונים בתעודה מעל 80, ומגורים ב"יישובי עתידים". יתרון: ציון מעל 80 בערבית, 5 יח"ל במתמטיקה, מקצוע הגברה ריאלי והתנדבות או תנועת נוער',t:'5 יח"ל בפרסית ובמודיעין לתעודת הבגרות, באר שבע או אילת. לפי הקטלוג המגמה פותחת דלתות לגיוס לאגף המודיעין ולעתודה האקדמית'},
+  {id:'magshimim',n:'מגשימים: סייבר ובינה מלאכותית',by:'המרכז לחינוך סייבר',fl:['tech','eng','science'],g:'תלת-שנתית, כיתות י\' עד י"ב, לתלמידים מצטיינים מהפריפריה',reg:'ההרשמה והמיון בכיתה ט\'. נדרשים משימת למידה וראיון, בלי ידע קודם',closed:1,cond:'לא נדרש ידע קודם',t:'רשתות, מערכות הפעלה, הנדסת תוכנה והגנת סייבר. לפי הקטלוג: בוגרים מקבלים זימונים למסלולי המיון של יחידות טכנולוגיות, ובהן יחידה 8200 ויחידה 81 של אמ"ן, יחידת לוטם וחטיבת ההגנה בסייבר של אגף התקשוב, וקורס פסיכומטרי מסובסד'},
+  {id:'mamriot',n:'ממריאות: מצוינות בסייבר לנערות',by:'המרכז לחינוך סייבר ושותפים',fl:['tech','eng','science'],g:'תלת-שנתית, כיתות י\' עד י"ב, לתלמידות',reg:'ההרשמה והמיון בכיתה ט\'. משימת למידה וראיון, בלי ידע קודם',closed:1,cond:'לא נדרש ידע קודם',t:'תכנות בדגש על פייתון, רשתות והגנה בסייבר. בוגרות מקבלות זימונים למסלולי המיון של יחידות טכנולוגיות מובחרות'},
+  {id:'nitzanim',n:'ניצנים',by:'בית הספר למחשוב של צה"ל',fl:['tech','eng'],g:'שלוש שנים, כיתות י\' עד י"ב, בבית הספר של החניך',reg:'שלב א\': מבחן מיון וראיון. שלב ב\': רישום ותשלום דמי הרשמה. הקטלוג לא מציין באיזו כיתה נרשמים, ולכן בודקים באתר התוכנית',closed:0,cond:'מבחן מיון וראיון',t:'כתיבת קוד בפייתון, בינה מלאכותית ופיתוח תוכנה, ואפשרות (בשיתוף בית הספר) לבגרות ב-5 יח"ל במדעי המחשב. ליווי אישי לשירות משמעותי'},
+  {id:'odem',n:'אודם',by:'משרד הביטחון (מפא"ת) בשותפות צה"ל, שב"כ והמוסד',fl:['eng','tech','science'],g:'תיכון פנימייתי בקצרין, כיתות י\' עד י"ב, ואחריו תואר בהנדסת חשמל בטכניון',reg:'המיון בכיתה ט\', בין דצמבר למאי. אפשר לגשת בלי ידע קודם',closed:1,cond:'מיועדת לברי גיוס. הקבלה מותנית במעבר המיון ובהתאמה לשירות צבאי',t:'לפי הקטלוג: מימון מלא של המדינה (כולל מגורים ומלגה), ושירות ביטחון של 6 שנים (3 חובה ו-3 קבע) ביחידות הפיתוח הטכנולוגי בצה"ל, בשב"כ ובמוסד'},
+  {id:'racheesh',n:'המאיץ הרשותי',by:'צה"ל והרשויות המקומיות',fl:['eng','tech','science','social','hum','health','biz','teach','design'],g:'כיתות י"א ועד י"ב',reg:'דרך רכזי המאיץ ברשות המקומית',closed:0,cond:'מיועד לבנות ובני הפריפריה בעלי נתוני איכות גבוהים',t:'לפי הקטלוג: רכזי המאיץ פועלים להרחבת הפוטנציאל של בנות ובני הפריפריה לשירות משמעותי ולמסלולי האקדמיה והטכנולוגיה בצה"ל'}];
+/* is the program still open to me: not closed in grade 9, and not past its own last grade (the annual model of Robophysics is entered during grade 11) */
+const idfOpen=(p,stg)=>!p.closed&&(!p.until||(['g10','g11'].includes(stg)&&stg<=p.until));
+const idfPhase=stg=>{const s=(S.prof||{}).stage;return s==='pre'?'post':stg==='g12'?'g12':'g11'};
 /* ================= phase 7: the planning centre, and four more plans (service, open day, English, the first year) =================
    One list of everything the companion plans, each card opening its plan; the steps of a plan are counted back (or forward) from a date I type from the institution's own page. */
 const wzFwd=(iso,n)=>wzBack(iso,-n);
@@ -15587,7 +15670,7 @@ const TBX={
   od:{t:'יום פתוח',ic:'compass',pre:'my-od-',d:'להכין שאלות לפני, ולסכם אחרי',
     intro:'מקלידים את תאריך היום הפתוח מאתר המוסד, ואני מוסיף תזכורת להכין שאלות ותזכורת לסכם.',ask:'מתי היום הפתוח (לפי אתר המוסד)?',btn:'לבנות לי שלבים',get:()=>cpGet('od').u,
     go(v,X){return wzTasks(this.pre,this.plan(v,X))},
-    plan(v,X){return [{k:'a',d:wzBack(v,7),t:`להכין שאלות ליום הפתוח ב${X.I.n}`},{k:'b',d:v,t:`יום פתוח ב${X.I.n}`,kind:'event'},{k:'c',d:wzFwd(v,1),t:'לכתוב מה אהבתי, מה הפריע לי ומה עוד לבדוק'}]},
+    plan(v,X){return [{k:'a',d:wzBack(v,7),t:`להכין שאלות ליום הפתוח ${bIn(X.I.n)}`},{k:'b',d:v,t:`יום פתוח ${bIn(X.I.n)}`,kind:'event'},{k:'c',d:wzFwd(v,1),t:'לכתוב מה אהבתי, מה הפריע לי ומה עוד לבדוק'}]},
     list:[['q1','איך נראה יום לימודים רגיל בתואר, ומה העומס'],['q2','מה עושים הבוגרים, ואיפה הם עובדים'],['q3','אילו קורסים בשנה הראשונה, ואיך נראית המערכת'],['q4','איך מקבלים מקום במעונות ומה האפשרויות לדירה'],['q5','מה עושים אם קשה: עזרה בלימודים, שעות קבלה ותמיכה'],['q6','לדבר עם סטודנט או סטודנטית מהתואר ולשאול מה הם היו רוצים לדעת מראש']]},
   eng:{t:'אנגלית',ic:'globe',pre:'my-en-',d:'תרגול קצר וקבוע לפני מבחן האנגלית',
     intro:'בוחרים עד מתי אני רוצה להיות מוכן, ואני בונה מפגשי תרגול קצרים ביומן.',ask:'עד מתי אני רוצה להיות מוכן באנגלית?',btn:'לבנות לי מפגשי תרגול',days:1,get:()=>cpGet('eng').u,
@@ -15598,7 +15681,7 @@ const TBX={
   yr:{t:'השנה הראשונה',ic:'cap',pre:'my-yr-',d:'ההתחלה, הקורסים והשגרה',
     intro:'מקלידים את תאריך תחילת הלימודים מאתר המוסד, ואני בונה את השבועות שלפניו ואת השגרה בשבועות הראשונים.',ask:'מתי מתחילים הלימודים (לפי אתר המוסד)?',btn:'לבנות לי לוח',days:1,get:()=>cpGet('yr').u,
     go(v,X){return wzTasks(this.pre,this.plan(v,X))},
-    plan(v,X){const c=cpGet('yr'),L=[{k:'a',d:wzBack(v,21),t:`להירשם לקורסים של הסמסטר הראשון ב${X.I.n}`},{k:'b',d:wzBack(v,10),t:'לבדוק ימי היכרות וללכת אליהם'},{k:'c',d:wzBack(v,3),t:'לארגן תיק, מחשב וחומרים ליום הראשון'},{k:'d',d:v,t:'היום הראשון ללימודים',kind:'event'}];
+    plan(v,X){const c=cpGet('yr'),L=[{k:'a',d:wzBack(v,21),t:`להירשם לקורסים של הסמסטר הראשון ${bIn(X.I.n)}`},{k:'b',d:wzBack(v,10),t:'לבדוק ימי היכרות וללכת אליהם'},{k:'c',d:wzBack(v,3),t:'לארגן תיק, מחשב וחומרים ליום הראשון'},{k:'d',d:v,t:'היום הראשון ללימודים',kind:'event'}];
       const s0=new Date(v+'T00:00:00');s0.setDate(s0.getDate()-s0.getDay());let first=true;
       for(let w=0;w<6;w++)c.d.forEach(dy=>{const d=new Date(s0);d.setDate(d.getDate()+7*w+dy);const iso=isoD(d);if(iso<v)return;L.push({k:'s'+w+'d'+dy,d:iso,t:first?'שגרת לימוד: לקבוע שעות קבועות לשבוע':'שגרת לימוד: מפגש קבוע של סיכום וחזרה',kind:'study',grp:'my-yr-g',...(c.tm?{tm:c.tm}:{}),...(c.len?{len:c.len}:{})});first=false});return L},
     list:[['a','להכיר שני סטודנטים בשבוע הראשון'],['b','לדעת איפה ומתי שעות הקבלה של המרצים'],['c','לשמור עותק דיגיטלי של כל המסמכים']]}
@@ -15687,13 +15770,19 @@ function rdPanelHTML(pl){
   const S0=mzStops(pl),x=rdSel(pl,S0),z=x.z,all=z.tasks.filter(t=>!mzOff(t)),M=safe(()=>mtModel(pl),null),cur=(safe(()=>mzPick(pl,M),{})||{}).t,curId=cur?cur.id:'',hs=/^g1[012]$/.test(pl.X.stg);
   const open=all.filter(t=>!mzDoneT(t)),done=all.filter(mzDoneT),full=(KP.rdx||[]).includes(z.id),K=x.st==='cur'?4:3;
   const ord=[...open.filter(t=>t.id===curId),...open.filter(t=>t.id!==curId)],show=full?[...ord,...done]:ord.slice(0,K),hid=full?0:ord.length-show.length;
+  /* every step is open, with its guide, and can be closed; the step that is the mission now is open on the right, so its row is only a pointer to it */
   const card=t=>{const d=mzDoneT(t),c=t.id===curId&&x.st==='cur',late=t.due&&!d&&!t.approx;
-    return `<li><button type="button" class="rt-c${d?' done':c?' cur':''}${t.dc?' dc':''}" data-jmn="${esc(t.id)}"><span class="rt-ci" aria-hidden="true">${d?ki('check'):ki(t.ic||z.ic||'flag')}</span><span class="rt-ct"><b>${esc(t.t)}</b><small>${c?'עכשיו':d?'בוצע':late?esc(dueN(t)):t.dc?'החלטה':''}</small></span></button></li>`};
+    const head=`<span class="rt-ci" aria-hidden="true">${d?ki('check'):ki(t.ic||z.ic||'flag')}</span><span class="rt-ct"><b>${esc(t.t)}</b><small>${c?'עכשיו':d?'בוצע':late?esc(dueN(t)):t.dc?'החלטה':''}</small></span>`;
+    if(c||d)return `<li><button type="button" class="rt-c${d?' done':' cur'}${t.dc?' dc':''}" data-jmn="${esc(t.id)}">${head}</button></li>`;
+    const op=!(KP.rtc||new Set()).has(t.id);
+    return `<li><details class="rt-x" data-rtx="${esc(t.id)}"${op?' open':''}><summary class="rt-c${t.dc?' dc':''}">${head}<span class="rt-tg" aria-hidden="true">${ki('chevd')}</span></summary><div class="rt-body">${op?safe(()=>rvStepDetail(pl,t),''):''}</div></details></li>`};
   const more=full?`<li class="rt-mi"><button type="button" class="rt-c rt-more" data-rdx="${esc(z.id)}" aria-expanded="true"><span class="rt-ct"><b>להציג פחות</b></span></button></li>`
     :hid>0||done.length?`<li class="rt-mi"><button type="button" class="rt-c rt-more" data-rdx="${esc(z.id)}" aria-expanded="false"><span class="rt-ci" aria-hidden="true">${ki('more')}</span><span class="rt-ct"><b>${hid>0?`עוד ${hid} ${hid===1?'צעד':'צעדים'}`:`${done.length} ${done.length===1?'צעד שבוצע':'צעדים שבוצעו'}`}</b><small>${hid>0&&done.length?`${done.length} בוצעו`:'לחיצה להצגה'}</small></span></button></li>`:'';
   const bey=hs&&x.st==='cur'?`<li><button type="button" class="rt-c rt-bey" data-jmbey><span class="rt-ci" aria-hidden="true">${ki('star')}</span><span class="rt-ct"><b>הרחבת אופקים</b><small>אופציונלי</small></span></button></li>`:'';
   return `<section class="rt-p" id="rdPanel" aria-labelledby="rtH" style="--zc:${zDark(z.id)}"><div class="rt-ph"><div><h2 id="rtH">${esc(z.t)}</h2><p>${esc((ZN[z.id]||{}).s||'')}</p></div><button type="button" class="linkbtn" data-jmz="${esc(z.id)}">על השלב</button></div>
     <ul class="rt-g">${show.map(card).join('')}${more}${bey}</ul></section>`}
+document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.matches||!d.matches('details.rt-x'))return;const id=d.dataset.rtx,pl=safe(plan,null);if(!id)return;KP.rtc=KP.rtc||new Set();
+  if(d.open){KP.rtc.delete(id);const b=d.querySelector('.rt-body');if(b&&!b.innerHTML.trim()&&pl){const t=pl.tasks.find(x=>x.id===id);if(t)b.innerHTML=safe(()=>rvStepDetail(pl,t),'')}}else KP.rtc.add(id)},true);
 function rdRefresh(pl){const a=$('#rdStrip'),b=$('#rdPanel');if(a)a.outerHTML=rdStripHTML(pl);if(b)b.outerHTML=rdPanelHTML(pl)}
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('[data-rdz],[data-rdx]');if(!b)return;const pl=safe(plan,null);if(!pl)return;
@@ -15840,7 +15929,7 @@ function mzSaveNums(){
   const b=parseFloat(($('#mzB')||{}).value),p=Math.round(+(($('#mzP')||{}).value)),est=!!($('#mzE')||{}).checked,hb=b>=55&&b<=100,hp=p>=200&&p<=800;
   if(!hb&&!hp){toast('כותבים ממוצע בין 55 ל-100 או פסיכומטרי בין 200 ל-800, או לוחצים "סיימתי"');return}
   const sc={...(S.sc||{})},prof={...(S.prof||{})};
-  if(hb){sc.b=Math.round(b*10)/10;if(est)sc.est=true;else delete sc.est;if(!prof.bag)prof.bag='full'}
+  if(hb){sc.b=Math.round(b*10)/10;delete sc.bi;delete sc.bk;delete sc.reali;delete sc.u;if(est)sc.est=true;else delete sc.est;if(!prof.bag)prof.bag='full'} /* a typed average replaces the ones computed from the grades by subject */
   if(hp){sc.p=p;if(est){sc.estP=true;if(!prof.psy||prof.psy==='no')prof.psy='plan'}else{delete sc.estP;prof.psy='has'}}
   S.sc=sc;store.set('scores',sc);S.prof=prof;store.set('prof',prof);toast(est?'נשמר כציונים צפויים':'הציונים נשמרו');
   mzComplete('numbers')}
@@ -15850,7 +15939,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest&&e.target.closest('[data-kmzopen]')){KP.mzWrap='';const w=$('.mz-wrap');if(w)w.remove()}
   const a=e.target.closest&&e.target.closest('[data-kmzopen],[data-kmzdone],[data-kmzskip],[data-kmzundo],[data-kmzsk],[data-kmzpick],[data-kmzun],[data-kmzstop]');if(!a)return;
   const d=a.dataset,P=pth();
-  if(d.kmzopen!==undefined){KP.mzOpen=KP.mzOpen===d.kmzopen?'':d.kmzopen;const c=$('#mzCard'),pl=plan();if(c&&pl){const M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M);if(pk.t){c.classList.toggle('open',KP.mzOpen===pk.t.id);c.innerHTML=mzCardHTML(pl,pk.t,pk,M,KP.mzOpen===pk.t.id);const f=$('#mzCard [data-kmzopen]');if(f)f.focus({preventScroll:true})}}return}
+  if(d.kmzopen!==undefined){KP.mzClosed=KP.mzClosed||new Set();const wtk=/^wt:/.test(d.kmzopen),was=wtk?KP.mzOpen===d.kmzopen:!KP.mzClosed.has(d.kmzopen);if(!wtk){if(was)KP.mzClosed.add(d.kmzopen);else KP.mzClosed.delete(d.kmzopen)}KP.mzOpen=was?'':d.kmzopen;const c=$('#mzCard'),pl=plan();if(c&&pl){const M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M);if(pk.t){const op=mzIsOpen(pk.t);KP.mzOpen=op?pk.t.id:'';c.classList.toggle('open',op);c.innerHTML=mzCardHTML(pl,pk.t,pk,M,op);const f=$('#mzCard [data-kmzopen]');if(f)f.focus({preventScroll:true})}}return}
   if(d.kmzdone!==undefined){mzComplete(d.kmzdone);return}
   if(d.kmzskip!==undefined){mzSkip(d.kmzskip);return}
   if(d.kmzundo!==undefined){mzUndo();return}
@@ -15863,7 +15952,7 @@ document.addEventListener('click',e=>{
     const was=!tip.hidden;document.querySelectorAll('.mz-tip').forEach(x=>x.hidden=true);
     const nd=z.tasks.filter(t=>!mzDoneT(t)&&t.due&&t.n>=0).sort((a,b)=>a.n-b.n)[0];tip.textContent=(a.dataset.st==='done'?'סיימת: ':'בשלב הזה: ')+(ZN[z.id]||{}).s+(nd&&a.dataset.st!=='done'?` · ${nd.t}: ${dShort(nd.due)}`:'');tip.hidden=was}});
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'&&!KP.mzSkOpen&&KP.mzOpen&&!KP.labOpen&&e.target.closest&&e.target.closest('#mzCard')){e.preventDefault();KP.mzOpen='';const pl=plan(),M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),c=$('#mzCard');if(c&&pk.t){c.classList.remove('open');c.innerHTML=mzCardHTML(pl,pk.t,pk,M,false);const f=$('#mzCard [data-kmzopen]');if(f)f.focus({preventScroll:true})}return}
+  if(e.key==='Escape'&&!KP.mzSkOpen&&KP.mzOpen&&!KP.labOpen&&e.target.closest&&e.target.closest('#mzCard')){e.preventDefault();const pl=plan(),M=safe(()=>mtModel(pl),null),pk=mzPick(pl,M),c=$('#mzCard');KP.mzClosed=KP.mzClosed||new Set();if(pk.t)KP.mzClosed.add(pk.t.id);KP.mzOpen='';if(c&&pk.t){c.classList.remove('open');c.innerHTML=mzCardHTML(pl,pk.t,pk,M,false);const f=$('#mzCard [data-kmzopen]');if(f)f.focus({preventScroll:true})}return}
   if(e.key!=='Escape'||!KP.mzSkOpen)return;e.preventDefault();KP.mzSkOpen=false;const l=$('#mzSkL'),b=$('#mzSk');if(l)l.hidden=true;if(b){b.setAttribute('aria-expanded','false');b.focus()}});
 /* the extra rows at the bottom: one open at a time, never open by themselves, not remembered */
 document.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.classList||!d.classList.contains('mz-acc')||!d.open)return;
@@ -16435,7 +16524,7 @@ function labV(X){ /* the verdict of the current scenario, or an error code */
   const t={d:X.P.d,i:X.P.i},f=labFinal(t),sc=scFrom(f.rows,f.P,t.i);
   if(X.q.tier===0)return {v:verdict(t,sc,false),sc,f};
   if(!f.rows.length)return {err:'rows',sc,f};
-  if(UNI_RULES[t.i]&&X.q.tier===1&&!(sc.bi&&sc.bi[t.i]))return {err:'units',sc,f};
+  if(UNI_RULES[t.i]&&X.q.tier===1&&!biOf(sc,t.i))return {err:'units',sc,f};
   return {v:verdict(t,sc,false),sc,f}}
 function labVerdictHTML(X){
   const L=labV(X),I=X.I,box=(k,ic,h,s)=>`<div class="kp-v ${k}"><span class="kp-vi">${ki(ic)}</span><div><b>${h}</b><span>${s}</span></div></div>`;
@@ -16532,7 +16621,7 @@ function labSaveAll(kind){
       if(est){sc.estP=true;if(!prof.psy||prof.psy==='no')prof.psy='plan'}else{delete sc.estP;prof.psy='has'}}
     else{const est=want&&!realB,rows=labBase(),x=scFrom(rows,LAB.p);
       if(LAB.mode==='rows'){calcInit();CALC_ROWS=rows.map(r=>({...r}));store.set('calcRows',CALC_ROWS)}
-      sc.b=x.b;sc.bi=x.bi;sc.reali=x.reali;msg.push('ממוצע בגרות '+fmt(x.b,2));
+      sc.b=x.b;sc.bi=x.bi;sc.bk=x.b;sc.reali=x.reali;msg.push('ממוצע בגרות '+fmt(x.b,2));
       if(est||(prof.bag&&!BAG_EQUIV(prof)))sc.est=true;else delete sc.est;
       if(!prof.bag)prof.bag='full'}});
   const est=want;
@@ -16956,8 +17045,13 @@ function cuAgendaHTML(L,done){
   const chips=`<div class="cu-fl" role="group" aria-label="מה להראות">${CU_LAYERS.filter(([k])=>k==='all'||cnt(k)>0||KC.f===k).map(([k,l])=>`<button type="button" class="chip${KC.f===k?' on':''}" data-cu="ly:${k}" aria-pressed="${KC.f===k}">${l} <span class="num">${cnt(k)}</span></button>`).join('')}</div>`;
   const late=V.filter(cuLate),R=V.filter(x=>!cuLate(x)),parts=[],mon={};
   if(late.length)parts.push(`<div class="cu-gp late"><h3 class="cu-gh">מחכים לך <span class="num">${late.length}</span></h3><ul class="ce-l">${late.map(x=>ceRow(x,{date:1})).join('')}</ul></div>`);
-  R.forEach(x=>(mon[x.d.slice(0,7)]=mon[x.d.slice(0,7)]||[]).push(x));
-  Object.keys(mon).sort().forEach(m=>{const [yy,mm]=m.split('-').map(Number);parts.push(`<div class="cu-gp"><h3 class="cu-gh">${HMON[mm-1]} ${yy}</h3><ul class="ce-l">${mon[m].map(x=>ceRow(x,{date:1})).join('')}</ul></div>`)});
+  /* a plan that made many sessions (preparation for the psychometric, English practice) is one line with its sessions inside, not forty lines: the list stays about what needs my attention */
+  const ser={};R.forEach(x=>{if(x.kind==='study'&&x.grp)(ser[x.grp]=ser[x.grp]||[]).push(x)});
+  const bigS=new Set(Object.keys(ser).filter(g=>ser[g].length>=5)),done0=new Set();
+  const serRow=g=>{const L2=ser[g],a=L2[0],z=L2[L2.length-1],base=String(a.t).split(':')[0],perW=Math.round(L2.length/Math.max(1,(new Date(z.d)-new Date(a.d))/6048e5+1)*10)/10,shown=L2.slice(0,2);
+    return `<li class="ce-ser"><details><summary><span class="ce-sb"><b>${esc(base)}</b><small>${L2.length} מפגשים, ${esc(dShort(a.d))} עד ${esc(dShort(z.d))}${perW?` · בערך ${perW} בשבוע`:''}</small></span></summary><ul class="ce-l">${L2.map(x=>ceRow(x,{date:1})).join('')}</ul></details></li>`};
+  R.forEach(x=>{if(x.kind==='study'&&bigS.has(x.grp)){if(!done0.has(x.grp)){done0.add(x.grp);const m=x.d.slice(0,7);(mon[m]=mon[m]||[]).push({ser:x.grp,d:x.d})}return}(mon[x.d.slice(0,7)]=mon[x.d.slice(0,7)]||[]).push(x)});
+  Object.keys(mon).sort().forEach(m=>{const [yy,mm]=m.split('-').map(Number);parts.push(`<div class="cu-gp"><h3 class="cu-gh">${HMON[mm-1]} ${yy}</h3><ul class="ce-l">${mon[m].map(x=>x.ser?serRow(x.ser):ceRow(x,{date:1})).join('')}</ul></div>`)});
   const body=parts.join('')||'<div class="cu-empty"><b>אין כאן כלום עדיין, וזה בסדר.</b><p>אפשר להתחיל במשהו קטן: משימה, שעות למידה או מועד בחינה שמסמנים.</p></div>';
   const dn=done.length?`<details class="cu-dn"${KC.dn?' open':''}><summary>בוצעו <span class="num">${done.length}</span></summary><ul class="ce-l">${done.map(x=>ceRow(x,{date:1})).join('')}</ul></details>`:'';
   return `${chips}${body}${dn}`}
@@ -17205,9 +17299,9 @@ function meFieldsHTML(mode,keys){
   return MEQ().filter(q=>keys.includes(q.k)).map(q=>`<div class="field kp-mq" ${q.t==='date'?`id="kpEndW"${q.hide&&q.hide()?' style="display:none"':''}`:''}><label ${q.t==='date'?'id="kpEndL" for="kpEnd"':''}>${q.q}</label>${q.h?`<span class="hint">${q.h}</span>`:''}${q.t==='date'?endField():meChips(q,mode==='prof'?p[q.k]:meVal(q.k),attr)}</div>`).join('')}
 /* the date I finish school or service (P.end, on the path like the start year): a date input, a way to clear it, and what follows from it */
 const endRange=()=>{const t=today0(),a=new Date(t),b=new Date(t);a.setFullYear(a.getFullYear()-5);b.setFullYear(b.getFullYear()+5);const f=x=>isoOf(x.getFullYear(),x.getMonth()+1,x.getDate());return [f(a),f(b)]};
-const endTitle=()=>stageNow()==='svc'?'סיום השירות שלי':GRD[stageNow()]?'סיום י"ב שלי':stageNow()==='after'?'יום השחרור שלי':`התאריך שבו אני ${gx('מסיים','מסיימת','מסיים/ת')}`;
+const endTitle=()=>isPre()?'השחרור הצפוי שלי':stageNow()==='svc'?'סיום השירות שלי':GRD[stageNow()]?'סיום י"ב שלי':stageNow()==='after'?'יום השחרור שלי':`התאריך שבו אני ${gx('מסיים','מסיימת','מסיים/ת')}`;
 /* the question follows the stage: a finished event is not asked in the future tense. For an adult or a gap-year path ("other") it means nothing, so it is not shown unless a date is already there */
-const endQ=()=>{const s=stageNow();return s==='after'?'מתי השתחררתי?':s==='svc'?`מתי אני ${gx('מסיים','מסיימת','מסיים/ת')} את השירות?`:GRD[s]?`מתי אני ${gx('מסיים','מסיימת','מסיים/ת')} את י"ב?`:'מתי אני מסיים/ת את י"ב או את השירות?'};
+const endQ=()=>{const s=stageNow();return isPre()?'מתי אני מצפה להשתחרר?':s==='after'?'מתי השתחררתי?':s==='svc'?`מתי אני ${gx('מסיים','מסיימת','מסיים/ת')} את השירות?`:GRD[s]?`מתי אני ${gx('מסיים','מסיימת','מסיים/ת')} את י"ב?`:'מתי אני מסיים/ת את י"ב או את השירות?'};
 const END_MSG='התאריך מחוץ לטווח. אפשר לבחור תאריך מחמש השנים האחרונות ועד חמש השנים הקרובות';
 function endLabelSync(){const l=$('#kpEndL'),w=$('#kpEndW'),hide=stageNow()==='other'&&!meVal('end');if(l)l.textContent=endQ();if(w)w.style.display=hide?'none':''}
 function endHint(){const P=pth(),v=P&&P.end;if(!v)return '';const n=daysTo(v);
@@ -17545,6 +17639,7 @@ const NORM={
   scores(v){if(!isObj(v))return;const o={};
     if(nin(v.p,200,800))o.p=v.p;if(nin(v.b,1,200))o.b=v.b;
     if(isObj(v.bi)){const bi={};Object.keys(v.bi).slice(0,12).forEach(k=>{if(/^[\w-]{1,30}$/.test(k)&&nin(v.bi[k],1,200))bi[k]=v.bi[k]});if(Object.keys(bi).length)o.bi=bi}
+    if(nin(v.bk,1,200))o.bk=v.bk;
     ['reali','est','estP'].forEach(k=>{if(typeof v[k]==='boolean')o[k]=v[k]});
     return o.p||o.b?o:null},
   calcRows:rowsNorm,
