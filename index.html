@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oIz7VHnPXppvxqHrTHfvca8tydcqLjmJ0L70abFEiX8=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-yykq4ppv+ExwEtcLVzbg9BJ3FR0IFPmeHDZDwd6A8Jg=' 'sha256-pFLCMYXKJL+UxWdQXxv0KdzQLSHkqPU8Thl+HCk01OE='; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src https://wgarkvjbwzmpdvvrsrni.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'"><!-- CSP: the one inline script is allowed by its hash. After ANY edit of the script run `node tools/csp-hash.js --write` (docs/accounts/README.md); without it the browser blocks the site. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>וקטור | הכוונה ללימודים וקריירה בישראל</title>
 <meta name="description" content="וקטור: הכוונה ללימודים וקריירה בישראל, עם נתונים רשמיים ומקורות לכל נתון">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23E8590C'/%3E%3Cpath d='M28.5 28.5 13.5 13.5M13.5 22.5V13.5h9' fill='none' stroke='%23fff' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28.5' cy='28.5' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
@@ -7785,7 +7785,7 @@ function admitSectionHTML(d,offerHTML){
   L.sort((a,b)=>(a.c?IST_RANK[a.c.s]:3)-(b.c?IST_RANK[b.c.s]:3)||(INST[a.o.i].k==='u'?0:1)-(INST[b.o.i].k==='u'?0:1)||INST[a.o.i].n.localeCompare(INST[b.o.i].n,'he'));
   const row=it=>`<li class="ckr ${it.s}"><span class="cki" aria-hidden="true">${CKI[it.s]}</span><div><b>${esc(it.t)}</b><span class="sr">${it.s==='yes'?' (יש לי)':it.s==='no'?' (צריך להשלים)':''}</span>${it.how?`<small>${esc(it.how)}</small>`:''}${it.src?`<a class="cite" href="${it.src}" target="_blank" rel="noopener">מקור</a>`:''}</div></li>`;
   const status=x=>{if(x.c){const no=x.c.items.filter(i=>i.s==='no');return {c:x.c.s,t:x.c.s==='yes'?'אפשר להתקבל':x.c.s==='no'?'חסר: '+no.slice(0,2).map(i=>i.t).join(', ')+(no.length>2?' ועוד':''):'צריך לבדוק'}}
-    return d.th[x.o.i]?{c:'th',t:'יש סף קבלה מפורסם'}:{c:'na',t:'אין לנו סף מפורסם, בדקו באתר המוסד'}};
+    return d.th[x.o.i]?{c:'th',t:'יש סף קבלה מפורסם'}:{c:'na',t:'את הסף בודקים באתר המוסד'}};
   const items=L.map(x=>{const t=status(x);return `<li><details class="inst" id="ic-${x.o.i}"><summary><b>${esc(INST[x.o.i].n)}</b><span class="inst-st ${t.c}">${esc(t.t)}</span></summary><div class="inst-d">${x.c?`<ul class="ckl">${x.c.items.map(row).join('')}</ul>`:''}${offerHTML(x.o)}</div></details></li>`});
   return `<section class="blk admit" id="admit"><h2>איך מתקבלים</h2>
     <p class="intro">${prof?`לפי הפרופיל שלכם: ${esc(profileSummary())}. <button class="linkbtn" data-prof>עריכת הפרופיל</button>`:`כל מוסד קובע לבד. פתחו מוסד כדי לראות מה הסף ומה צריך.`}</p>
@@ -10344,7 +10344,7 @@ const QA_I=[
 [304,"life-institution.9c5b20","study","איך יודעים שתוכנית אקדמית מאושרת ושהתואר מוכר?","כדי לדעת שתוכנית מאושרת ושהתואר מוכר כדאי לבדוק באתר המל\"ג ברשימת המוסדות והתוכניות המאושרות ולבקש מהמוסד לפרט את סטטוס ההכרה. מוסד מוכר עלול להציע גם תוכנית שאינה מקנה תואר מוכר. אין לנו נתון על כל התוכניות. כדאי להשוות את שם התוכנית ברשימת המל\"ג לשם בהצעה ולשאול בכתב."],
 [304,"life-institution.5bfab5","other","קמפוס קטן ואישי או גדול ואנונימי: מה מתאים לאיזה סוג אדם?","קמפוס קטן ואישי מתאים למי שאוהב קהילה, קשר קרוב עם מרצים וקבוצות קטנות, וקמפוס גדול ואנונימי מתאים למי שמעדיף עצמאות, מגוון קורסים וחיי קמפוס. אפשר להסתגל לשניהם, ואין אחד שמתאים לכולם. כדאי לבקר בקמפוסים, לשוחח עם סטודנטים ולבדוק אילו שירותי תמיכה קיימים."],
 [305,"life-money.185b3a","money","כמה עולה בפועל שנה של לימודים כולל ספרים, נסיעות ודיור, ולא רק שכר הלימוד?","העלות בפועל כוללת מעבר לשכר הלימוד גם דיור, נסיעות, ספרים וציוד, אוכל ובילויים, ובדרך כלל דיור הוא ההוצאה הגדולה ביותר. אין לנו נתון רשמי אחיד, והוא משתנה בין ערים ומוסדות. כדי לתכנן כדאי לחשב תקציב חודשי לפי מגורים ונסיעות ולהוסיף כרית ביטחון. כדאי לשאול סטודנטים מה ההוצאות שלהם בפועל."],
-[305,"life-money.5a985f","money","איך מוצאים מלגות שמתאימות לי, ובאיזו תקופה של השנה מגישים בקשות?","אפשר למצוא מלגות באתר המוסד (לשכת הסטודנטים וקרנות), בדף המלגות והזכויות באתר, בקרנות פרטיות ובעמותות, ובאגף לחיילים משוחררים.{ft:veterans.benefits} מועדי ההגשה משתנים, ובחלקם ההגשה היא לפני תחילת השנה. כדאי לעקוב אחרי מועדים בחודשים שלפני הלימודים ובסמסטר הראשון ולהגיש לכמה מלגות, כי חלקן דורשות מסמכים ומכתבי המלצה."],
+[305,"life-money.5a985f","money","איך מוצאים מלגות שמתאימות לכם, ובאיזו תקופה של השנה מגישים בקשות?","אפשר למצוא מלגות באתר המוסד (לשכת הסטודנטים וקרנות), בדף המלגות והזכויות באתר, בקרנות פרטיות ובעמותות, ובאגף לחיילים משוחררים.{ft:veterans.benefits} מועדי ההגשה משתנים, ובחלקם ההגשה היא לפני תחילת השנה. כדאי לעקוב אחרי מועדים בחודשים שלפני הלימודים ובסמסטר הראשון ולהגיש לכמה מלגות, כי חלקן דורשות מסמכים ומכתבי המלצה."],
 [305,"life-money.11f665","money","הלוואה למימון לימודים: מתי היא סבירה ומתי הופכת לנטל?","הלוואה סבירה כשהיא מכסה חלק מהעלות, התנאים הוגנים והלימודים מובילים לתחום עם סיכוי טוב לעבודה, וההחזר החודשי ניתן לתכנון. היא הופכת לנטל כשהחוב גדול ביחס להכנסה הצפויה, הריבית גבוהה או הלימודים נפסקים. אין לנו נתון על הכנסה מובטחת. כדאי להשוות הלוואות, לחשב החזר חודשי לפי שכר צפוי ולהעדיף מלגות ועבודה חלקית."],
 [305,"life-money.da111a","money","מעונות או דירה שכורה עם שותפים: מה ההבדל בעלות ובחוויה?","מעונות נותנים קרבה לקמפוס, קהילה ולעיתים עלות נמוכה יותר ויציבות, אבל פחות פרטיות וחופש. דירה שכורה עם שותפים נותנת גמישות ופרטיות, אבל גם עלויות משתנות, חוזים ושותפים שיכולים להשפיע על התקופה. אין לנו נתון על ההפרש בעלות, והוא תלוי בעיר. כדאי להשוות הצעות ולשאול דיירים בשני סוגי המגורים."],
 [305,"life-money.b841bd","money","אפשר ללמוד בלי תמיכה כספית מההורים, ומה המציאות של מי שעושה את זה?","אפשר ללמוד בלי תמיכה כספית מההורים, אבל זה דורש תכנון: עבודה חלקית, מלגות, הטבות לחיילים משוחררים וכרית כספית. המציאות קשה יותר: פחות זמן ללמוד ויותר לחץ. אין לנו נתון רשמי. מה שעוזר: לבחור מוסד עם מלגות ומעונות, לבקש סיוע מהיחידה לסטודנטים ולתכנן עומס. כדאי לשוחח עם סטודנטים שעושים זאת."],
@@ -13060,7 +13060,7 @@ const instKA=(I,label,cls)=>KA(I.site||I.che,I.site?label:'דף המוסד במ�
 /* the coverage line of a degree page: what the data holds for this program, in plain words */
 function tierBox(d){const t=degTier(d),k=tierKey(t);
   const msg={num:'לתואר הזה יש ספי קבלה מספריים רשמיים לפחות במוסד אחד. במוסדות אחרים ייתכן שיש רק טקסט, או שאין נתון.',txt:'לתואר הזה יש תנאי קבלה בטקסט שפורסם באתר המוסד, בלי סף מספרי שאפשר לחשב ממנו.',
-    open:'התואר נלמד באוניברסיטה הפתוחה. לפי הידיעון שלה אין בה תנאי קבלה, אבל לא מצאנו לכך אישור ממקור נוסף.'+factChip('openu.open'),none:'עדיין אין לנו סף מפורסם לתוכנית הזו.'+(t==='gen'?' יש תנאי קבלה כלליים של המוסד, והם מופיעים בכרטיס של המוסד למטה.':'')+' בכל כרטיס מופיע מה שכן ידוע וקישור לדף המוסד.'}[k];
+    open:'התואר נלמד באוניברסיטה הפתוחה. לפי הידיעון שלה אין בה תנאי קבלה, אבל לא מצאנו לכך אישור ממקור נוסף.'+factChip('openu.open'),none:'את הסף של התוכנית הזו בודקים באתר המוסד.'+(t==='gen'?' יש תנאי קבלה כלליים של המוסד, והם מופיעים בכרטיס של המוסד למטה.':'')+' בכל כרטיס מופיע מה שכן ידוע וקישור לדף המוסד.'}[k];
   return `<div class="ft-tier">${tierTag(d,1)}<p>${msg}</p><span class="ft-err"><button type="button" class="btn soft sm" data-ftr="tier|${d.id}">מצאתי טעות</button></span></div>`}
 function covStats(){
   const c={num:0,txt:0,none:0,open:0,gen:0,total:DEG.length,offers:0,collOffers:0,collInst:new Set(),teachNone:0};
@@ -13603,7 +13603,7 @@ function reqItems(X){
       if(q.th&&q.th.calc)it.push({s:'na',t:'המחשבון הרשמי של המוסד',d:'מחשבים בו את הסכם לפי כל הרכיבים, כולל ציוני המשנה.',src:q.th.calc,sl:'המחשבון הרשמי'})}
     if(q.routes.length||!V.pubBest)it.push({s:V.ok===true?'yes':V.ok===false?'no':'na',t:'דרכי קבלה שפורסמו באתר המוסד',d:q.routes.length?`${q.routes.length===1?'דרך אחת':q.routes.length+' דרכים'} לפי מספרים, והשאר בכרטיס הדרישות. הנוסח המחייב הוא באתר המוסד.`:'התנאים שפורסמו מפורטים למטה, ואין בהם סף מספרי שאפשר לחשב ממנו.',
       src:q.srcs[0],sl:'תנאי הקבלה באתר המוסד'})}
-  else it.push({s:'na',t:'לא פורסם סף קבלה מספרי',d:'המוסד לא פרסם סף שאפשר לחשב ממנו. מציגים את ממוצע המתקבלים בעבר, שהוא סימן ולא תנאי.'});
+  else it.push({s:'na',t:'את התנאים בודקים באתר המוסד',d:'מוצג ממוצע המתקבלים בעבר, והוא סימן ולא תנאי.'});
   {const F=bagFacts();(q.lvl||[]).forEach(r=>it.push(lvlItem(bagCheck(r,F))))} /* the level the program asks for in a subject: yes, no (only when a number I entered contradicts it) or not entered yet */
   const eng=engLevel(V);
   it.push({s:X.M.eng?'yes':'na',t:`אנגלית${eng?': רמת '+eng:''}`,d:'מדצמבר 2026 רמת האנגלית נבדקת באמירנט ולא בפסיכומטרי. כל מוסד קובע אם הציון נדרש לקבלה, ולכן בודקים בתנאי הקבלה של התוכנית.',f:'amir.mandatory',src:NITE.amir,sl:'מאל"ו: אמירנט'});
@@ -13681,7 +13681,7 @@ function standing(X){
     if(V.ok===false&&V.pubBest)return {k:'mid',h:'מתחת לתנאי המינימום',s:`${V.pubBest.cond.filter(c=>c.ok===false).map(c=>c.t).join(', ')}. זה תנאי שנדרש בנוסף לסף, והציון הנוכחי עוד נמוך ממנו.`};
     if(V.pubBest&&!V.closest)return {k:'na',h:`הסף שפורסם: ${fmt(V.pubBest.v,V.pubBest.v%1?2:0)}`,s:`הסף ב${V.pubBest.lbl||V.scale} מחושב גם מציוני משנה, ולכן אי אפשר לחשב אותו כאן מהציונים שהוזנו. ${V.pubBest.cond.length?'התנאים הנוספים נבדקים בכרטיס "דרישות".':'בודקים אותו במחשבון של המוסד.'}`};
     if(V.closest){const r=V.closest.r;return {k:'mid',h:'יש דרך קרובה',s:`הדרך הקרובה ביותר: ${r.p?'פסיכומטרי '+r.p:''}${r.p&&r.b?' ו':''}${r.b?'ממוצע בגרות '+r.b:''}${r.gp>0?` (${stMiss(r.gp)} בפסיכומטרי)`:''}${r.gb>0?` (חסרות ${r.gb} נקודות בממוצע)`:''}.`}}
-    return {k:'na',h:'אין חישוב אוטומטי',s:'התנאים שפורסמו לא מאפשרים חישוב אוטומטי מהציונים. עוברים עליהם באתר המוסד ומסמנים כאן מה כבר סגור.'}}
+    return {k:'na',h:'התנאים באתר המוסד',s:'עוברים על התנאים באתר המוסד ומשווים לציונים שלכם.'}}
   const b=X.q.bench,bB=benchB(X.sc,X.P.i);
   if(b&&((b.p&&X.sc.p)||(b.b&&X.sc.b))){const dp=b.p&&X.sc.p?X.sc.p-b.p:null,db=b.b&&bB?Math.round((bB-b.b)*10)/10:null;
     return {k:'na',h:'אין סף שפורסם',s:`ביחס לממוצע המתקבלים בעבר${dp!=null?`, הפסיכומטרי ${dp>=0?'גבוה ב-'+dp:'נמוך ב-'+(-dp)}`:''}${db!=null?`${dp!=null?' והבגרות':', הבגרות'} ${db>=0?'גבוהה ב-'+db:'נמוכה ב-'+(-db)}`:''}. זה סימן ולא סף.${b.b&&X.sc.b&&!bB?' את ממוצע הבגרות שלי לא משווים לממוצע המשוקלל שלהם, כי שלי עוד בלי בונוסים.':''}`}}
@@ -13719,14 +13719,14 @@ function planBuild(){
   const dcAdd=(k,zid)=>{const D=DCS[k],c=dcGet(k),o=D.o.find(x=>x.k===c);add(zid,{id:'dc_'+k,dc:k,ic:'compass',t:D.t,s:o?'בחרתי: '+o.t:D.s,done:!!o,body:()=>''})};
 
   /* ----- the first zone: where I am now ----- */
-  if(isPre()&&Z.svc)add(Z.svc,{id:'idfTracks',ic:'shield',t:'לפני הגיוס: איך ממיינים ואיזה מסלולים פתוחים לי',s:'ציר המיון והשיבוץ של צה"ל',body:()=>''});
-  add(Z.now,{id:'goal',nm:1,ic:'target',t:`בחרתי יעד: ${d.n}`,s:`${I.n}${P.auto?' (מוסד לדוגמה)':''}`,done:true,
-    body:()=>`<p>היעד שלי הוא <b>${esc(d.n)}</b> ${bIn(I.n)}. כל התוכנית כאן בנויה סביב היעד הזה.${P.auto?' זה מוסד לדוגמה: בכלי "מה עוד אפשר?" אפשר להוסיף ליעדים שלי מוסד אחר לאותו תואר.':''}</p>${BTNS([KB(`data-open="${d.id}"`,'לעמוד התואר'),...(P.auto?[KB('data-kgo="opt"','מוסדות נוספים לאותו תואר')]:[])])}`});
+  if(isPre()&&Z.svc)add(Z.svc,{id:'idfTracks',ic:'shield',t:'לפני הגיוס: איך ממיינים ואיזה מסלולים פתוחים לכם',s:'ציר המיון והשיבוץ של צה"ל',body:()=>''});
+  add(Z.now,{id:'goal',nm:1,ic:'target',t:`היעד: ${d.n}`,s:`${I.n}${P.auto?' (מוסד לדוגמה)':''}`,done:true,
+    body:()=>`<p>היעד הוא <b>${esc(d.n)}</b> ${bIn(I.n)}. כל התוכנית כאן בנויה סביב היעד הזה.${P.auto?' זה מוסד לדוגמה: בכלי "מה עוד אפשר?" אפשר להוסיף ליעדים שלי מוסד אחר לאותו תואר.':''}</p>${BTNS([KB(`data-open="${d.id}"`,'לעמוד התואר'),...(P.auto?[KB('data-kgo="opt"','מוסדות נוספים לאותו תואר')]:[])])}`});
   /* the numbers come first: without them nothing else can be measured, and with them the next step is clear */
   const nbasis=V.tier===1&&X.real?(V.basis==='plain'?'ממוצע רגיל, בלי בונוסים':V.basis==='part'?`${mtUnits(X.rows.reduce((a,r)=>a+r.u,0))}, צריך 20`:''):'';
-  add(Z.now,{id:'numbers',nm:1,ic:'chart',t:X.real?'הציונים שלי במערכת':'להזין את הציונים שלי (גם צפויים)',s:X.real?([X.sc.p?`פסיכומטרי ${X.sc.p}${X.sc.estP?' (צפוי)':''}`:'',X.sc.b?`ממוצע בגרות ${fmt(X.sc.b,2)}${S.sc&&S.sc.est?' (צפוי)':''}`:'',nbasis].filter(Boolean).join(', ')||'ציוני בגרות שהזנתי'):'בלי מספרים אי אפשר לדעת כמה חסר',done:X.real,
+  add(Z.now,{id:'numbers',nm:1,ic:'chart',t:X.real?'הציונים במערכת':'להזין את הציונים (גם צפויים)',s:X.real?([X.sc.p?`פסיכומטרי ${X.sc.p}${X.sc.estP?' (צפוי)':''}`:'',X.sc.b?`ממוצע בגרות ${fmt(X.sc.b,2)}${S.sc&&S.sc.est?' (צפוי)':''}`:'',nbasis].filter(Boolean).join(', ')||'ציוני בגרות שהזנתי'):'בלי מספרים אי אפשר לדעת כמה חסר',done:X.real,
     body:()=>`${nbasis?`<p>${V.basis==='plain'?'הממוצע שהוזן הוא ממוצע רגיל. כדי שהחישוב יכלול את הבונוסים של יחידות מוגברות, מזינים ציון לכל מקצוע (יחידות וציון).':'כדי לחשב ממוצע עם בונוסים צריך לפחות 20 יחידות לימוד. מזינים עוד מקצועות, ומיד רואים איפה הסכם עומד.'}</p>`:''}<p>${X.real?'המספרים שלי שמורים. מעכשיו כל תואר מראה כמה כבר יש וכמה חסר. קיבלתי ציון חדש, או שיפרתי בגרות? מעדכנים אותם בכלי "כמה חסר לי?", ושם נשמרים בפרופיל והמסלול כולו מתעדכן.':'אין צורך בציונים סופיים. הערכה מספיקה כדי לראות את הצעד הראשון: אפשר להתחיל מהערכה או מציונים צפויים, ולראות מה צריך כדי להתקבל. כשיהיו ציונים אמיתיים, מעדכנים.'}</p>${BTNS([KB('data-kgo="lab"',X.real?'לעדכון הציונים':'להזנת הציונים','primary'),KB('data-go="calc"','מחשבון ממוצע בגרות'),KB('data-prof','הפרופיל שלי')])}`});
-  add(Z.now,{id:'know',ic:'doc',t:'להבין מה נדרש כדי להתקבל',s:q.tier===0?'אין תנאי קבלה, לפי הידיעון':q.tier===1?`סף רשמי: ${fmt(V.thr,V.thr%1?2:0)} ב${V.scale}`:q.tier===2?'דרכי קבלה שפורסמו':'לא פורסם סף מספרי',
+  add(Z.now,{id:'know',ic:'doc',t:'להבין מה נדרש כדי להתקבל',s:q.tier===0?'אין תנאי קבלה, לפי הידיעון':q.tier===1?`סף רשמי: ${fmt(V.thr,V.thr%1?2:0)} ב${V.scale}`:q.tier===2?'דרכי קבלה שפורסמו':'התנאים באתר המוסד',
     body:()=>`${reqHTML(X)}${cycleNote(P.i)}${famTip(X)}${BTNS([KB('data-kgo="lab"','לבדוק כמה חסר לי','primary'),q.srcs[0]?KA(q.srcs[0],'תנאי הקבלה באתר המוסד'):'',q.th&&q.th.calc?KA(q.th.calc,'המחשבון הרשמי של המוסד'):''].filter(Boolean))}`});
   /* phase 4d: the companion. For a person with grades who is not yet over the threshold, a step that plans the improvement itself: which subjects, to what grade, at which sitting. It goes to the calendar. */
   const lever=q.tier===1&&X.real&&X.hasP&&V.ok===false;
@@ -13765,7 +13765,7 @@ function planBuild(){
         add(Z.ready,{id:'psyReg',ic:'pen',t:'להירשם לבחינה הפסיכומטרית',s:np?`ההרשמה למועד ${np.lbl} נסגרת ${inN(np.n)}`:'נרשמים באתר מאל"ו',due:np?np.reg:null,df:np?'psy.date.'+np.id:'',
           body:()=>`<p>בוחרים מועד ונרשמים באתר מאל"ו. אפשר להיבחן שוב בכל מועד: אין הגבלה על מספר הפעמים.${factChip('psy.retake')}</p>${UL([`ההרשמה הרגילה עולה ${fact('psy.fee.reg')} (מדצמבר 2026)${factChip('psy.fee.reg')}`,`הרשמה מאוחרת עולה ${fact('psy.fee.late')}, ולא בכל מועד היא מוצעת${factChip('psy.fee.late')}`,`הרשמה ביום הבחינה עולה ${fact('psy.fee.day')}, ולא בכל מועד היא מוצעת${factChip('psy.fee.day')}`])}${psyTip(X)}${q.fl.noPsy||(q.tier>=2&&instKind(P.i)==='c')?'<p class="kp-tip">בחלק מהמכללות והתוכניות אפשר להתקבל גם בלי פסיכומטרי (למשל לפי ממוצע בגרות או אחרי מכינה). בודקים בתנאי הקבלה של התוכנית שבחרתי לפני שמתחייבים לבחינה.</p>':''}${sessHTML(X)}${BTNS([KA(NITE.reg,'להרשמה באתר מאל"ו','primary'),KB('data-kmark="psyReg"',M.psyReg?'✓ נרשמתי':'נרשמתי למועד')])}`});
         const goalP=P.goalP||(V.tier===1&&V.needP!=null&&isFinite(V.needP)&&V.needP<=800?V.needP:0);
-        add(Z.ready,{id:'prep',ic:'rocket',t:'להתכונן לבחינה',s:goalP?`היעד שלי: פסיכומטרי ${goalP}${P.goalP?'':', לפי הבגרות שלי'}`:'בחינות להתנסות ותרגול קבוע',
+        add(Z.ready,{id:'prep',ic:'rocket',t:'להתכונן לבחינה',s:goalP?`היעד: פסיכומטרי ${goalP}${P.goalP?'':', לפי הבגרות שלי'}`:'בחינות להתנסות ותרגול קבוע',
           body:()=>`<p>ההכנה הכי יעילה היא תרגול על בחינות מלאות בתנאי אמת. כדאי להתחיל כמה שבועות לפני המועד, ולהקדיש קצת זמן כל כמה ימים במקום הכול ביום אחד.</p>${UL(['בחינות להתנסות רשמיות באתר מאל"ו','לתרגל את החלק הכמותי ואת החלק המילולי בנפרד, ואחר כך יחד','לשמור את הציון הראשון כנקודת התחלה: אפשר לשפר בבחינה חוזרת'])}${hoursLine(X)}${BTNS([KA(NITE.prep,'בחינות להתנסות','primary'),KB('data-kmark="prep"',M.prep?'✓ התחלתי להתכונן':'התחלתי להתכונן')])}`});
         add(Z.ready,{id:'psy',nm:1,ic:'bolt',t:'להיבחן ולקבל ציון',s:M.psyReg&&np?`הבחינה: ${np.days}`:'אחרי הבחינה מזינים את הציון',due:np&&M.psyReg?np.d:null,df:np?'psy.date.'+np.id:'',
           body:()=>`<p>הציונים נשלחים למוסדות ולנבחנים תוך 45 ימים לכל היותר מיום הבחינה (לפי מאל"ו).${factChip('psy.results')} כשהציון מגיע, מזינים אותו כאן, והמסלול כולו מתעדכן.</p>${scoreForm()}`});
@@ -13798,7 +13798,7 @@ function planBuild(){
     const ex=extras(X);
     if(ex.length)add(Z.ready,{id:'ext',ic:'star',t:ex.length===1?ex[0].t:'דרישות נוספות מעבר למספרים',s:ex.length===1?'דרישה נוספת מעבר למספרים':ex.map(e=>e.t).join(' · '),
       body:()=>`${ex.map(e=>`<p><b>${e.t}.</b> ${e.d}</p>`).join('')}${q.lines.length?`<p>מתוך התנאים שפורסמו:</p>${UL(q.lines.filter(l=>RQF.iv.test(l)||RQF.test.test(l)||RQF.port.test(l)||RQF.prep.test(l)||RQF.mor.test(l)).slice(0,5).map(esc))}`:''}${BTNS([KB('data-kmark="ext"',M.ext?'✓ מסודר':'סימון: מסודר'),q.srcs[0]?KA(q.srcs[0],'תנאי הקבלה באתר'):''].filter(Boolean))}`});
-    if(['g10','g11','g12'].includes(stg))add(Z.ready,{id:'idfTracks',ic:'shield',t:'שירות צבאי: איך ממיינים ואיזה מסלולים פתוחים לי',s:'ציר המיון של צה"ל ותוכניות המצוינות (קטלוג רשמי)',body:()=>''});
+    if(['g10','g11','g12'].includes(stg))add(Z.ready,{id:'idfTracks',ic:'shield',t:'שירות צבאי: איך ממיינים ואיזה מסלולים פתוחים לכם',s:'ציר המיון של צה"ל ותוכניות המצוינות (קטלוג רשמי)',body:()=>''});
     if(['g10','g11','g12'].includes(stg))add(Z.ready,{id:'atuda',ic:'shield',t:'לבדוק עתודה אקדמית (אם מתאים)',s:'ההרשמה בדרך כלל בכיתה י"ב (לא אומת)',
       /* no date and no countdown: the closing date is not confirmed, the text sends to the IDF page */
       body:()=>`<p>בעתודה האקדמית לומדים תואר לפני השירות ואחר כך משרתים שירות מקצועי. ההרשמה מיועדת בדרך כלל לתלמידי י"ב.${factChip('atuda.grade12')} הפרטים שלהלן לפי אתר "מתגייסים" של צה"ל, ועוד לא אומתו מחדש:</p>${UL([`נדרש פסיכומטרי. הציון המינימלי להמשך המיונים ${fact('atuda.min')}${factChip('atuda.min')}`,`נדרשים תנאי קבלה לפי המקצוע וקבלה למוסד אקדמי${factChip('atuda.bagrut')}`,`השאלון באתר נפתח בקיץ ונסגר ${fact('atuda.deadline')} (נבדק לאחרונה במחזור הקודם). את התאריך המדויק למחזור שלי בודקים באתר צה"ל${factChip('atuda.deadline')}`,`אחרי האישור הסופי מתגייסים לפי הנוהל שמפרסם צה"ל, ומשרתים אחרי הלימודים${factChip('atuda.induction')}`,`לפני האישור הסופי אין חובה לשלם שכר לימוד או מקדמה${factChip('atuda.tuition')}`])}${tip('המועדים משתנים משנה לשנה. את הנוסח המחייב קוראים באתר "מתגייסים".')}${BTNS([KA(IDF_ATUDA,'עתודה אקדמית באתר צה"ל','primary'),KB('data-kmark="atuda"',M.atuda?'✓ בדקתי':'בדקתי, מתאים או לא')])}`});
@@ -13810,7 +13810,7 @@ function planBuild(){
     body:()=>`<p>${prof2certText(X.prof)}${['handesai','foreign'].includes(X.prof.bag)?'':factChip('mod.prep')}</p>${['handesai','foreign'].includes(X.prof.bag)?'':bagBlock({all:true,max:6,how:true})}${BTNS([KA(NEED_SRC.mod,'מכינות קדם-אקדמיות (משרד הביטחון)','primary'),KB('data-kmark="cert"',M.cert?'✓ יש לי תעודה':'סיימתי, יש לי תעודה')])}`});
 
   /* ----- before registration ----- */
-  if(['g10','g11','g12'].includes(stg))add(Z.mid,{id:'teen',ic:'star',t:'תוכניות מצוינות והעשרה שמתאימות לי',s:'לתלמידי תיכון, בתחום שבחרתי',body:()=>''});
+  if(['g10','g11','g12'].includes(stg))add(Z.mid,{id:'teen',ic:'star',t:'תוכניות מצוינות והעשרה שמתאימות לכם',s:'לתלמידי תיכון, בתחום שבחרתי',body:()=>''});
   add(Z.mid,{id:'openDay',ic:'compass',t:'להכיר את המוסד מקרוב',s:'יום פתוח, סיור או שיחה עם סטודנטים',
     body:()=>`<p>ימים פתוחים של מוסדות נערכים בדרך כלל לפני תקופת ההרשמה ובמהלכה, והמועדים מתפרסמים באתר המוסד. אפשר גם לשאול סטודנטים ובוגרים ישירות.</p>${BTNS([instKA(I,'לאתר המוסד','primary'),KB(`data-kfq="deg:${d.id}"`,'לשאול בפורום'),KB('data-kmark="openDay"',M.openDay?'✓ הייתי':'הייתי / התעדכנתי')])}`});
   /* ----- service: the road continues ----- */
@@ -13826,9 +13826,9 @@ function planBuild(){
     body:()=>`${altHTML(X)}${BTNS([KB('data-kgo="opt"','לכל האפשרויות','primary'),KB('data-kmark="planB"',M.planB?'✓ בחרתי גיבוי':'בחרתי גיבוי')])}`});
   add(Z.reg,{id:'docs',ic:'doc',t:'להכין את המסמכים להרשמה',s:'כדי לא להיתקע ברגע האחרון',
     body:()=>`${UL(['תעודת זהות','גיליון ציונים או תעודת בגרות (אפשר להפיק דיגיטלית ב-gov.il)','ציון פסיכומטרי וציון אמירנט: לבדוק באתר המוסד איך הם מועברים','תיק עבודות, מכתבים או אישורים אם נדרשים בתוכנית','דמי רישום: הסכום מופיע באתר המוסד'])}${BTNS([KA(EDU.cert,'גיליון ציונים דיגיטלי','primary'),KA(NITE.reg,'מאל"ו: העברת ציונים'),KB('data-kmark="docs"',M.docs?'✓ מוכן':'סימון: מוכן')])}`});
-  add(Z.reg,{id:'story',ic:'bag',t:'לבנות את הסיפור שלי',s:(P.story||'').trim()?'התחלתי לכתוב, אפשר להמשיך':'מה שאני רוצה שיכירו ממני',
+  add(Z.reg,{id:'story',ic:'bag',t:'לבנות את הסיפור שלכם',s:(P.story||'').trim()?'התחלתי לכתוב, אפשר להמשיך':'מה שאני רוצה שיכירו ממני',
     body:()=>storyHTML(X)});
-  add(Z.reg,{id:'schol',go:'sch',ic:'coin',t:'לבדוק מלגות וזכויות שמתאימות לי',s:schSeenOn()?'בדקתי בעמוד המלגות':'חלק מהמלגות נסגרות לפני תחילת השנה',done:schSeenOn()||!!M.schol,
+  add(Z.reg,{id:'schol',go:'sch',ic:'coin',t:'לבדוק מלגות וזכויות שמתאימות לכם',s:schSeenOn()?'בדקתי בעמוד המלגות':'חלק מהמלגות נסגרות לפני תחילת השנה',done:schSeenOn()||!!M.schol,
     body:()=>`<p>בעמוד המלגות והזכויות רואים אילו מלגות והטבות עשויות להתאים לי לפי מה שסיפרתי, ואפשר לעקוב שם אחרי מועדי ההגשה שלי. הרשימה לא מבטיחה זכאות: את התנאים והסכומים בודקים באתר הגוף המעניק.</p>${schNextLine()}${BTNS([KB('data-go="sch"','למרכז המלגות והזכויות','primary'),KB('data-kmark="schol"',M.schol?'✓ בדקתי':'סימון: בדקתי')])}`});
   add(Z.reg,{id:'reg',ic:'pen',t:'להירשם לתואר',s:regWindow(X),
     body:()=>`<p>ההרשמה נעשית באתר ${esc(I.n)}. ${regWindow(X,1)}${instKind(P.i)==='u'&&!q.open?factChip('reg.pattern'):''}${q.open?factChip('openu.open'):''}</p>${regInfoHTML(X)}${tip('כשמתפרסם מועד סגירת ההרשמה, כדאי להוסיף אותו ליומן. כך שום דבר לא נופל בין הכיסאות.')}${dateAdd()}${BTNS([instKA(I,'לאתר המוסד','primary'),KB('data-kmark="reg"',M.reg?'✓ נרשמתי':'נרשמתי לתואר')])}`});
@@ -13899,7 +13899,7 @@ function regChips(X){const i=X.P.i,f=X.fam,med=f==='med'||f==='dent';
 function regInfoHTML(X){
   const R=REGD[X.P.i],f=X.fam;if(!R)return '';
   const sp=f==='med'||f==='dent'?R.med:f==='arch'?R.arch:'';
-  return `<div class="kp-tip"><b>${esc(X.I.n)}, ${R.cy} (המחזור האחרון שפורסם):</b> ${esc(R.txt)}${sp?` ${esc(sp)}`:''} <a href="${esc(R.src)}" target="_blank" rel="noopener">מקור</a>. המועדים לשנה שלי מתפרסמים באתר המוסד, והם משתנים משנה לשנה.${regChips(X)}</div>`}
+  return `<div class="kp-tip"><b>${esc(X.I.n)}, ${R.cy} (המחזור האחרון שפורסם):</b> ${esc(R.txt)}${sp?` ${esc(sp)}`:''} <a href="${esc(R.src)}" target="_blank" rel="noopener">מקור</a>. המועדים לשנה שלכם מתפרסמים באתר המוסד, והם משתנים משנה לשנה.${regChips(X)}</div>`}
 function prof2certText(p){return p.bag==='handesai'?'מוסדות רבים מקבלים הנדסאים בתנאים מיוחדים, והם מופיעים בעמוד התואר.':p.bag==='foreign'?'צריך הכרה בתעודה מחו"ל, והתנאים שונים בכל מוסד.':'הדרך הנפוצה: מכינה קדם-אקדמית, שמאפשרת להשלים בגרות או להתקבל לפי ציון המכינה. משוחררי צה"ל עשויים להיות זכאים למימון.'}
 /* where the numbers I entered stand against what the program asks, in words for the step. gaps: a number of mine contradicts the program (the only thing that is "missing");
    unk: asked and not entered yet; enter: what the lab still needs to count my average exactly. An empty list of rows says nothing is missing: it says nothing is known */
@@ -14416,7 +14416,7 @@ function thrLine(x){const V=x.X.V,f=v=>fmt(v,v%1?2:0);
   if(V.tier===0)return 'אין תנאי קבלה, לפי הידיעון';
   if(V.tier===1&&V.thr)return V.score!=null?`${V.scale} שלי ${f(V.score)} · הסף ${f(V.thr)}`:`הסף: ${f(V.thr)} ב${V.scale}`;
   if(V.tier===2)return V.pubBest?`סף שפורסם: ${f(V.pubBest.v)} ב${V.pubBest.lbl||V.scale}`:'כמה דרכי קבלה שפורסמו';
-  return 'לא פורסם סף מספרי'}
+  return 'התנאים באתר המוסד'}
 /* ================= phase 3h: the home of my paths. A hero with Vecti, ONE card to continue where I stopped, the questionnaire as one row, my paths as a short list.
    Numbers, thresholds and dates live inside each path; here only where I am and what is next. ================= */
 /* where I am in one path: the stage (one chip) and one line: the mission, or what we wait for */
@@ -14445,7 +14445,7 @@ document.addEventListener('click',e=>{
 
 /* ================= the road page as steps (phase 5): a slim timeline of the stages, ONE large card for the step I am on, the tools of this stage, the rest folded =================
    The map is still there as an overview ("מבט על המסלול", a tool that opens on demand and returns to where I was). Every step, date and link is the plan's own (plan(), focusHTML). */
-const ST_TOOL={lab:['chart','בדיקת ציונים','כמה חסר לי ואיך סוגרים','data-vxlab'],opt:['compass','מה עוד אפשר?','מוסדות ותארים נוספים לפי הציונים','data-ktab="opt"'],sch:['coin','מלגות','מה מתאים לי ומה המועדים','data-kgoto="sch"'],teen:['star','הרחבת אופקים','תוכניות והתנסויות שמתאימות לי','data-kteen'],map:['map','מבט על המסלול','כל השלבים והצעדים במפה','data-ktab="map"']};
+const ST_TOOL={lab:['chart','בדיקת ציונים','כמה חסר לי ואיך סוגרים','data-vxlab'],opt:['compass','מה עוד אפשר?','מוסדות ותארים נוספים לפי הציונים','data-ktab="opt"'],sch:['coin','מלגות','מה מתאים לי ומה המועדים','data-kgoto="sch"'],teen:['star','הרחבת אופקים','תוכניות והתנסויות שמתאימות לכם','data-kteen'],map:['map','מבט על המסלול','כל השלבים והצעדים במפה','data-ktab="map"']};
 const ST_BY={g10:['teen','lab'],g11:['teen','lab'],g12:['lab','opt'],svc:['teen','sch'],prep:['lab','opt'],reg:['opt','sch','lab'],go:['sch']};
 function stepsHTML(pl){
   safe(()=>coachScoreCheck(pl));
@@ -14786,7 +14786,7 @@ document.addEventListener('click',e=>{
   if(!P||!own(DCS,k)||!DCS[k].o.some(o=>o.k===v))return;
   const sheet=!!b.closest('.jm-sheet');P.dc=P.dc||{};if(P.dc[k]===v)delete P.dc[k];else P.dc[k]=v;pthSave();PLC=null;KP.mzFocus='';KP.mzOpen='';
   if(sheet)closeOv(true);mzRefresh({focus:true})});
-const BR_PLAN={bag:'לתכנן שיפור בגרויות ביומן',psy:'לבחור מועד ולתכנן הכנה ביומן',eng:'לתכנן תרגול ביומן',od:'לתכנן את היום הפתוח ביומן',rg:'לתכנן את ההגשה ביומן',sch:'למלגות שמתאימות לי',svc:'לתכנן שלבים עד השחרור',dorm:'לתכנן מגורים ביומן',yr:'לתכנן את השנה הראשונה'};
+const BR_PLAN={bag:'לתכנן שיפור בגרויות ביומן',psy:'לבחור מועד ולתכנן הכנה ביומן',eng:'לתכנן תרגול ביומן',od:'לתכנן את היום הפתוח ביומן',rg:'לתכנן את ההגשה ביומן',sch:'למלגות שמתאימות לכם',svc:'לתכנן שלבים עד השחרור',dorm:'לתכנן מגורים ביומן',yr:'לתכנן את השנה הראשונה'};
 const BR_LAB=['bagImp','prep','psyReg','psyRe','psy','thr','know','bagCore','eng'];
 /* where I stand against the goal, in numbers (the threshold of the institution, my score, what is missing); the same numbers the grade lab uses */
 function needsHTML(pl,t){
@@ -14849,15 +14849,15 @@ function advModel0(pl){
   const X=pl.X,V=X.V,rows=X.rows||[],sc=X.sc||{},I=advB(mtShort(X.I)).slice(1),D=X.d.n,P=sc.p&&!sc.estP?sc.p:(sc.p||0),B=V.B||0,t={d:X.P.d,i:X.P.i},tier=X.q.tier;
   const M={kind:'',head:'',facts:[],levers:[],miss:[],where:[],rec:[],req:[],cert:null,note:'',stage:X.stg,tier};
   const lab=`${D} ב${I}`;/* I: the institution without the preposition's letter, so that "ב${I}" is right with and without the article */
-  if(tier===0){M.kind='open';M.head=`ב${lab} אין לנו סף קבלה בציונים. מה שחשוב כאן הוא הצעדים שבדרך: הרשמה בזמן, ואם יש, ראיון או תיק.`;return M}
+  if(tier===0){M.kind='open';M.head=`ל${lab} אין סף קבלה בציונים, לפי הידיעון. מה שחשוב כאן הוא הצעדים שבדרך: הרשמה בזמן, ואם יש, ראיון או תיק.`;return M}
   const needsG=()=>{if(!rows.length)M.miss.push({t:'להזין את הציון בכל מקצוע בגרות',s:'ככה החישוב מדויק לפי הנוסחה של כל מוסד, ואפשר לראות מה כדאי לשפר',a:'data-vxlab'})};
   const units=rows.reduce((a,r)=>a+r.u,0);
   /* the length of the road to the threshold */
   if(tier===1){
-    if(V.err==='units'||V.err==='rows'){M.kind='nodata';M.head=V.err==='units'?'כדי לחשב סכם צריך לפחות 20 יחידות לימוד בבגרות, וזה עוד לא מופיע אצלי.':`אין לנו נוסחה לחישוב ל${lab}. אפשר לבדוק את התנאים באתר המוסד.`;if(V.err==='units'){if(rows.length)M.miss.push({t:`הוזנו ${units} יחידות לימוד, והחישוב צריך לפחות 20`,s:'להוסיף את שאר המקצועות והציונים שלהם',a:'data-vxlab'});else needsG()}return M}
+    if(V.err==='units'||V.err==='rows'){M.kind='nodata';M.head=V.err==='units'?'כדי לחשב סכם צריך לפחות 20 יחידות לימוד בבגרות, וזה עוד לא מופיע אצלכם.':`אין לנו נוסחה לחישוב ל${lab}. אפשר לבדוק את התנאים באתר המוסד.`;if(V.err==='units'){if(rows.length)M.miss.push({t:`הוזנו ${units} יחידות לימוד, והחישוב צריך לפחות 20`,s:'להוסיף את שאר המקצועות והציונים שלהם',a:'data-vxlab'});else needsG()}return M}
     if(V.err==='bagrut'&&!P&&V.thr){ /* no numbers yet (grade 10-11, or not entered): what combinations would be enough, from the institution's own formula */
       M.kind='half';const fr=safe(()=>frontier(t,sc),null),pts=fr?fr.pts.filter(([b,p])=>[80,85,90,95,100,105,110].includes(b)&&b<=fr.cap):[];
-      M.head=`הסף ל${lab} הוא ${advN(V.thr)} ב${V.scale}. כדי לדעת איפה אני עומד צריך ממוצע בגרות וציון פסיכומטרי, גם כהערכה.`;
+      M.head=`הסף ל${lab} הוא ${advN(V.thr)} ב${V.scale}. כדי לדעת איפה אתם עומדים צריך ממוצע בגרות וציון פסיכומטרי, גם כהערכה.`;
       const nul=pts.filter(x=>x[1]==null);if(nul.length)M.facts.push([`ממוצע בגרות מחושב עד ${nul[nul.length-1][0]}`,'גם פסיכומטרי 800 לא מספיק']);
       pts.filter(x=>x[1]!=null).forEach(([b,p])=>M.facts.push([`ממוצע בגרות מחושב ${b}`,`צריך פסיכומטרי ${p}`]));
       M.miss.push({t:'להזין ממוצע בגרות או ציונים',s:'גם הערכה מספיקה, ואפשר לשנות אותה בכל רגע',a:'data-vxlab'});
@@ -14866,20 +14866,20 @@ function advModel0(pl){
       M.where=safe(()=>advWhere(X),[]);return M}
     else if(V.err==='bagrut'){M.kind='half';M.miss.push({t:'להזין ממוצע בגרות או ציונים',s:'בלי זה אי אפשר לבדוק מול הסף',a:'data-vxlab'});
       M.head=P?(V.needB!=null&&isFinite(V.needB)?`עם פסיכומטרי ${P} צריך ממוצע בגרות ${advN(V.needB)} כדי להתקבל ל${lab}.`:(()=>{const cap=(UNI_RULES[t.i]&&UNI_RULES[t.i].cap)||120,x=V.row&&F[V.row.f]?safe(()=>Math.round(F[V.row.f](cap,P,V.row,sc)*10)/10,null):null;return x!=null?`עם פסיכומטרי ${P} גם ממוצע מחושב של ${cap} (התקרה) נותן סכם ${advN(x)} מול סף ${advN(V.thr)}, לפי הנוסחה שפורסמה. כדאי לבדוק מוסד אחר או את המחשבון הרשמי.`:`עם פסיכומטרי ${P} הסכם לא מגיע לסף ב${lab}, גם עם ממוצע בגרות גבוה, לפי הנוסחה שפורסמה.`})()):'כדי לבדוק מול הסף צריך ממוצע בגרות וציון פסיכומטרי, גם כהערכה.';
-      if(V.needB!=null&&isFinite(V.needB))M.facts.push(['ממוצע בגרות נדרש (עם הפסיכומטרי שלי)',advN(V.needB)]);return M}
+      if(V.needB!=null&&isFinite(V.needB))M.facts.push(['ממוצע בגרות נדרש (עם הפסיכומטרי שלכם)',advN(V.needB)]);return M}
     if(V.err==='psy'){M.kind='half';const nP=V.needP;
       M.head=nP!=null&&isFinite(nP)?`עם ממוצע בגרות ${advN(B)} צריך פסיכומטרי ${nP} כדי להתקבל ל${lab}.`:`עם ממוצע בגרות ${advN(B)} גם פסיכומטרי 800 נותן סכם ${V.at800!=null?advN(V.at800):'נמוך'} מול סף ${advN(V.thr)}, לפי הנוסחה שפורסמה. כדאי לבדוק איך משפרים את הבגרות, או מוסד אחר.`;
-      if(nP!=null&&isFinite(nP)){M.facts.push(['פסיכומטרי נדרש (עם הבגרות שלי)',String(nP)]);
+      if(nP!=null&&isFinite(nP)){M.facts.push(['פסיכומטרי נדרש (עם הבגרות שלכם)',String(nP)]);
         M.levers.push({id:'psy',t:'הפסיכומטרי',n:`ציון של ${nP} ומעלה`,when:advPsyWhen(),how:'מתכוננים בקביעות, ומתרגלים בחינות מלאות בתנאי אמת. אפשר לגשת שוב אם צריך.',btn:['data-wzopen="psy"','לתכנן הכנה ביומן']})}}
     else if(V.ok===true){M.kind='over';const m=V.score!=null&&V.thr?advR(V.score-V.thr):null;
       M.head=`הסכם שלך ${advN(V.score)} והסף ב${lab} ${advN(V.thr)}${m!=null?`: יש מרווח של ${advN(m)}`:''}. ${V.basis==='plain'?'החישוב לפי ממוצע רגיל, והנוסחה של המוסד עשויה לתת קצת יותר.':'אין צורך לשפר כדי להתקבל לפי החישוב הזה.'}`;
-      M.facts.push(['הסכם שלי',advN(V.score)],['הסף',advN(V.thr)]);}
+      M.facts.push(['הסכם שלכם',advN(V.score)],['הסף',advN(V.thr)]);}
     else if(V.ok===false){M.kind='gap';const gap=V.score!=null&&V.thr?advR(V.thr-V.score):null;
       M.head=`הסכם שלך ${advN(V.score)} והסף ב${lab} ${advN(V.thr)}${gap!=null?`: חסרות ${advN(gap)} נקודות`:''}.${V.atLeast?' (לפחות, לפי ממוצע רגיל)':''}`;
-      M.facts.push(['הסכם שלי',advN(V.score)],['הסף',advN(V.thr)]);
+      M.facts.push(['הסכם שלכם',advN(V.score)],['הסף',advN(V.thr)]);
       if(V.gapP!=null&&isFinite(V.gapP))M.levers.push({id:'psy',t:'הפסיכומטרי',n:`לעלות מ-${P} ל-${V.needP} (${V.gapP>0?'+':''}${V.gapP} נקודות)`,size:advSize(V.gapP,15,40),when:advPsyWhen(),how:'מתכוננים בקביעות, ומתרגלים בחינות מלאות בתנאי אמת. אפשר לגשת שוב, והמוסדות בדרך כלל מחשיבים את הציון הגבוה.',btn:['data-wzopen="psy"','לתכנן הכנה ביומן']});
       else if(V.gapP===Infinity)M.levers.push({id:'psy',t:'הפסיכומטרי',n:V.at800!=null?`גם עם 800 הסכם יהיה ${advN(V.at800)} מול סף ${advN(V.thr)}, לפי הנוסחה שפורסמה. לכן צריך גם שיפור בבגרות, או מוסד אחר.`:'לבד לא מספיק: גם 800 לא סוגר את הפער בלי שיפור בבגרות',when:'',how:''});
-      if(V.needB!=null&&isFinite(V.needB)&&V.gapB>0)M.facts.push(['ממוצע בגרות נדרש (עם הפסיכומטרי שלי)',`${advN(V.needB)} (כרגע ${advN(B)})`])}
+      if(V.needB!=null&&isFinite(V.needB)&&V.gapB>0)M.facts.push(['ממוצע בגרות נדרש (עם הפסיכומטרי שלכם)',`${advN(V.needB)} (כרגע ${advN(B)})`])}
     else{M.kind='unclear';
       const hi=V.plain&&V.row&&F[V.row.f]?safe(()=>Math.round(F[V.row.f](B+BONUS_MAX,P,V.row,sc)*10)/10,null):null;
       M.head=V.plain?`עם ממוצע רגיל הסכם הוא ${advN(V.plain.score)} מול סף ${advN(V.plain.thr)}. הנוסחה של המוסד מוסיפה בונוסים על יחידות מוגברות${hi!=null?`, ועם הגדולים שבהם הסכם יכול להגיע לכ-${advN(hi)} לכל היותר`:''}. לכן אי אפשר להכריע בלי ציונים לפי מקצוע.`:'אי אפשר להכריע עדיין, חסרים נתונים.';needsG()}
@@ -14899,9 +14899,9 @@ function advModel0(pl){
   }else{ /* tier 2: routes with a psychometric and an average */
     M.kind=V.ok===true?'over':V.ok===false?'gap':'unclear';
     const R=(V.routes||[]).filter(r=>!r.c).slice(0,4);
-    M.head=V.ok===true?`לפי הציונים שהזנתי אני עומד בתנאי ${R.some(r=>r.ok)||V.pub&&V.pub.some(p=>p.ok)?'לפחות אחד ממסלולי הקבלה':'הקבלה'} ב${lab}.`:V.ok===false?`לפי הציונים שהזנתי עוד חסר כדי לעמוד בתנאי הקבלה ב${lab}.`:`ל${lab} יש כמה מסלולי קבלה. כדי לבדוק איפה אני עומד צריך ממוצע בגרות וציון פסיכומטרי.`;
+    M.head=V.ok===true?`לפי הציונים שהוזנו אתם עומדים בתנאי ${R.some(r=>r.ok)||V.pub&&V.pub.some(p=>p.ok)?'לפחות אחד ממסלולי הקבלה':'הקבלה'} ב${lab}.`:V.ok===false?`לפי הציונים שהוזנו עוד חסר כדי לעמוד בתנאי הקבלה ב${lab}.`:`ל${lab} יש כמה מסלולי קבלה. כדי לבדוק איפה אתם עומדים צריך ממוצע בגרות וציון פסיכומטרי.`;
     if(V.ok==null){needsG();
-      if(!R.length){const th=X.q.th||{};M.head=`${advB(X.I.n)} הסף ל${D} מפורסם ב${th.scale||'ציון משוקלל'} לפי תוכנית, ואין לנו נוסחה שמחשבת אותו מהציונים שלי. כדאי לבדוק בטבלה של המוסד, ולהשוות למוסדות שאפשר לחשב בהם.`;if(th.src&&httpUrl(th.src))M.src={u:httpUrl(th.src),l:'הטבלה של המוסד'}}
+      if(!R.length){const th=X.q.th||{};M.head=`הסף ל${D} ${bIn(mtShort(X.I))} מפורסם בטבלה של המוסד, לפי תוכנית. בודקים בה את הסף של התוכנית שבחרתם ומשווים אותו לציון שלכם.`;if(th.src&&httpUrl(th.src))M.src={u:httpUrl(th.src),l:'הטבלה של המוסד'}}
       else if(!P)M.miss.push({t:'להזין ציון פסיכומטרי, גם כהערכה',s:'כדי לבדוק מול מסלולי הקבלה',a:'data-vxlab'})}
     R.forEach(r=>M.facts.push([r.n||'מסלול',[r.p?`פסיכומטרי ${r.p}`:'',r.b?`ממוצע ${r.b}`:''].filter(Boolean).join(' · ')+(r.ok===true?' · עומד':r.gp>0||r.gb>0?` · חסר ${[r.gp>0?r.gp+' בפסיכומטרי':'',r.gb>0?advN(r.gb)+' בממוצע':''].filter(Boolean).join(' ו')}`:'')]));
     if(V.ok===false&&V.closest){const c=V.closest.r;M.levers.push({id:'psy',t:'המסלול הכי קרוב',n:[c.gp>0?`עוד ${c.gp} נקודות בפסיכומטרי`:'',c.gb>0?`עוד ${advN(c.gb)} בממוצע הבגרות`:''].filter(Boolean).join(' ו')||'',size:'',when:c.gp>0?advPsyWhen():'',how:'',btn:c.gp>0?['data-wzopen="psy"','לתכנן הכנה ביומן']:null})}}
@@ -14909,6 +14909,12 @@ function advModel0(pl){
   /* no full certificate: that comes first, and the institution's own lines say how it is closed */
   if(NO_CERT((X.prof||{}).bag)){const st=safe(()=>instStatus(X.d,X.P.i),null);
     if(st&&st.s==='no'){M.cert={t:st.t,how:st.how||[]};M.head=`קודם כול התעודה: ${st.t.replace(/^צריך להשלים:\s*/,'צריך ')}. ${M.head}`}}
+  /* no formula to price a subject in the sechem (a threshold set by programme, or no threshold): the subjects are ranked by what each one adds to the bagrut average, which every institution uses */
+  if(rows.length&&!M.levers.some(l=>l.id==='bag')&&M.kind!=='nodata'&&M.kind!=='open'){
+    const am=safe(()=>avgMoves(rows),[]).filter(m=>m.gainB>0);
+    if(am.length)M.levers.push({id:'bag',t:'הבגרויות',n:'מה מעלה הכי הרבה את הממוצע',note:'הסף נקבע לפי תוכנית, ולכן המקצועות מדורגים לפי כמה כל אחד מעלה את ממוצע הבגרות.',
+      grades:am.slice(0,3).map(m=>({txt:m.lbl,lbl:m.lbl,gainTxt:`הממוצע עולה ב-${advN(m.gainB)}`,size:advSize(m.diff.g-(rows.find(r=>r.k===m.diff.k)||{g:m.diff.g}).g,5,10),k:m.diff.k,type:'g',to:m.diff.g,when:advBagWhen(m.diff.k)})),levels:[],
+      list:[],btn:['data-wzopen="bag"','לתכנן שיפור בגרויות ביומן']})}
   /* the conditions of the programme itself, in subjects: a level or a grade it asks for (not points). Only what my own numbers contradict, with the program's own alternatives to close it */
   M.req=safe(()=>bagGaps(X).map(c=>({t:lvlLine(c.r),mine:`${SN[c.k]}: ${c.h.u} יח"ל בציון ${c.h.g}`,ways:bagWays(c).map(w=>({txt:w.txt,when:advBagWhen(c.k)}))})),[]);
   /* which numbers this is computed from, and what average would make the best psychometric enough: the lab shows scenarios, this is the profile */
@@ -14939,14 +14945,14 @@ function advSheetHTML(pl){
   const facts=M.facts.length?`<dl class="adv-f">${M.facts.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>`:'';
   const lv=M.levers.length?`<h3>דרכים להתקרב</h3><ul class="adv-ll">${M.levers.map(advLeverHTML).join('')}</ul>`:'';
   const rec=M.rec.length?`<h3>דרך נוספת בנתונים שלנו</h3><ul class="adv-rc">${M.rec.map(r=>`<li><b>${esc(r.t)}</b><p>${esc(r.txt)}</p>${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">${esc(siteHost(r.u)||'המקור')}<span class="sr"> (נפתח בלשונית חדשה)</span></a>`:''}</li>`).join('')}</ul>`:'';
-  const req=M.req.length?`<h3>תנאי סף של התוכנית</h3><ul class="adv-ll">${M.req.map(r=>`<li class="adv-l"><div class="adv-lh"><b>${esc(r.t)}</b></div><p class="adv-n">אצלי: ${esc(r.mine)}</p>${r.ways.length?`<ul class="adv-mv">${r.ways.map(w=>`<li><b>${esc(w.txt)}</b>${w.when?`<small>${esc(w.when)}</small>`:''}</li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`:'';
+  const req=M.req.length?`<h3>תנאי סף של התוכנית</h3><ul class="adv-ll">${M.req.map(r=>`<li class="adv-l"><div class="adv-lh"><b>${esc(r.t)}</b></div><p class="adv-n">אצלכם: ${esc(r.mine)}</p>${r.ways.length?`<ul class="adv-mv">${r.ways.map(w=>`<li><b>${esc(w.txt)}</b>${w.when?`<small>${esc(w.when)}</small>`:''}</li>`).join('')}</ul>`:''}</li>`).join('')}</ul>`:'';
   const src=M.src?`<p class="adv-m"><a href="${esc(M.src.u)}" target="_blank" rel="noopener noreferrer">${esc(M.src.l)}<span class="sr"> (נפתח בלשונית חדשה)</span></a></p>`:'';
   const cert=M.cert?`<h3>הדרך בלי בגרות מלאה</h3><div class="adv-l"><p class="adv-n">${esc(M.cert.t)}</p>${M.cert.how.map(h=>`<p class="adv-m">${esc(h)}</p>`).join('')}<p class="adv-m"><a href="${esc(EDU.ext)}" target="_blank" rel="noopener noreferrer">בחינות בגרות חיצוניות (משרד החינוך)<span class="sr"> (נפתח בלשונית חדשה)</span></a></p></div>`:'';
   const sn=(M.stageNote?`<p class="adv-m">${esc(M.stageNote)}</p>`:'')+(M.stageNote2?`<p class="adv-m">${esc(M.stageNote2)}</p>`:'');
   const note=M.note?`<h3>בונוס על יחידות מוגברות</h3><p class="adv-m">${esc(M.note)}</p>`:'';
   return `<div class="adv-sh"><h2>איפה אני מול היעד</h2><p class="adv-lead ${ADV_KIND[M.kind]||''}">${esc(M.head)}</p>${sn}${cert}${facts}${miss}${req}${lv}${src}${advWhereHTML(M)}${rec}${note}
     <p class="adv-m"><b>לבדוק מול המוסד:</b> ${[pl.X.q.th&&pl.X.q.th.calc&&httpUrl(pl.X.q.th.calc)?`<a href="${esc(httpUrl(pl.X.q.th.calc))}" target="_blank" rel="noopener noreferrer">המחשבון הרשמי</a>`:'',pl.X.q.th&&pl.X.q.th.src&&httpUrl(pl.X.q.th.src)?`<a href="${esc(httpUrl(pl.X.q.th.src))}" target="_blank" rel="noopener noreferrer">דף הקבלה</a>`:''].filter(Boolean).join(' · ')||'באתר המוסד'}. הנוסחה והסף כאן הם של המחזור האחרון שפורסם. אם המוסד אומר משהו אחר, מה שהוא אומר קובע.</p>
-    <p class="fine">החישוב לפי הציונים שהזנתי ולפי הנוסחאות והספים שפורסמו (${esc(I)} ומוסדות אחרים). הספים משתנים משנה לשנה, וזה לא הבטחה לקבלה. "שינוי קטן, בינוני או גדול" אומר רק כמה גדול המספר שצריך להשתנות.</p></div>`}
+    <p class="fine">החישוב לפי הציונים שהוזנו ולפי הנוסחאות והספים שפורסמו (${esc(I)} ומוסדות אחרים). הספים משתנים משנה לשנה, וזה לא הבטחה לקבלה. "שינוי קטן, בינוני או גדול" אומר רק כמה גדול המספר שצריך להשתנות.</p></div>`}
 /* ================= phase 27: a guide for every step =================
    A step is not one line and a tick. Opened, it is a short guide in my own situation: why it matters for me (with my numbers), what to do in order (dates, fees and links from the site's own
    facts), what applies to me and what does not, what people get wrong, and how I know I am done and what comes after. Everything that is a number or a rule comes from the site's facts (FACTS: the
@@ -14958,18 +14964,19 @@ const GUIDE={
   know:(X,pl,A)=>{const I=bIn(mtShort(X.I)),q=X.q,V=X.V,fl=[q.fl.iv?'ראיון':'',q.fl.port?'תיק עבודות':'',q.fl.test?'מבחן קבלה או מיון':''].filter(Boolean),st=[];
     st.push({t:`לפתוח את דף הקבלה של התוכנית ${I}`,d:'הנוסח שם הוא המחייב. הכפתורים למטה מובילים אליו.'});
     st.push(q.tier===1?{t:`לראות את הסף: ${advN(V.thr)} ב${V.scale}${V.year?`, מחזור ${V.year}`:''}`,d:'זה הסף של המחזור האחרון שפורסם, והוא משתנה משנה לשנה.'}
-      :q.tier===2?{t:'לזהות באיזה מסלול קבלה אני נמצא',d:'לתוכנית הזאת כמה מסלולים, עם ממוצע ופסיכומטרי שונים. בהשוואת הדרכים רואים לאיזה מהם הציונים שלי מתאימים.'}
+      :q.tier===2?{t:'לזהות באיזה מסלול קבלה אתם נמצאים',d:'לתוכנית הזאת כמה מסלולים, עם ממוצע ופסיכומטרי שונים. בהשוואת הדרכים רואים לאיזה מהם הציונים שלכם מתאימים.'}
       :{t:'לבדוק שאין תנאי קבלה נוסף',d:'בנתונים שלנו אין סף בציונים לתוכנית הזאת. עדיין כדאי לבדוק באתר מה נדרש להרשמה.'});
     st.push({t:fl.length?`לרשום את התנאים הנוספים: ${fl.join(', ')}`:'לבדוק אם יש תנאי נוסף: ראיון, מבחן או תיק עבודות',d:fl.length?'אלה שלבים נפרדים מהציונים, עם מועדים משלהם.':'בחלק מהתוכניות יש שלב כזה, והוא לא תמיד מופיע בטבלת הספים.'});
     if((q.lvl||[]).length)st.push({t:'לבדוק את הרמה הנדרשת במקצועות',d:q.lvl.filter(r=>!r.rt).slice(0,3).map(lvlLine).join(' · ')||'הדרישות תלויות במסלול הקבלה.'});
     const mine=[];if(A&&A.head)mine.push(A.head);
     if(UNI_RULES[X.P.i])mine.push(bonusTxt(X.P.i)+'. הבונוס חל רק על מקצוע ברמה גבוהה בציון מספיק.');
-    if(!X.real)mine.push('עוד לא הזנתי ציונים, ולכן אי אפשר לדעת איפה אני עומד. אפשר להתחיל מהערכה.');
+    if(!X.real)mine.push('עוד לא הוזנו ציונים, ולכן אי אפשר לדעת איפה אתם עומדים. אפשר להתחיל מהערכה.');
     return {why:`לפני שמתכננים שיפור כדאי להבין איך ${I} מחליט. לרוב יש שלוש שכבות: תנאי סף (תעודה ורמות במקצועות), ציון מחושב מול סף, ולפעמים שלב נוסף.`,steps:st,mine,
       watch:['סכם של מוסד אחד לא שווה לסכם של מוסד אחר: לכל מוסד נוסחה משלו.','עמידה בסף מזמינה להמשך התהליך, ואינה אישור קבלה.','הספים שמופיעים כאן הם של המחזור האחרון. לפני החלטה בודקים באתר.'],facts:['sechem.technion'].filter(f=>X.P.i==='technion'),
-      done:'אני יכול להסביר במשפט אחד: מה הסף, מה הציון שלי, ואיזה תנאי נוסף יש.'}},
+      done:'אפשר להסביר במשפט אחד: מה הסף, מה הציון שלכם, ואיזה תנאי נוסף יש.'}},
   bagImp:(X,pl,A)=>{const I=bIn(mtShort(X.I)),lv=A&&A.levers.find(l=>l.id==='bag'),st=[],mine=[];
-    st.push(lv&&lv.list?{t:'לבחור עד שלושה מקצועות לפי מה שמשתלם',d:lv.list.map(m=>`${m.txt}: ${m.gainTxt||`הפסיכומטרי שצריך יורד ב-${m.gain}`}`).join(' · ')}:{t:'להזין ציון בכל מקצוע בגרות',d:'אז רואים כמה כל שיפור שווה בנוסחה של המוסד.'});
+    const bl=lv&&((lv.list&&lv.list.length)?lv.list:(lv.grades&&lv.grades.length?lv.grades:null));
+    st.push(bl?{t:'לבחור עד שלושה מקצועות לפי מה שמשתלם',d:bl.map(m=>`${m.txt}: ${m.gainTxt||`הפסיכומטרי שצריך יורד ב-${m.gain}`}`).join(' · ')}:{t:'להזין ציון בכל מקצוע בגרות',d:'אז רואים כמה כל שיפור שווה בנוסחה של המוסד.'});
     st.push({t:'לקבוע ציון יעד ריאלי לכל מקצוע',d:'קפיצה של 5 נקודות קל לתכנן. קפיצה של 10 דורשת תוכנית לימוד קבועה, ולכן מתחילים מהמקצוע שבו כבר קרוב.'});
     st.push({t:'לבחור מועד בחינה',d:`חורף: ${gdF('bagrut.w2027')}. קיץ: ${gdF('bagrut.s2027')}. מועד ב׳ קיים רק ב${gdF('bagrut.moedb')}.`,f:'bagrut.moedb'});
     st.push({t:'להכניס את המועד ואת הלימוד ליומן',d:'כל מועד שנבחר נכנס ליומן, ואפשר לבחור ימים ושעות קבועים ללימוד.'});
@@ -14980,7 +14987,7 @@ const GUIDE={
     else mine.push('בשלב הזה בדרך כלל משפרים ציון במועד חורף, קיץ או מועד ב׳, ולא משנים רמה.');
     return {why:`שיפור בבגרות נכנס ישירות לנוסחת הסכם ${I}. השאלה היא באיזה מקצוע כל שעת לימוד נותנת הכי הרבה.`,steps:st,mine,
       watch:[`בונוס על יחידות מוגברות ניתן בציון ${gdF('bonus.min60')||'60 ומעלה'}.`,`${gdF('bagrut.improve')}.`,`כדי לחשב ממוצע עם בונוסים צריך ${gdF('avg.min20')||'לפחות 20 יחידות לימוד'}.`],facts:['bagrut.improve','bonus.min60'],
-      done:'יש לי לפחות מקצוע אחד עם ציון יעד ומועד, והוא נמצא ביומן.'}},
+      done:'יש לפחות מקצוע אחד עם ציון יעד ומועד, והוא ביומן.'}},
   psy:(X,pl,A)=>GUIDE.prep(X,pl,A),psyReg:(X,pl,A)=>GUIDE.prep(X,pl,A),psyRe:(X,pl,A)=>GUIDE.prep(X,pl,A),
   prep:(X,pl,A)=>{const I=bIn(mtShort(X.I)),P=X.hasP?X.sc.p:0,L=A&&A.levers.find(l=>l.id==='psy'),sits=gdSitsHTML(),mine=[];
     const st=[{t:'לבחור מועד בחינה',d:sits.length?sits.join(' · '):'המועדים הבאים מתפרסמים באתר מאל"ו.',f:'psy.date.apr27'},
@@ -14988,164 +14995,164 @@ const GUIDE={
       {t:'לתרגל בתנאי אמת',d:'בחינה מלאה בזמן, בלי הפסקות, פעם בשבוע ובעוד ימים קצרים לתרגול נושאים. אחרי כל בחינה עוברים על הטעויות ולא רק על הציון.'},
       {t:'לדעת מתי מגיע הציון',d:`הציון מגיע ${gdF('psy.results')||'כמה שבועות אחרי הבחינה'}. מזינים אותו כאן והחישוב מתעדכן.`,f:'psy.results'}];
     mine.push(`הבחינה מדצמבר 2026 היא דו-תחומית: חשיבה מילולית וחשיבה כמותית, בלי אנגלית. הציון הכללי בסולם 200 עד 800.`);
-    if(P&&L&&L.n)mine.push(`יש לי ${P}. ${L.n}.`);else if(P)mine.push(`יש לי ${P}.`);
-    else if(L&&L.n)mine.push(`עם הבגרות שלי: ${L.n}.`);
+    if(P&&L&&L.n)mine.push(`הפסיכומטרי שלכם ${P}. ${L.n}.`);else if(P)mine.push(`הפסיכומטרי שלכם ${P}.`);
+    else if(L&&L.n)mine.push(`עם הבגרות שלכם: ${L.n}.`);
     if(!P&&X.sc&&X.sc.p)mine.push(`הוזן ציון צפוי ${X.sc.p}. כשמגיע הציון האמיתי מעדכנים אותו.`);
     if(['technion','huji'].includes(X.P.i)&&gdF('psy.april'))mine.push(`${I}: הציון הפסיכומטרי נדרש ${gdF('psy.april')}.`);
     mine.push(`אפשר להיבחן שוב, ואין הגבלה על מספר הפעמים. ${gdF('psy.highest')}. הציון תקף ${gdF('psy.validity')}.`);
-    return {why:P?`הפסיכומטרי הוא החצי השני של הסכם. ${L&&L.n?L.n+'.':'אפשר לשפר אותו בבחינה חוזרת.'}`:`הפסיכומטרי הוא החצי השני של הסכם. עוד אין לי ציון, ולכן אין עדיין אומדן ${lIn(mtShort(X.I))}.`,steps:st,mine,
+    return {why:P?`הפסיכומטרי הוא החצי השני של הסכם. ${L&&L.n?L.n+'.':'אפשר לשפר אותו בבחינה חוזרת.'}`:`הפסיכומטרי הוא החצי השני של הסכם. עוד אין ציון, ולכן אין עדיין אומדן ${lIn(mtShort(X.I))}.`,steps:st,mine,
       watch:['ההרשמה הרגילה נסגרת מוקדם. הרשמה מאוחרת יקרה יותר, ויום הבחינה עוד יותר.','בוחרים מועד שהציון בו יגיע לפני שהמוסד סוגר את ההרשמה.','אם בחינה חוזרת לא סוגרת את הפער לבדה, שילוב עם שיפור בבגרות עדיף.'],facts:['psy.format','psy.retake'],
-      done:'יש לי מועד נבחר והרשמה, ותוכנית הכנה ביומן. אם כבר נבחנתי: הציון מוזן.'}},
+      done:'נבחר מועד, בוצעה הרשמה, ותוכנית ההכנה ביומן. מי שכבר נבחן: הציון מוזן.'}},
   eng:(X,pl)=>{const I=bIn(mtShort(X.I)),r=(X.rows||[]).find(r=>r.k==='eng'),mine=[];
-    if(r)mine.push(`בבגרות באנגלית יש לי ${r.u} יח"ל בציון ${r.g}. חלק מהמוסדות מכירים בכך לפי הכללים שלהם, ולכן בודקים באתר ${I} אם צריך גם אמירנט.`);
-    else mine.push('עוד לא הזנתי ציון באנגלית בבגרות. כדאי להזין, כי חלק מהמוסדות מתחשבים בו.');
+    if(r)mine.push(`בבגרות באנגלית יש לכם ${r.u} יח"ל בציון ${r.g}. חלק מהמוסדות מכירים בכך לפי הכללים שלהם, ולכן בודקים באתר ${I} אם צריך גם אמירנט.`);
+    else mine.push('עוד לא הוזנו ציון באנגלית בבגרות. כדאי להזין, כי חלק מהמוסדות מתחשבים בו.');
     mine.push('מדצמבר 2026 האנגלית כבר לא חלק מהפסיכומטרי, והרמה נקבעת באמירנט.');
-    return {why:`לפני הלימודים ${I} צריך לדעת באיזו רמת אנגלית אני מתחיל. הרמה קובעת אם יש קורסי אנגלית לפני הלימודים או שיש פטור.`,
+    return {why:`לפני הלימודים ${I} צריך לדעת באיזו רמת אנגלית מתחילים. הרמה קובעת אם יש קורסי אנגלית לפני הלימודים או שיש פטור.`,
       steps:[{t:`לבדוק באתר ${mtShort(X.I)} מה נדרש`,d:`${gdF('amir.mandatory')}.`,f:'amir.mandatory'},
         {t:'אם צריך: לבחור תאריך ולהירשם',d:`אמירנט היא בחינה ממוחשבת שנערכת במוסדות. דמי הרשמה רגילה ${gdF('amir.fee')} ש"ח.`,f:'amir.format'},
         {t:'לתרגל לפני',d:'מתרגלים שאלות בדיוק כמו בבחינה: קטעי קריאה, אוצר מילים ומשפטים. אפשר לבנות מפגשים קבועים ביומן.'},
         {t:'לדעת מתי אפשר לחזור',d:`אפשר לחזור על אמירנט ${gdF('amir.retake')}.`,f:'amir.retake'}],mine,
-      watch:['הרמה באמירנט משפיעה על קורסי האנגלית בתואר ולא על הסכם.','ציון ישן בבגרות באנגלית יכול לתת פטור, אבל התנאים נקבעים בכל מוסד.'],facts:['eng.removed','eng.exempt'],done:'אני יודע אם צריך אמירנט, ואם כן יש לי תאריך ותרגול ביומן.'}},
+      watch:['הרמה באמירנט משפיעה על קורסי האנגלית בתואר ולא על הסכם.','ציון ישן בבגרות באנגלית יכול לתת פטור, אבל התנאים נקבעים בכל מוסד.'],facts:['eng.removed','eng.exempt'],done:'ברור אם צריך אמירנט, ואם כן יש תאריך ותרגול ביומן.'}},
   bagCore:(X,pl,A)=>{const gaps=A?A.req:[],mine=[];
-    gaps.forEach(r=>mine.push(`${r.t}. אצלי: ${r.mine}.`));
+    gaps.forEach(r=>mine.push(`${r.t}. אצלכם: ${r.mine}.`));
     if(!gaps.length)mine.push(X.rows&&X.rows.length?'לפי הציונים שהוזנו אין דרישת רמה שלא מתקיימת.':'עוד לא הוזנו ציונים, ולכן אי אפשר לבדוק.');
     return {why:'בנוסף לסף יש תוכניות שדורשות רמה או ציון מינימלי במקצוע מסוים, למשל מתמטיקה ב-4 או 5 יח"ל. זה תנאי נפרד מהסכם.',
       steps:[{t:'לעבור על דרישות הרמה של התוכנית',d:(X.q.lvl||[]).filter(r=>!r.rt).slice(0,4).map(lvlLine).join(' · ')||'לא נאספה דרישת רמה לתוכנית הזאת. בודקים באתר המוסד.'},
-        {t:'להשוות לציונים שלי',d:gaps.length?`יש ${gaps.length===1?'דרישה אחת':gaps.length+' דרישות'} שעוד לא מתקיימות. מתחת לכל אחת: מה אפשר לעשות.`:'אם משהו חסר, יופיע כאן עם הדרכים לסגור אותו.'},
+        {t:'להשוות לציונים שלכם',d:gaps.length?`יש ${gaps.length===1?'דרישה אחת':gaps.length+' דרישות'} שעוד לא מתקיימות. מתחת לכל אחת: מה אפשר לעשות.`:'אם משהו חסר, יופיע כאן עם הדרכים לסגור אותו.'},
         ...(gaps[0]&&gaps[0].ways.length?[{t:'לבחור דרך',d:gaps[0].ways.map(w=>w.txt+(w.when?` (${w.when})`:'')).join(' · ')}]:[])],mine,
-      watch:['דרישה ברמת מקצוע לא נסגרת בשיפור הפסיכומטרי.',`תעודת בגרות מלאה דורשת ${gdF('bagrut.cert.rules')}.`],facts:['bagrut.cert.rules'],done:'כל דרישת רמה של התוכנית מתקיימת, או שיש לי דרך ומועד לסגור אותה.'}},
+      watch:['דרישה ברמת מקצוע לא נסגרת בשיפור הפסיכומטרי.',`תעודת בגרות מלאה דורשת ${gdF('bagrut.cert.rules')}.`],facts:['bagrut.cert.rules'],done:'כל דרישת רמה של התוכנית מתקיימת, או שיש דרך ומועד לסגור אותה.'}},
   thr:(X,pl,A)=>{const mine=[];if(A){A.levers.forEach(l=>mine.push(l.list&&l.list[0]?`${l.t}: הכי משתלם ${l.list[0].txt} (${l.list[0].gainTxt||'הפסיכומטרי שצריך יורד ב-'+l.list[0].gain})`:`${l.t}: ${l.n||''}${l.size?` (שינוי ${l.size})`:''}`));
-      const y=A.where.filter(x=>x.k==='yes').slice(0,3).map(x=>x.n);if(y.length)mine.push(`אותו תואר, ואפשר להתקבל לפי הציונים שלי: ${y.join(', ')}.`)}
+      const y=A.where.filter(x=>x.k==='yes').slice(0,3).map(x=>x.n);if(y.length)mine.push(`אותו תואר, ואפשר להתקבל לפי הציונים שלכם: ${y.join(', ')}.`)}
     return {listsOpen:1,why:A&&A.head||'המטרה: להגיע לסף הקבלה של התואר והמוסד.',steps:[{t:'לקרוא את הדרכים להתקרב לסף',d:'הן מפורטות מתחת, עם מספרים ומועדים.'},
         {t:'לבחור דרך אחת או שילוב',d:'פסיכומטרי, בגרויות או מוסד אחר. כל בחירה נכנסת ליומן כתוכנית.'},{t:'לבדוק שוב אחרי כל שיפור',d:'כשמגיע ציון חדש מעדכנים אותו, והחישוב מתעדכן.'}],mine,lists:[...(A&&A.levers&&A.levers.length?[{h:'דרכים להתקרב',rows:A.levers.map(l=>({t:l.t,d:[l.n,l.list?l.list.map(m=>`${m.txt} (${m.gainTxt||'הפסיכומטרי שצריך יורד ב-'+m.gain})`).join(' · '):'',l.when?'מתי: '+l.when:''].filter(Boolean).join('. ')}))}]:[]),...(A&&A.where&&A.where.length?[{h:'אותו תואר במוסדות אחרים',rows:A.where.map(x=>({t:x.n,d:x.k==='yes'?'עומד בסף שפורסם':x.k==='open'?'אין סף בציונים':x.k==='need'?`צריך פסיכומטרי ${x.needP}`:x.k==='needB'?`צריך ממוצע ${advN(x.needB)}`:x.gp?`חסרות ${x.gp} נקודות בפסיכומטרי`:x.gs?`חסרות ${advN(x.gs)} נקודות בסכם`:'עוד חסר'}))}]:[])],
-      watch:['החישוב לפי הציונים שהזנתי ולפי הספים שפורסמו, ואינו הבטחה לקבלה.'],done:'עברתי את הסף לפי החישוב, או שיש לי תוכנית ברורה ועם מועדים לסגור את הפער.'}},
+      watch:['החישוב לפי הציונים שהוזנו ולפי הספים שפורסמו, ואינו הבטחה לקבלה.'],done:'עברתם את הסף לפי החישוב, או שיש תוכנית ברורה עם מועדים לסגור את הפער.'}},
   planB:(X,pl,A)=>{const ys=A?A.where.filter(x=>x.k==='yes'||x.k==='open').slice(0,3):[];
     return {why:'תוכנית גיבוי מורידה לחץ. היא לא סימן שאני מוותר על המטרה: היא דרך להישאר בתנועה אם הסף יזוז או שהמקום ימלא.',
-      steps:[{t:'לבחור תואר או מוסד אחד לגיבוי',d:ys.length?`לפי הציונים שלי אפשר להתקבל ל: ${ys.map(x=>x.n).join(', ')}.`:'בהשוואת הדרכים רואים אילו מוסדות מתאימים למספרים שלי.'},
+      steps:[{t:'לבחור תואר או מוסד אחד לגיבוי',d:ys.length?`לפי הציונים שלכם אפשר להתקבל ל: ${ys.map(x=>x.n).join(', ')}.`:'בהשוואת הדרכים רואים אילו מוסדות מתאימים למספרים שלי.'},
         {t:'לבדוק את מועד ההרשמה שלו',d:'לא בהכרח אותו מועד כמו של התוכנית הראשית.'},{t:'להוסיף אותו כיעד',d:'כך אפשר לראות את שתי התוכניות זו לצד זו.'}],
-      mine:ys.map(x=>`${x.n}: ${x.k==='open'?'ההרשמה פתוחה לכולם':'אפשר להתקבל לפי הציונים'}`),watch:['גיבוי טוב דומה למטרה בתוכן, ולא רק קל יותר להתקבל אליו.'],done:'יש לי לפחות גיבוי אחד שבדקתי את הסף ואת מועד ההרשמה שלו.'}},
+      mine:ys.map(x=>`${x.n}: ${x.k==='open'?'ההרשמה פתוחה לכולם':'אפשר להתקבל לפי הציונים'}`),watch:['גיבוי טוב דומה למטרה בתוכן, ולא רק קל יותר להתקבל אליו.'],done:'יש לפחות גיבוי אחד, ובדקתם את הסף ואת מועד ההרשמה שלו.'}},
   atuda:(X)=>{const P=gdMy(X).P,mine=[];
-    mine.push(P?`הפסיכומטרי שלי ${P}. הציון המינימלי להמשך המיונים: ${gdF('atuda.min')}.`:`עוד אין לי ציון פסיכומטרי, והוא חלק מהמיונים. הציון המינימלי להמשך המיונים: ${gdF('atuda.min')}.`);
+    mine.push(P?`הפסיכומטרי שלכם ${P}. הציון המינימלי להמשך המיונים: ${gdF('atuda.min')}.`:`עוד אין ציון פסיכומטרי, והוא חלק מהמיונים. הציון המינימלי להמשך המיונים: ${gdF('atuda.min')}.`);
     return {why:'עתודה אקדמית היא מסלול שבו לומדים תואר לפני השירות, ומשרתים אחריו. זו החלטה גדולה, ולכן עושים אותה מוקדם ועם כל הנתונים.',
       steps:[{t:'לקרוא באתר הרשמי מה המסלול דורש ומה הוא מחייב',d:'הנוסח באתר צה"ל הוא המחייב.',f:'atuda.bagrut'},{t:'לבדוק את מועד סגירת השאלון',d:`סגירת השאלון: ${gdF('atuda.deadline')}. ההרשמה ${gdF('atuda.grade12')}.`,f:'atuda.deadline'},
-        {t:'להחליט אם זה מתאים',d:'משווים לתוכנית שלי: אם רוצים ללמוד ישר, אם רוצים לשרת קודם, ומה המשמעות של התחייבות לשירות ארוך יותר.'}],mine,
-      watch:['לפני אישור סופי אין חובה לשלם שכר לימוד.'],facts:['atuda.tuition'],done:'החלטתי אם להגיש, ואם כן יש לי תאריך סגירה ביומן.'}},
+        {t:'להחליט אם זה מתאים',d:'משווים לתוכנית שלכם: אם רוצים ללמוד ישר, אם רוצים לשרת קודם, ומה המשמעות של התחייבות לשירות ארוך יותר.'}],mine,
+      watch:['לפני אישור סופי אין חובה לשלם שכר לימוד.'],facts:['atuda.tuition'],done:'הוחלט אם להגיש, ואם כן יש תאריך סגירה ביומן.'}},
   openDay:(X)=>{const I=bIn(mtShort(X.I));
     return {why:'יום פתוח הוא הדרך הכי טובה להרגיש אם המקום מתאים, לפני שמתחייבים. אפשר לשאול דברים שלא כתובים באתר.',
       steps:[{t:`לבדוק מתי יש יום פתוח ${I}`,d:'התאריכים מתפרסמים באתר המוסד ומשתנים משנה לשנה.'},{t:'להכין שלוש שאלות מראש',d:'על התוכנית (מה לומדים בשנה א׳), על הדרך (מה אחוז המתקבלים בפועל לעומת הסף), ועל החיים (מעונות, הגעה).'},
-        {t:'לדבר עם סטודנט אחד לפחות',d:'לשאול מה הפתיע אותו, ומה הוא היה רוצה לדעת לפני שהתחיל.'},{t:'לכתוב אחרי: מה אהבתי ומה הפריע לי',d:'זה עוזר להשוות בין מוסדות, וכבר ביום אחרי חלק מהרושם נשכח.'}],
-      mine:[],watch:['יום פתוח הוא מכירה. השאלות שלי הן מה שנותן מידע אמיתי.'],done:'הייתי, או שיש לי תאריך ביומן.'}},
-  numbers:(X)=>({why:'כל החישובים נשענים על המספרים שלי. גם הערכה מספיקה להתחלה, ואפשר לעדכן אותה בכל רגע.',
+        {t:'לדבר עם סטודנט אחד לפחות',d:'לשאול מה הפתיע אותו, ומה הוא היה רוצה לדעת לפני שהתחיל.'},{t:'לכתוב אחרי: מה אהבתם ומה הפריע לכם',d:'זה עוזר להשוות בין מוסדות, וכבר ביום אחרי חלק מהרושם נשכח.'}],
+      mine:[],watch:['יום פתוח הוא מכירה. השאלות שלכם הן מה שנותן מידע אמיתי.'],done:'הגעתם, או שיש תאריך ביומן.'}},
+  numbers:(X)=>({why:'כל החישובים נשענים על המספרים שלכם. גם הערכה מספיקה להתחלה, ואפשר לעדכן אותה בכל רגע.',
     steps:[{t:'להזין ממוצע בגרות ופסיכומטרי',d:'גם ציון צפוי. מסמנים שהוא צפוי, וכשמגיע הציון האמיתי מעדכנים.'},{t:'כשאפשר: ציון לכל מקצוע',d:`ככה החישוב כולל את הבונוסים של כל מוסד. צריך ${gdF('avg.min20')||'לפחות 20 יחידות לימוד'}.`,f:'avg.min20'}],
-    mine:[X.real?'המספרים שלי שמורים, וכל תואר מראה כמה חסר.':'עוד לא הזנתי ציונים.'],watch:['ממוצע רגיל נותן "לפחות כך". הנוסחה של המוסד יכולה לתת קצת יותר בזכות בונוסים.'],facts:['calc.rules'],done:'המספרים שלי מוזנים והסכם מחושב.'}),
+    mine:[X.real?'המספרים שלכם שמורים, וכל תואר מראה כמה חסר.':'עוד לא הוזנו ציונים.'],watch:['ממוצע רגיל נותן "לפחות כך". הנוסחה של המוסד יכולה לתת קצת יותר בזכות בונוסים.'],facts:['calc.rules'],done:'המספרים מוזנים והסכם מחושב.'}),
   reg:(X)=>{const R=REGD[X.P.i],I=bIn(mtShort(X.I));
     return {why:'ההרשמה היא רגע עם תאריך סגירה. מי שמגיש לפני הסגירה הרגילה לא מפסיד מקום שמתמלא, ומי שמחכה עלול לגלות שהתוכנית סגרה.',
       steps:[{t:'לוודא שיש את כל המסמכים',d:'גיליון ציונים, תעודת זהות, ציון פסיכומטרי, ולפי התוכנית: תיק עבודות או מכתב. הרשימה המותאמת אליי בתכנון.'},{t:'לקבוע תאריך הגשה ולהכניס ליומן',d:'עדיף כמה ימים לפני הסגירה, כדי להשאיר מקום לתיקונים.'},
         {t:'להגיש ולשמור אישור',d:'שומרים את אישור ההגשה ואת מספר המועמד.'}],
-      mine:R?[`${I}, ${R.cy} (המחזור האחרון שפורסם): ${R.txt}`]:[],watch:['תוכניות רשאיות לסגור את ההרשמה בלי הודעה מוקדמת כשהן מתמלאות.','המועדים לשנה שלי מתפרסמים באתר המוסד, ועשויים להיות שונים.'],facts:['reg.pattern'],done:'הגשתי, יש לי אישור, ואני יודע מתי מגיעה תשובה.'}},
+      mine:R?[`${I}, ${R.cy} (המחזור האחרון שפורסם): ${R.txt}`]:[],watch:['תוכניות רשאיות לסגור את ההרשמה בלי הודעה מוקדמת כשהן מתמלאות.','המועדים לשנה שלכם מתפרסמים באתר המוסד, ועשויים להיות שונים.'],facts:['reg.pattern'],done:'ההגשה בוצעה, יש אישור, וידוע מתי מגיעה תשובה.'}},
   docs:(X)=>GUIDE.reg(X),
   schol:(X)=>({why:'מימון הוא חלק מההחלטה, לא נספח אליה. חלק מהזכויות תלויות במצב האישי ובשירות, ולכן כדאי לבדוק אותן לפני ההרשמה.',
-    steps:[{t:'לענות על כמה שאלות על המצב שלי',d:'שירות, מקום מגורים, הכנסה ועוד. לפי זה רואים אילו מלגות וזכויות נראות מתאימות.'},{t:'להוסיף למעקב את מה שמתאים',d:'לכל אחת: מי נותן, מתי מגישים, ומה צריך.'},{t:'לבדוק מועדים',d:'חלק מהמלגות נפתחות עוד לפני תשובת הקבלה.'}],
-    mine:[gdF('mod.prep')?`מימון מכינה למשוחררים: ${gdF('mod.prep')}.`:'',gdF('discharged.funding')?`מימון לימודים ללוחמים ולמשוחררים: ${gdF('discharged.funding')}.`:''].filter(Boolean),watch:['הסכומים והתנאים נקבעים אצל הגוף שנותן, ולכן בודקים באתר שלו.'],facts:['tuition.uniform','deposit'],done:'יש לי רשימה של מלגות וזכויות שבדקתי, עם מועדים.'}),
+    steps:[{t:'לענות על כמה שאלות על המצב שלכם',d:'שירות, מקום מגורים, הכנסה ועוד. לפי זה רואים אילו מלגות וזכויות נראות מתאימות.'},{t:'להוסיף למעקב את מה שמתאים',d:'לכל אחת: מי נותן, מתי מגישים, ומה צריך.'},{t:'לבדוק מועדים',d:'חלק מהמלגות נפתחות עוד לפני תשובת הקבלה.'}],
+    mine:[gdF('mod.prep')?`מימון מכינה למשוחררים: ${gdF('mod.prep')}.`:'',gdF('discharged.funding')?`מימון לימודים ללוחמים ולמשוחררים: ${gdF('discharged.funding')}.`:''].filter(Boolean),watch:['הסכומים והתנאים נקבעים אצל הגוף שנותן, ולכן בודקים באתר שלו.'],facts:['tuition.uniform','deposit'],done:'יש רשימה של מלגות וזכויות שנבדקו, עם מועדים.'}),
   fin:(X,pl)=>GUIDE.schol(X,pl),
   units:(X,pl,A)=>{const i=X.P.i,R=UNI_RULES[i],I=bIn(mtShort(X.I)),mine=[],b=(k,u)=>R?R.bonus(k,u,[]):null;
     if(R)mine.push(`${I}: מתמטיקה ב-5 יח"ל מוסיפה ${b('math',5)} נקודות לציון המקצוע, וב-4 יח"ל ${b('math',4)}. אנגלית: ${b('eng',5)} ב-5 יח"ל ו-${b('eng',4)} ב-4 יח"ל.`);
     else mine.push('למוסד הזה אין נוסחת בונוס רשמית באתר. בונוסים מפורסמים באוניברסיטאות הגדולות, ולכן בודקים בדף הקבלה של התוכנית.');
-    if((X.q.lvl||[]).length)mine.push('הדרישות של התוכנית שבחרתי: '+X.q.lvl.filter(r=>!r.rt).slice(0,3).map(lvlLine).join(' · ')+'.');
+    if((X.q.lvl||[]).length)mine.push('הדרישות של התוכנית שבחרתם: '+X.q.lvl.filter(r=>!r.rt).slice(0,3).map(lvlLine).join(' · ')+'.');
     if(/מחשב|תוכנה/.test(X.d.n)&&gdF('cs.math4'))mine.push(`מתמטיקה במדעי המחשב: ${gdF('cs.math4')}.`);
     return {why:'רמת הלימוד של מקצוע בבגרות היא אחת ההחלטות בבית הספר שמשפיעות ישירות על הסכם: מקצוע ברמה גבוהה מוסיף בונוס, ולפעמים גם פותח תוכניות שדורשות רמה מסוימת.',
-      steps:[{t:'לברר מה התוכנית שלי דורשת',d:'דרישות רמה מופיעות בדף הקבלה, והן קובעות לפני הסכם.'},{t:'לבדוק כמה בונוס מקצוע ברמה גבוהה נותן',d:'בסעיף "במצב שלי" למטה. הבונוס ניתן רק מציון מינימלי.',a:['data-vxlab','לראות כמה זה שווה בסכם']},
+      steps:[{t:'לברר מה התוכנית שבחרתם דורשת',d:'דרישות רמה מופיעות בדף הקבלה, והן קובעות לפני הסכם.'},{t:'לבדוק כמה בונוס מקצוע ברמה גבוהה נותן',d:'בסעיף "המצב שלכם" למטה. הבונוס ניתן רק מציון מינימלי.',a:['data-vxlab','לראות כמה זה שווה בסכם']},
         {t:'לשקול יכולת ורצון',d:'ציון נמוך ברמה גבוהה לא מוסיף בונוס ומוריד את הממוצע. מקצוע שאני אוהב ומצליח בו שווה יותר.'},{t:'לדבר עם היועץ/ת',d:'לא בכל בית ספר אפשר לעלות רמה באמצע הדרך, ולכן מדברים על זה מוקדם.'}],mine,
-      watch:[`בונוס ניתן בציון ${gdF('bonus.min60')||'60 ומעלה'}.`,'כל מוסד מפרסם נוסחה משלו, ולכן אותה החלטה שווה אחרת במוסד אחר.'],facts:['bonus.generic'],done:'החלטתי, עם היועץ/ת, באילו מקצועות לעלות רמה, או שברור לי למה לא.'}},
+      watch:[`בונוס ניתן בציון ${gdF('bonus.min60')||'60 ומעלה'}.`,'כל מוסד מפרסם נוסחה משלו, ולכן אותה החלטה שווה אחרת במוסד אחר.'],facts:['bonus.generic'],done:'הוחלט, עם היועץ/ת, באילו מקצועות לעלות רמה, או שברור למה לא.'}},
   psyEarly:(X)=>({why:'הפסיכומטרי נראה רחוק, אבל מי שמכיר אותו מוקדם מגיע אליו בלי הפתעות. אין צורך ללחוץ: כאן רק מתחילים להכיר.',
     steps:[{t:'להבין את מבנה הבחינה',d:`מדצמבר 2026 הבחינה דו-תחומית: חשיבה מילולית וחשיבה כמותית. הציון הכללי בסולם ${gdF('psy.range')}.`,f:'psy.format'},{t:'לנסות בחינת התנסות באתר מאל"ו',d:'כדי להרגיש את הקצב ואת סוג השאלות, בלי ציון שנשמר.'},{t:'לקבוע שעה בשבוע לתרגול',d:'בהתחלה גם שעה מספיקה. בהמשך מעלים.'}],
-    mine:[`מספר הפעמים שאפשר להיבחן: ${gdF('psy.retake')}.`,`הציון תקף ${gdF('psy.validity')}.`,`${gdF('psy.highest')}.`],watch:['מתחילים בקטן. עקביות עדיפה על שבוע אינטנסיבי אחד.'],facts:['psy.format'],done:'ניסיתי בחינת התנסות, ויש לי שעה קבועה בשבוע.'}),
-  goal:(X,pl,A)=>({why:`בחרתי כיעד ${X.d.n} ${bIn(mtShort(X.I))}. זה לא חותם: אפשר להוסיף יעדים להשוואה ולהחליף מוסד, והמסלול מתאים את עצמו.`,
-    steps:[{t:'להבין למה בחרתי את התואר הזה',d:'לכתוב משפט אחד. כשמגיעים לרגעים קשים, הוא מזכיר למה.'},{t:'להוסיף יעד להשוואה',d:'אותו תואר במוסד אחר, או תואר קרוב. כך רואים איפה הציונים שלי מספיקים.',a:['data-kadd','להוסיף יעד']}],
-    mine:[A&&A.head?A.head:'',`התואר נלמד ב-${X.d.of.length} מוסדות.`].filter(Boolean),watch:['כיעד ראשון אפשר לבחור גם תואר שקשה להתקבל אליו, כל עוד יש לו תוכנית גיבוי.'],done:'ברור לי למה בחרתי, ויש לי לפחות יעד אחד להשוואה אם אני רוצה.'}),
-  acc:(X)=>({why:'קיבלתי תשובה חיובית. מכאן הדרך קצרה ומלאה בפעולות קטנות עם תאריכים, ולכן עושים אותן לפי הסדר.',
-    steps:[{t:'לקרוא את מכתב הקבלה עד הסוף',d:'יש בו תאריך לאישור הקבלה, הוראות תשלום ושלבים להמשך. שומרים עותק.'},{t:'לאשר את הקבלה במועד',d:'בלי אישור במועד, המקום עלול לא להישמר. התאריך כתוב במכתב.'},{t:'להודיע לתוכניות הגיבוי',d:'אם נרשמתי למקומות נוספים, מעדכנים אותם כדי לא להשאיר דברים פתוחים.'},{t:'לעבור לשלבי הלימודים',d:'מימון, קורסים, ימי היכרות ומגורים. המסלול מציג אותם עכשיו לפי הסדר.'}],
-    mine:[],watch:['כל שלב כאן תלוי במועדים של המוסד. הם מופיעים במכתב ובהודעות שמגיעות אחריו.'],done:'אישרתי את הקבלה ושמרתי את המכתב.'}),
+    mine:[`מספר הפעמים שאפשר להיבחן: ${gdF('psy.retake')}.`,`הציון תקף ${gdF('psy.validity')}.`,`${gdF('psy.highest')}.`],watch:['מתחילים בקטן. עקביות עדיפה על שבוע אינטנסיבי אחד.'],facts:['psy.format'],done:'נוסתה בחינת התנסות, ויש שעה קבועה בשבוע.'}),
+  goal:(X,pl,A)=>({why:`נבחר כיעד ${X.d.n} ${bIn(mtShort(X.I))}. זה לא חותם: אפשר להוסיף יעדים להשוואה ולהחליף מוסד, והמסלול מתאים את עצמו.`,
+    steps:[{t:'להבין למה נבחר התואר הזה',d:'לכתוב משפט אחד. כשמגיעים לרגעים קשים, הוא מזכיר למה.'},{t:'להוסיף יעד להשוואה',d:'אותו תואר במוסד אחר, או תואר קרוב. כך רואים איפה הציונים שלכם מספיקים.',a:['data-kadd','להוסיף יעד']}],
+    mine:[A&&A.head?A.head:'',`התואר נלמד ב-${X.d.of.length} מוסדות.`].filter(Boolean),watch:['כיעד ראשון אפשר לבחור גם תואר שקשה להתקבל אליו, כל עוד יש לו תוכנית גיבוי.'],done:'ברור למה נבחר התואר, ויש לפחות יעד אחד להשוואה אם רוצים.'}),
+  acc:(X)=>({why:'התקבלה תשובה חיובית. מכאן הדרך קצרה ומלאה בפעולות קטנות עם תאריכים, ולכן עושים אותן לפי הסדר.',
+    steps:[{t:'לקרוא את מכתב הקבלה עד הסוף',d:'יש בו תאריך לאישור הקבלה, הוראות תשלום ושלבים להמשך. שומרים עותק.'},{t:'לאשר את הקבלה במועד',d:'בלי אישור במועד, המקום עלול לא להישמר. התאריך כתוב במכתב.'},{t:'להודיע לתוכניות הגיבוי',d:'אם נרשמתם למקומות נוספים, מעדכנים אותם כדי לא להשאיר דברים פתוחים.'},{t:'לעבור לשלבי הלימודים',d:'מימון, קורסים, ימי היכרות ומגורים. המסלול מציג אותם עכשיו לפי הסדר.'}],
+    mine:[],watch:['כל שלב כאן תלוי במועדים של המוסד. הם מופיעים במכתב ובהודעות שמגיעות אחריו.'],done:'הקבלה אושרה והמכתב שמור.'}),
   courses:(X)=>({why:'מערכת השעות של הסמסטר הראשון קובעת את הקצב של כל השנה. בחלק מהקורסים יש מקום מוגבל, ולכן נרשמים כשההרשמה נפתחת.',
     steps:[{t:'לפתוח את תוכנית הלימודים של התואר',d:'לראות אילו קורסים הם חובה בסמסטר הראשון.',a:[`data-open="${X.d.id}"`,'לעמוד התואר']},{t:'לברר מתי ההרשמה לקורסים נפתחת',d:`${gdF('courses.reg')}. התאריך מגיע בהודעות אחרי הקבלה.`,f:'courses.reg'},
       {t:'לבנות מערכת בלי חפיפות',d:'לבדוק שעות, ימים וקורסי חובה. עדיף להתחיל בנפח שאפשר להחזיק, ולהוסיף אחר כך.'}],
-    mine:[],watch:['קורס שנקבע בשעה לא נוחה עלול להכביד על כל השבוע. בודקים לפני שמאשרים.'],done:'יש לי מערכת שעות לסמסטר הראשון בלי חפיפות.'}),
+    mine:[],watch:['קורס שנקבע בשעה לא נוחה עלול להכביד על כל השבוע. בודקים לפני שמאשרים.'],done:'יש מערכת שעות לסמסטר הראשון בלי חפיפות.'}),
   orient:(X)=>({why:'ימי ההיכרות חוסכים בלבול בשבועות הראשונים: מכירים את הקמפוס, את המערכות ואת מי שלומדים איתי.',
     steps:[{t:'לברר מתי הם מתקיימים',d:`${gdF('orient.days')}. התאריכים באתר המוסד ובהודעות אחרי ההרשמה.`,f:'orient.days'},{t:'להגיע עם שאלות',d:'על מלגות, מערכת השעות, מעונות, נגישות והתאמות. מי שיושב שם מכיר את התשובות.'},{t:'לסדר את מה שדורש מערכת',d:'כתובת מייל של המוסד, כניסה למערכת הקורסים, כרטיס סטודנט.'}],
-    mine:[],watch:['אם אי אפשר להגיע, מבקשים חומרים מהמוסד ולא מוותרים עליהם.'],done:'הייתי, או שיש לי חומרים ותאריך שבו אסדר את מה שחסר.'}),
+    mine:[],watch:['אם אי אפשר להגיע, מבקשים חומרים מהמוסד ולא מוותרים עליהם.'],done:'הגעתם, או שיש חומרים ותאריך שבו תסדרו את מה שחסר.'}),
   tuition:(X)=>({why:'תשלום שכר הלימוד נעשה פעם אחת בכל שנה או בפריסה, ואישור מלגה צריך להגיע למוסד לפני התשלום. כדאי להבין את הסדר מראש.',
     steps:[{t:'לקרוא את הוראות התשלום שהגיעו',d:`${gdF('tuition.uniform')}.`,f:'tuition.uniform'},{t:'לבדוק אפשרות לפריסה',d:'באתר המוסד כתוב איך מבקשים ומתי.'},{t:'לוודא שאישורי המלגה הגיעו למוסד',d:'לפני מועד התשלום, כדי שלא ישלמו סכום מלא ויחזירו אחר כך.'},{t:'לשמור עותקים',d:'של כל אישור וקבלה, בתיקייה אחת.'}],
-    mine:[],watch:['הסכומים והמועדים נקבעים אצל המוסד, ולכן בודקים באתר שלו.'],done:'שילמתי או פרסתי, ואישורי המלגה הגיעו.'}),
+    mine:[],watch:['הסכומים והמועדים נקבעים אצל המוסד, ולכן בודקים באתר שלו.'],done:'התשלום בוצע או נפרס, ואישורי המלגה הגיעו.'}),
   dorm:(X)=>{const reg=(X.prof||{}).reg,ir=INSTR[X.P.i],mine=[];
-    if(reg&&ir&&ir!=='a'&&REGN[reg]&&REGN[ir])mine.push(reg===ir?`אני גר באותו אזור של ${mtShort(X.I)} (${REGN[reg]}), ואולי אפשר להמשיך להגיע מהבית.`:`${mtShort(X.I)} באזור ${REGN[ir]}, ואני באזור ${REGN[reg]}. בודקים נסיעה יומית מול מגורים קרובים.`);
+    if(reg&&ir&&ir!=='a'&&REGN[reg]&&REGN[ir])mine.push(reg===ir?`אתם גרים באותו אזור של ${mtShort(X.I)} (${REGN[reg]}), ואולי אפשר להמשיך להגיע מהבית.`:`${mtShort(X.I)} באזור ${REGN[ir]}, ואני באזור ${REGN[reg]}. בודקים נסיעה יומית מול מגורים קרובים.`);
     mine.push(`ההרשמה למעונות: ${gdF('dorm.separate')}.`);
     return {why:'מגורים הם החלטה שמשפיעה על העלות, על הזמן ועל החיים החברתיים. בגלל שההרשמה למעונות בדרך כלל נפרדת, היא עם תאריך משלה.',
       steps:[{t:'להחליט מה מתאים: בית, מעונות או דירה',d:'להשוות עלות חודשית, זמן נסיעה ורצון להיות קרוב לקמפוס.'},{t:'לברר מתי נפתחת ההרשמה למעונות',d:'באתר המוסד, בדף המעונות.',f:'dorm.separate'},{t:'להכין את מה שצריך להגשה',d:'לפי הרשימה שבתכנון, ומועד ההגשה נכנס ליומן.'}],mine,
-      watch:['מי שמחפש דירה בשוק החופשי צריך זמן: מתחילים מוקדם ובודקים כל פרט בחוזה.'],facts:['dorm.separate'],done:'החלטתי איפה אגור, ויש לי תאריך להרשמה או חיפוש.'}},
+      watch:['מי שמחפש דירה בשוק החופשי צריך זמן: מתחילים מוקדם ובודקים כל פרט בחוזה.'],facts:['dorm.separate'],done:'הוחלט איפה גרים, ויש תאריך להרשמה או חיפוש.'}},
   commute:(X)=>{const reg=(X.prof||{}).reg,ir=INSTR[X.P.i],mine=[];
-    if(reg&&ir&&ir!=='a'&&REGN[reg]&&REGN[ir])mine.push(reg===ir?`הקמפוס באותו אזור שאני גר בו (${REGN[reg]}).`:`הקמפוס באזור ${REGN[ir]} ואני באזור ${REGN[reg]}: כדאי לבדוק נסיעה בשעות הלימודים ולא רק בשעות שקטות.`);
+    if(reg&&ir&&ir!=='a'&&REGN[reg]&&REGN[ir])mine.push(reg===ir?`הקמפוס באותו אזור שאתם גרים בו (${REGN[reg]}).`:`הקמפוס באזור ${REGN[ir]} ואני באזור ${REGN[reg]}: כדאי לבדוק נסיעה בשעות הלימודים ולא רק בשעות שקטות.`);
     mine.push(`לסטודנטים יש הנחה בתחבורה ציבורית: ${gdF('transport')}.`);
     return {why:'דרך ארוכה ביום לימודים שוחקת יותר ממה שנדמה. עדיף לבדוק אותה בשעות האמיתיות לפני שהסמסטר מתחיל.',
       steps:[{t:'לבדוק זמן נסיעה בשעות הלימודים',d:'לא בשעות שקטות. אפשר לנסוע פעם אחת בניסיון.'},{t:'לברר על הנחת הסטודנטים',d:'איך מקבלים אותה ומה צריך.',f:'transport'},{t:'להחליט אם מתאים לעבור לגור קרוב',d:'אם הנסיעה ארוכה מאוד, משווים לעלות של מעונות או דירה.'}],mine,
-      watch:['מערכת שעות מפוזרת על ימים רבים מכבידה על מי שנוסע רחוק. אפשר לבנות את המערכת מראש בימים רצופים.'],done:'ברור לי איך מגיעים, כמה זמן וכמה עולה.'}},
+      watch:['מערכת שעות מפוזרת על ימים רבים מכבידה על מי שנוסע רחוק. אפשר לבנות את המערכת מראש בימים רצופים.'],done:'ברור איך מגיעים, כמה זמן וכמה עולה.'}},
   routine:(X)=>({why:'בשבוע הראשון נקבעים הרגלים שנשארים. לא צריך שגרה מושלמת, צריך משהו שחוזר ואפשר להחזיק.',
     steps:[{t:'לקבוע שעות קבועות ללמידה',d:'גם אם הן מעטות. עקביות עדיפה על שבוע אחד אינטנסיבי.'},{t:'לבחור מקום שקט אחד',d:'בקמפוס או בבית, כדי שהראש יתרגל.'},{t:'לקבוע יום אחד בשבוע לסדר ולסכם',d:'לעבור על מה שהיה ולתכנן את השבוע הבא.'},{t:'להכניס את זה ליומן',d:'מה שכתוב ביומן קל יותר לעשות.',a:['data-wzopen="yr"','לתכנן שנה א׳ ביומן']}],
-    mine:[],watch:['בשבועות הראשונים קל להתפזר. לבחור שעה אחת קבועה ביום עדיף על "אלמד כשיהיה זמן".'],done:'יש לי שעות קבועות ומקום, והם ביומן.'}),
+    mine:[],watch:['בשבועות הראשונים קל להתפזר. לבחור שעה אחת קבועה ביום עדיף על "אלמד כשיהיה זמן".'],done:'יש שעות קבועות ומקום, והם ביומן.'}),
   copies:(X)=>({why:'אחרי הקבלה מצטברים מסמכים שצריך להציג בכל מיני רגעים: קבלה, תשלום, מלגה, תעודות. מי שמסדר אותם פעם אחת חוסך לחץ.',
     steps:[{t:'לפתוח תיקייה אחת עם גיבוי',d:'בענן או במחשב, עם שם ברור לכל קובץ.'},{t:'לשמור בה את המסמכים',d:'אישור קבלה, אישורי תשלום ומלגה, תעודת בגרות וגיליון ציונים.'},{t:'להפיק גיליון ציונים דיגיטלי',d:`${gdF('digital.cert')}.`,f:'digital.cert',a:[`data-go="sch"`,'מלגות והטבות']}],
     mine:[],watch:['עותק ללא גיבוי אינו עותק. תיקייה אחת במקום אחד.'],done:'כל המסמכים בתיקייה אחת עם גיבוי.'}),
   community:(X)=>({why:'מי שלומד לא לבד מגיע רחוק יותר. מי שיודע את מי לשאול חוסך זמן.',
     steps:[{t:'לשאול בפורום על התואר',d:'איך זה באמת, אילו קורסים דורשים יותר זמן ואיך מתארגנים.',a:[`data-kfq="deg:${X.d.id}"`,'לשאול בפורום']},{t:'להצטרף לקבוצה של השנתון והתואר',d:'מוסדות וסטודנטים פותחים קבוצות. מחפשים אחרי הקבלה.'},{t:'לדבר עם סטודנט משנה ב׳',d:'לשאול מה הוא היה רוצה לדעת ביום הראשון.'}],
-    mine:[],watch:[],done:'שאלתי שאלה אחת לפחות או הצטרפתי לקבוצה.'}),
-  first:(X)=>({why:'ביום הראשון הכי פשוט שיש לי תשובות לשלוש שאלות: איפה, מתי ואיך מגיעים. כל השאר מסתדר בהמשך.',
+    mine:[],watch:[],done:'נשאלה שאלה אחת לפחות, או שהצטרפתם לקבוצה.'}),
+  first:(X)=>({why:'ביום הראשון הכי פשוט שיש לכם תשובות לשלוש שאלות: איפה, מתי ואיך מגיעים. כל השאר מסתדר בהמשך.',
     steps:[{t:'לבדוק איפה ומתי',d:'בניין, חדר ושעה, מתוך מערכת השעות.'},{t:'לתכנן את הדרך',d:'מועד יציאה עם מרווח, חניה או תחבורה.'},{t:'להכין תיק ראשון',d:'מחשב או מחברת, תעודת זהות או כרטיס, מים ואוכל.'}],
-    mine:[],watch:[],done:'אני יודע איפה, מתי ואיך מגיעים, והתיק מוכן.'}),
-  arrived:(X)=>({why:'הגעתי. הדרך הארוכה של הציונים, ההחלטות וההרשמה הסתיימה, והדרך של הלימודים מתחילה.',
-    steps:[{t:'לסמן שהגעתי',d:'וקצת לעצור ולהכיר בזה.'},{t:'לקבוע לעצמי יעד לחודש הראשון',d:'דבר אחד קטן: להכיר שני סטודנטים, לסגור שגרה, או לבקש עזרה בקורס קשה.'}],mine:[],watch:[],done:'הגעתי.'}),
+    mine:[],watch:[],done:'ברור איפה, מתי ואיך מגיעים, והתיק מוכן.'}),
+  arrived:(X)=>({why:'הגעתם. הדרך הארוכה של הציונים, ההחלטות וההרשמה הסתיימה, והדרך של הלימודים מתחילה.',
+    steps:[{t:'לסמן שהגעתם',d:'וקצת לעצור ולהכיר בזה.'},{t:'לקבוע לעצמי יעד לחודש הראשון',d:'דבר אחד קטן: להכיר שני סטודנטים, לסגור שגרה, או לבקש עזרה בקורס קשה.'}],mine:[],watch:[],done:'הגעתם.'}),
   idfTracks:(X,pl)=>{
     const stg=X.stg,ph=idfPhase(stg),pre=isPre(),tf=['tech','eng','science'].includes(X.d.c),rows=X.rows||[],have=k=>rows.filter(r=>r.k===k).sort((a,b)=>b.u-a.u)[0];
-    const tl=['g11','g12','post'].map(w=>{const L=IDF_TL.filter(x=>x.w===w);return L.length?{t:({g11:'בכיתה י"א',g12:'בכיתה י"ב',post:'אחרי כיתה י"ב'})[w]+(w===ph?' (זה השלב שלי עכשיו)':''),d:L.map(x=>`${x.when}: ${x.what}${x.note?` (${x.note})`:''}`).join(' · ')}:null}).filter(Boolean);
+    const tl=['g11','g12','post'].map(w=>{const L=IDF_TL.filter(x=>x.w===w);return L.length?{t:({g11:'בכיתה י"א',g12:'בכיתה י"ב',post:'אחרי כיתה י"ב'})[w]+(w===ph?' (זה השלב שלכם עכשיו)':''),d:L.map(x=>`${x.when}: ${x.what}${x.note?` (${x.note})`:''}`).join(' · ')}:null}).filter(Boolean);
     const rel=p=>p.fl.includes(X.d.c)||tf&&p.fl.includes('tech'),open=IDF_PROGS.filter(p=>idfOpen(p,stg)&&rel(p)),closed=IDF_PROGS.filter(p=>!idfOpen(p,stg)&&tf&&p.fl.some(f=>['tech','eng','science'].includes(f)));
     const cmp=p=>{const m=/מתמטיקה ב?-?5/.test(p.cond)||/5 יח"ל במתמטיקה/.test(p.cond);const out=[];
       if(/מתמטיקה ואנגלית ב-5/.test(p.cond)){const a=have('math'),b=have('eng');out.push(a?`מתמטיקה: ${a.u} יח"ל${a.u>=5?' ✓':' (נדרש 5)'}`:'מתמטיקה: עוד לא הוזן',b?`אנגלית: ${b.u} יח"ל${b.u>=5?' ✓':' (נדרש 5)'}`:'אנגלית: עוד לא הוזן')}
       if(/פיזיקה ב-5/.test(p.cond)){const c=have('phys');out.push(c?`פיזיקה: ${c.u} יח"ל${c.u>=5?' ✓':' (נדרש 5)'}`:'פיזיקה: עוד לא הוזן')}
-      return out.length?` אצלי: ${out.join(', ')}.`:''};
-    const L=[{h:pre?'מה פתוח לי עכשיו':'מה פתוח לי לפי הקטלוג הרשמי של צה"ל',empty:pre?'תוכניות המצוינות של הקטלוג הן לתלמידי תיכון, ולכן אין כאן תוכנית פתוחה אחרי כיתה י"ב. ההכוונה עכשיו היא דרך תהליך המיון והאתר הרשמי.':'',rows:open.map(p=>({t:p.n,d:`${p.by} · ${p.g}. הרשמה: ${p.reg}. תנאים: ${p.cond}.${cmp(p)} ${p.t}.`}))}];
+      return out.length?` אצלכם: ${out.join(', ')}.`:''};
+    const L=[{h:pre?'מה פתוח לכם עכשיו':'מה פתוח לכם לפי הקטלוג הרשמי של צה"ל',empty:pre?'תוכניות המצוינות של הקטלוג הן לתלמידי תיכון, ולכן אין כאן תוכנית פתוחה אחרי כיתה י"ב. ההכוונה עכשיו היא דרך תהליך המיון והאתר הרשמי.':'',rows:open.map(p=>({t:p.n,d:`${p.by} · ${p.g}. הרשמה: ${p.reg}. תנאים: ${p.cond}.${cmp(p)} ${p.t}.`}))}];
     if(closed.length&&!pre)L.push({h:'תוכניות שההרשמה אליהן כבר עברה (בכיתה ט\' או י"א)',rows:closed.map(p=>({t:p.n,d:`${p.by}. ${p.reg}.`})),fold:1});
     const mine=[];
     mine.push(stg==='g10'?'ברוב תוכניות המצוינות של הקטלוג ההרשמה והמיון נערכים בכיתה ט\', ולכן את רובן אי אפשר להתחיל מכיתה י\'. מה שכן פתוח מפורט למטה, ובכיתה י"א מגיעים צו ראשון ויום המא"ה.'
-      :stg==='g11'?'בכיתה י"א מגיעים צו ראשון ויום המא"ה, ושאלון ההעדפות נפתח באוגוסט שאחריה. זה הזמן לברר מה אני רוצה, לפני שממלאים אותו.'
+      :stg==='g11'?'בכיתה י"א מגיעים צו ראשון ויום המא"ה, ושאלון ההעדפות נפתח באוגוסט שאחריה. זה הזמן לברר מה אתם רוצים, לפני שממלאים אותו.'
       :stg==='g12'?'בכיתה י"ב ממיינים: מיון מתקדם בין נובמבר לפברואר (חציון א\') או בקיץ (חציון ב\'), ושיבוצים לתפקידי קביעה ביוני. שאלון ההעדפות כבר פתוח או נסגר, לפי המסלול.'
       :'אחרי כיתה י"ב: חציון ב\' ממיין ביולי ואוגוסט, שיבוצים לתפקידי קביעה באוקטובר עד דצמבר, וגיוס בין דצמבר לאפריל. שאלון ההעדפות נסגר שלושה חודשים לפני הגיוס ליחידות שדה, ובאוקטובר לעורפיים ותומכי לחימה.');
-    if(tf)mine.push(`התחום שבחרתי (${(CATS[X.d.c]||{}).n||''}) הוא תחום שהקטלוג מכסה: מסלולי טכנולוגיה, סייבר והנדסה. ההכוונה לעתודה האקדמית היא אחד היעדים של תוכניות המצוינות.`);
+    if(tf)mine.push(`התחום שבחרתם (${(CATS[X.d.c]||{}).n||''}) הוא תחום שהקטלוג מכסה: מסלולי טכנולוגיה, סייבר והנדסה. ההכוונה לעתודה האקדמית היא אחד היעדים של תוכניות המצוינות.`);
     else mine.push(`הקטלוג הרשמי של צה"ל שקראנו עוסק במסלולי טכנולוגיה. על מסלולים אחרים (לחימה, רפואה, חינוך, ועוד) הדפים ב"מתגייסים" לא נפתחו אצלנו, ולכן אין כאן מידע עליהם: את כולם אפשר לראות באתר הרשמי.`);
     return {listsOpen:1,why:'השירות הוא חלק מהדרך, ולא הפסקה ממנה. אפשר לכוון אותו לתחום שרוצים ללמוד, ולפעמים הוא גם מקצר את הדרך. ההחלטה הטובה מתחילה בלהבין מתי ממיינים, מה פתוח ומה התנאים.',
-      steps:[{t:'לדעת מתי ממיינים (הציר ההרשמי)',d:'מה קורה בכל שלב, לפי הקטלוג של צה"ל. הפירוט מופיע מתחת.'},...tl,{t:'לבדוק את תוכניות המצוינות שפתוחות לי',d:'התנאים והרישום מפורטים ברשימה. ההכוונה אליהן מתחילה אצל רכז/ת בבית הספר או ברשות המקומית.'},
+      steps:[{t:'לדעת מתי ממיינים (הציר ההרשמי)',d:'מה קורה בכל שלב, לפי הקטלוג של צה"ל. הפירוט מופיע מתחת.'},...tl,{t:'לבדוק את תוכניות המצוינות שפתוחות לכם',d:'התנאים והרישום מפורטים ברשימה. ההכוונה אליהן מתחילה אצל רכז/ת בבית הספר או ברשות המקומית.'},
         {t:'לבדוק את כל המסלולים באתר הרשמי',d:'אתר "מתגייסים" של צה"ל מרכז את כל המסלולים והיחידות. בודקים שם לפני שממלאים את שאלון ההעדפות.',a:[`data-link="${IDF_SRC.site}"`,'אתר מתגייסים']}],
       mine,lists:L,watch:[IDF_TL_NOTE,'הקטלוג הוא של שנת הלימודים תשפ"ז. תנאים ומועדים משתנים משנה לשנה, ובכל תוכנית כתוב רק מה שהקטלוג אומר.','חלק מהתוכניות מותנות במגורים ב"יישובי עתידים". הרשימה המלאה באתר התוכנית.'],
-      src:{u:IDF_SRC.u,l:IDF_SRC.n+', נקרא ב-'+dLong(IDF_SRC.read)},done:'הבנתי מתי ממיינים, אילו תוכניות פתוחות לי, ושמרתי את הקישור לאתר הרשמי.'}},
+      src:{u:IDF_SRC.u,l:IDF_SRC.n+', נקרא ב-'+dLong(IDF_SRC.read)},done:'ברור מתי ממיינים ואילו תוכניות פתוחות, והקישור לאתר הרשמי שמור.'}},
   teen:(X,pl)=>{
     const f=X.d.c,tf=['tech','eng','science'].includes(f),L=TEEN.filter(p=>!p.cl&&(p.fl.includes(f))).sort((a,b)=>b.ok-a.ok),hid=TEEN.filter(p=>p.cl&&p.fl.includes(f)).length;
     const idf=IDF_PROGS.filter(p=>idfOpen(p,X.stg)&&p.fl.includes(f));
-    return {listsOpen:1,why:`תוכניות מצוינות והעשרה מכירות לי את התחום ${(CATS[f]||{}).n?'של '+CATS[f].n:''} כבר בתיכון, לפני הרשמה לתואר. אף אחת מהן אינה תנאי קבלה, וחלקן נותנות נקודות זכות או יתרון בשירות.`,
-      steps:[{t:'לעבור על התוכניות שמתאימות לתחום שלי',d:'ברשימה למטה, עם מי מפעיל, לאיזו כיתה ואיך מצטרפים.'},{t:'לבדוק מועדי הרשמה',d:'חלקן נסגרות בכיתה ט\' וחלקן נפתחות מדי שנה. בודקים בדף של כל תוכנית.'},{t:'לבחור אחת ולהירשם',d:'אחת טובה עדיפה על שלוש שנפתחו ונעצרו.'}],
-      mine:[hid?`${hid} תוכניות בתחום נסגרו לכיתה שלי לפי הדפים שלהן, ולכן לא מוצגות.`:'',tf?'בתחום שלי יש גם תוכניות של צה"ל לתלמידי תיכון: הן מפורטות בצעד "שירות צבאי".':''].filter(Boolean),
-      lists:[{h:'תוכניות שפתוחות לכיתה שלי',rows:[...L.map(p=>({t:p.n,d:`${p.by} · ${p.g}. ${p.t}`})),...idf.map(p=>({t:p.n,d:`${p.by} · ${p.g}. ${p.reg}.`}))]}],
+    return {listsOpen:1,why:`תוכניות מצוינות והעשרה מכירות לכם את התחום ${(CATS[f]||{}).n?'של '+CATS[f].n:''} כבר בתיכון, לפני הרשמה לתואר. אף אחת מהן אינה תנאי קבלה, וחלקן נותנות נקודות זכות או יתרון בשירות.`,
+      steps:[{t:'לעבור על התוכניות שמתאימות לתחום שלכם',d:'ברשימה למטה, עם מי מפעיל, לאיזו כיתה ואיך מצטרפים.'},{t:'לבדוק מועדי הרשמה',d:'חלקן נסגרות בכיתה ט\' וחלקן נפתחות מדי שנה. בודקים בדף של כל תוכנית.'},{t:'לבחור אחת ולהירשם',d:'אחת טובה עדיפה על שלוש שנפתחו ונעצרו.'}],
+      mine:[hid?`${hid} תוכניות בתחום נסגרו לכיתה שלכם לפי הדפים שלהן, ולכן לא מוצגות.`:'',tf?'בתחום שלכם יש גם תוכניות של צה"ל לתלמידי תיכון: הן מפורטות בצעד "שירות צבאי".':''].filter(Boolean),
+      lists:[{h:'תוכניות שפתוחות לכיתה שלכם',rows:[...L.map(p=>({t:p.n,d:`${p.by} · ${p.g}. ${p.t}`})),...idf.map(p=>({t:p.n,d:`${p.by} · ${p.g}. ${p.reg}.`}))]}],
       watch:['מועדים, גיל, עלות ותנאי קבלה משתנים משנה לשנה, ולכן לפני כל הרשמה בודקים בדף התוכנית.','הרשימה נקראה מהדפים הרשמיים של התוכניות ומהקטלוג של צה"ל, ולא מכסה את כל מה שקיים.'],
-      done:'בחרתי תוכנית אחת לפחות ויש לי תאריך הרשמה, או שברור לי למה אין כרגע.'}},
+      done:'נבחרה תוכנית אחת לפחות ויש תאריך הרשמה, או שברור למה אין כרגע.'}},
   svcPlan:(X)=>({why:'שירות ולימודים לא חייבים להיות שני עולמות נפרדים. מי שמתכנן מראש מגיע לשחרור עם מספרים, מועדים וכיוון, ולא מתחיל מאפס.',
     steps:[{t:'להחליט אם הלימודים מתחילים מיד אחרי השירות או אחרי שנת ביניים',d:'ההחלטה משפיעה על מועדי ההרשמה: בדרך כלל נרשמים לפני השחרור, גם אם הלימודים מתחילים אחריו.'},{t:'לקבוע כמה זמן בשבוע אפשר להשקיע',d:'גם שעה או שתיים בשבוע מספיקות לשמור על קשר עם החומר ועם הציונים.'},{t:'לבחור שלב אחד לכל רבעון',d:'למשל: לתרגל פסיכומטרי, לבדוק מימון, לקבוע יום פתוח.'}],
-    mine:[X.start?`לפי הנתונים שהזנתי, הלימודים מתוכננים להתחיל ב-${X.start}.`:'עוד לא קבעתי מתי מתחילים ללמוד.'],watch:['מועדי ההרשמה לא מחכים לשחרור.'],facts:['atuda.deadline','mod.prep'],done:'יש לי תאריך משוער להתחלת הלימודים ושלב אחד לכל רבעון.'}),
+    mine:[X.start?`לפי הנתונים שהוזנו, הלימודים מתוכננים להתחיל ב-${X.start}.`:'עוד לא קבעתי מתי מתחילים ללמוד.'],watch:['מועדי ההרשמה לא מחכים לשחרור.'],facts:['atuda.deadline','mod.prep'],done:'יש תאריך משוער להתחלת הלימודים ושלב אחד לכל רבעון.'}),
   svcKeep:(X)=>({why:'צעד קטן בחודש מספיק כדי לא להתחיל מאפס. המטרה היא להגיע לשחרור עם הכנה, לא ללחוץ על עצמי בזמן השירות.',
     steps:[{t:'לתרגל בחופשות',d:'שעה או שתיים בחופשה, בעיקר פסיכומטרי ואנגלית, שהם הכי קלים לתרגול מרחוק.'},{t:'לבדוק מועדים פעם ברבעון',d:'מועדי הפסיכומטרי והבגרות מתפרסמים מראש.'},{t:'לעדכן ציונים כשמגיעים',d:'החישוב מתעדכן והמסלול מתאים את עצמו.'}],
-    mine:[],watch:['אין צורך בלוח צפוף. עקביות קטנה עדיפה על מאמץ גדול שנעצר.'],facts:['psy.validity'],done:'יש לי הרגל קטן וקבוע, והציונים שלי מעודכנים.'}),
+    mine:[],watch:['אין צורך בלוח צפוף. עקביות קטנה עדיפה על מאמץ גדול שנעצר.'],facts:['psy.validity'],done:'יש הרגל קטן וקבוע, והציונים מעודכנים.'}),
   svcRights:(X)=>({why:'חיילים ומשוחררים זכאים לסיוע שאפשר לפספס. כדאי לדעת מראש מה מגיע ומתי מגישים.',
-    steps:[{t:'לבדוק באתר האגף לחיילים משוחררים מה מגיע לי',d:'הנוסח באתר הוא המחייב. הזכאות תלויה בסוג השירות ובתאריכים.',a:[`data-go="sch"`,'מלגות והטבות באתר']},{t:'לרשום את המועדים החשובים',d:'חלק מהזכויות מוגבלות בזמן מהשחרור.'}],
+    steps:[{t:'לבדוק באתר האגף לחיילים משוחררים מה מגיע לכם',d:'הנוסח באתר הוא המחייב. הזכאות תלויה בסוג השירות ובתאריכים.',a:[`data-go="sch"`,'מלגות והטבות באתר']},{t:'לרשום את המועדים החשובים',d:'חלק מהזכויות מוגבלות בזמן מהשחרור.'}],
     mine:[gdF('mod.prep')?`מימון מכינה: ${gdF('mod.prep')}.`:'',gdF('deposit')?`פיקדון אישי: ${gdF('deposit')}.`:'',gdF('rights.reserve')?`למי שבמילואים: ${gdF('rights.reserve')}.`:''].filter(Boolean),
-    watch:['הסכומים והתנאים משתנים, ולכן בודקים באתר הרשמי לפני החלטה.'],facts:['discharged.funding'],done:'רשמתי מה מגיע לי ומתי להגיש.'}),
+    watch:['הסכומים והתנאים משתנים, ולכן בודקים באתר הרשמי לפני החלטה.'],facts:['discharged.funding'],done:'ידוע מה מגיע ומתי להגיש.'}),
   answer:(X)=>({why:'אחרי ההגשה מחכים לתשובה. כל תשובה פותחת החלטה, ולכן כדאי לדעת מראש מה עושים בכל אחת.',
-    steps:[{t:'אם התקבלתי: לקרוא את מכתב הקבלה עד הסוף',d:'במכתב יש תאריך אישור, תשלום ראשון ושלבים להמשך. מפספסים כאן הכי הרבה.'},{t:'אם ברשימת המתנה: להמשיך במקביל',d:'לא מחכים בשקט. בודקים את תוכנית הגיבוי ושומרים אותה פתוחה.'},{t:'אם לא התקבלתי: לבדוק מה אפשר',d:'ערעור או הרשמה מאוחרת, תוכנית גיבוי, או שיפור ציון ובחינה חוזרת. בהשוואת הדרכים רואים מה חסר.'}],
-    mine:[],watch:['לא התקבלתי הפעם אינו פסק דין על הכיוון. הוא מידע על הסף של השנה.'],done:'התשובה נקלטה אצלי, וקבעתי מה הצעד הבא.'})
+    steps:[{t:'אם התקבלתם: לקרוא את מכתב הקבלה עד הסוף',d:'במכתב יש תאריך אישור, תשלום ראשון ושלבים להמשך. מפספסים כאן הכי הרבה.'},{t:'אם ברשימת המתנה: להמשיך במקביל',d:'לא מחכים בשקט. בודקים את תוכנית הגיבוי ושומרים אותה פתוחה.'},{t:'אם לא התקבלתם: לבדוק מה אפשר',d:'ערעור או הרשמה מאוחרת, תוכנית גיבוי, או שיפור ציון ובחינה חוזרת. בהשוואת הדרכים רואים מה חסר.'}],
+    mine:[],watch:['לא התקבלתם הפעם אינו פסק דין על הכיוון. הוא מידע על הסף של השנה.'],done:'התשובה התקבלה, וידוע מה הצעד הבא.'})
 };
 /* a guide that every step without its own text gets from what the site already says about the step */
 function gdFallback(pl,t){
@@ -15160,12 +15167,12 @@ function guideHTML(pl,t){
   const it=x=>`<li><b>${esc(x.t)}</b>${x.d?`<span>${esc(x.d)}</span>`:''}${x.f?factChip(x.f):''}${x.a?(/^data-link=/.test(x.a[0])?`<a class="linkbtn" href="${esc(x.a[0].slice(11,-1))}" target="_blank" rel="noopener noreferrer">${esc(x.a[1])}</a>`:`<button type="button" class="linkbtn" ${x.a[0]}>${esc(x.a[1])}</button>`):''}</li>`;
   const nx=gdNext(pl,t);
   return `<div class="gd">${g.why?`<p class="gd-why">${esc(g.why)}</p>`:''}
-    ${g.mine.length?`<h3>במצב שלי</h3><ul class="gd-mine">${g.mine.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+    ${g.mine.length?`<h3>המצב שלכם</h3><ul class="gd-mine">${g.mine.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
     ${g.steps.length?`<h3>מה עושים, לפי הסדר</h3><ol class="gd-st">${g.steps.map(it).join('')}</ol>`:''}
     ${(g.lists||[]).filter(l=>g.listsOpen||l.keep).map(l=>`${l.fold?`<details class="gd-more"><summary>${esc(l.h)}</summary>`:`<h3>${esc(l.h)}</h3>`}<ul class="gd-pr">${l.rows.map(r=>`<li><b>${esc(r.t)}</b><span>${esc(r.d)}</span></li>`).join('')||`<li><span>${esc(l.empty||'אין כרגע תוכנית מתאימה בנתונים שלנו.')}</span></li>`}</ul>${l.fold?'</details>':''}`).join('')}
     <details class="gd-more gd-rest"><summary>עוד על השלב</summary>    ${(g.lists||[]).filter(l=>!(g.listsOpen||l.keep)).map(l=>`${l.fold?`<details class="gd-more"><summary>${esc(l.h)}</summary>`:`<h3>${esc(l.h)}</h3>`}<ul class="gd-pr">${l.rows.map(r=>`<li><b>${esc(r.t)}</b><span>${esc(r.d)}</span></li>`).join('')||`<li><span>${esc(l.empty||'אין כרגע תוכנית מתאימה בנתונים שלנו.')}</span></li>`}</ul>${l.fold?'</details>':''}`).join('')}    ${g.watch.length?`<details class="gd-more"><summary>על מה כדאי לשים לב</summary><ul>${g.watch.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`:''}
     ${g.src?`<p class="gd-src">המקור: <a href="${esc(g.src.u)}" target="_blank" rel="noopener noreferrer">${esc(g.src.l)}<span class="sr"> (נפתח בלשונית חדשה)</span></a></p>`:''}
-    ${g.done?`<p class="gd-done"><b>איך אדע שסיימתי?</b> ${esc(g.done)}</p>`:''}</details>
+    ${g.done?`<p class="gd-done"><b>איך יודעים שסיימתם?</b> ${esc(g.done)}</p>`:''}</details>
     ${nx?`<p class="gd-next"><b>ואחרי זה:</b> ${esc(nx.t)}</p>`:''}</div>`}
 function briefHTML(pl,t,h){
   const hasG=!!(GUIDE[t.id]||ZS[t.id]); /* with a guide, the numbers and the advice are in the guide: the older text stays, folded, as the full details */
@@ -15296,7 +15303,7 @@ function bpEffect(pl){
   return {a0,a1,v0,v1,I:X.I}}
 function bpEffectHTML(pl){
   const E=bpEffect(pl);if(!E)return '';
-  let line=`הממוצע (רגיל) שלי: <b class="num">${fmt(E.a0,1)}</b> ← <b class="num">${fmt(E.a1,1)}</b>`;
+  let line=`הממוצע (רגיל) שלכם: <b class="num">${fmt(E.a0,1)}</b> ← <b class="num">${fmt(E.a1,1)}</b>`;
   const ok=v=>v&&v.tier===1&&!v.err;
   if(ok(E.v0)&&ok(E.v1)){const g=v=>v.ok?'מעל הסף':isFinite(v.gapP)?`חסרות ${v.gapP} נקודות בפסיכומטרי`:'עדיין רחוק מהסף';
     line+=`<br>מול הסף ב${esc(E.I.n)}: ${esc(g(E.v0))} ← <b>${esc(g(E.v1))}</b>`}
@@ -15349,7 +15356,7 @@ function bpRecoHTML(pl){
     return `<li class="bp-rc"><div class="bp-rt"><b>${esc(m.lbl||m.txt)}</b><span>${esc(gl(m))}${m.size?` · שינוי ${esc(m.size)}`:''}${i===0?' · הכי משתלם מבין שיפורי ציון':''}</span>${m.when?`<small>${esc(m.when)}</small>`:''}</div>${act}</li>`}).join('');
   const lvl=levels.map(m=>`<li class="bp-rc"><div class="bp-rt"><b>${esc(m.lbl||m.txt)}</b><span>${esc(gl(m))}, אם אצליח באותו ציון</span>${m.when?`<small>${esc(m.when)}</small>`:''}</div></li>`).join('');
   const stg=pl.X.stg,lnote=/^g1[01]$/.test(stg)?'עוד יש זמן להחליט על רמה עם בית הספר. זו ההחלטה שמזיזה הכי הרבה.':'העלאת רמה בשלב הזה תלויה בבית הספר ובזמן שנשאר, ולכן בודקים איתו אם אפשר. אם לא, שיפורי הציון למעלה הם הדרך.';
-  return `${li?`<h4 class="bp-h4">שיפורי ציון, אפשר לתכנן עכשיו</h4><ul class="bp-rl">${li}</ul>`:''}${lvl?`<h4 class="bp-h4">העלאת רמה או מקצוע נוסף, החלטה גדולה יותר</h4><ul class="bp-rl">${lvl}</ul><p class="bp-nt">${esc(lnote)}</p>`:''}${lv.both?`<p class="bp-bo">${esc(lv.both.txt||`שני הראשונים יחד: הפסיכומטרי שצריך יורד ל-${lv.both.need}.`)}</p>`:''}`}
+  return `${lv.note?`<p class="bp-nt">${esc(lv.note)}</p>`:''}${li?`<h4 class="bp-h4">שיפורי ציון, אפשר לתכנן עכשיו</h4><ul class="bp-rl">${li}</ul>`:''}${lvl?`<h4 class="bp-h4">העלאת רמה או מקצוע נוסף, החלטה גדולה יותר</h4><ul class="bp-rl">${lvl}</ul><p class="bp-nt">${esc(lnote)}</p>`:''}${lv.both?`<p class="bp-bo">${esc(lv.both.txt||`שני הראשונים יחד: הפסיכומטרי שצריך יורד ל-${lv.both.need}.`)}</p>`:''}`}
 function bpWizHTML(pl){
   const A=safe(()=>advModel(pl),null),M=safe(()=>bpManualHTML(pl),{n:0,list:''}),bp=bpGet();
   const head=A&&A.head?`<p class="bp-sum">${esc(A.head)}</p>`:'';
@@ -15357,8 +15364,8 @@ function bpWizHTML(pl){
   if(!M.n||units<20)return `<div class="bp-in">${head}${bpEntryHTML()}</div>`;
   const cal=bp.some(x=>x.e&&bagSitById(x.e))?`<p class="bp-cal">${ki('cal')}<span>המועדים שבחרתי נכנסו ליומן, ונוספה תזכורת להתחיל לחזור 6 שבועות לפני.</span><button type="button" class="linkbtn" data-ktab="cal">לפתוח את היומן</button></p>`:'';
   return `<div class="bp-in">${head}${bpRecoHTML(pl)}${bpEffectHTML(pl)}${cal}
-    <details class="bp-more"${bp.some(x=>x.to)&&!bpRecoHTML(pl)?' open':''}><summary>לבחור בעצמי מקצועות אחרים לשיפור</summary>${M.list}</details>
-    <p class="bp-ed"><button type="button" class="linkbtn" data-bpedit>לעדכן את הציונים שלי</button></p></div>`}
+    <details class="bp-more"${bp.some(x=>x.to)||!bpRecoHTML(pl)?' open':''}><summary>לבחור מקצועות אחרים לשיפור</summary>${M.list}</details>
+    <p class="bp-ed"><button type="button" class="linkbtn" data-bpedit>לעדכן את הציונים</button></p></div>`}
 document.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('[data-bpsave],[data-bpadd],[data-bpedit]');if(!a)return;
   const root=a.closest('#bpRoot,#wzOv,.mz-open')||document;
@@ -15667,7 +15674,7 @@ const TBX={
     plan(v,X){return [{k:'a',d:wzBack(v,7),t:`להכין שאלות ליום הפתוח ${bIn(X.I.n)}`},{k:'b',d:v,t:`יום פתוח ${bIn(X.I.n)}`,kind:'event'},{k:'c',d:wzFwd(v,1),t:'לכתוב מה אהבתי, מה הפריע לי ומה עוד לבדוק'}]},
     list:[['q1','איך נראה יום לימודים רגיל בתואר, ומה העומס'],['q2','מה עושים הבוגרים, ואיפה הם עובדים'],['q3','אילו קורסים בשנה הראשונה, ואיך נראית המערכת'],['q4','איך מקבלים מקום במעונות ומה האפשרויות לדירה'],['q5','מה עושים אם קשה: עזרה בלימודים, שעות קבלה ותמיכה'],['q6','לדבר עם סטודנט או סטודנטית מהתואר ולשאול מה הם היו רוצים לדעת מראש']]},
   eng:{t:'אנגלית',ic:'globe',pre:'my-en-',d:'תרגול קצר וקבוע לפני מבחן האנגלית',
-    intro:'בוחרים עד מתי אני רוצה להיות מוכן, ואני בונה מפגשי תרגול קצרים ביומן.',ask:'עד מתי אני רוצה להיות מוכן באנגלית?',btn:'לבנות לי מפגשי תרגול',days:1,get:()=>cpGet('eng').u,
+    intro:'בוחרים עד מתי אני רוצה להיות מוכן, ואני בונה מפגשי תרגול קצרים ביומן.',ask:'עד מתי להיות מוכנים באנגלית?',btn:'לבנות לי מפגשי תרגול',days:1,get:()=>cpGet('eng').u,
     go(v,X){return wzTasks(this.pre,this.plan(v,X))},
     plan(v){const c=cpGet('eng'),L=[],t0=today0();t0.setDate(t0.getDate()+1);const far=new Date(v+'T00:00:00');far.setDate(far.getDate()-56);if(far>t0)t0.setTime(far.getTime());const end=new Date(v+'T00:00:00');
       const T=['אנגלית: אוצר מילים','אנגלית: הבנת הנקרא','אנגלית: תרגול מלא'];for(let d=new Date(t0);d<=end&&L.length<40;d.setDate(d.getDate()+1)){if(c.d.includes(d.getDay()))L.push({k:isoD(d),d:isoD(d),t:T[L.length%T.length],kind:'study',grp:'my-en-g',...(c.tm?{tm:c.tm}:{}),...(c.len?{len:c.len}:{})})}return L},
@@ -15705,7 +15712,7 @@ function wzPlans(pl){
   return L.sort((a,b)=>a[4]-b[4])}
 function wzHubHTML(pl){
   return `<ul class="wz-hub">${wzPlans(pl).map(([k,ic,t,sub])=>`<li><button type="button" class="wz-hc" data-wzopen="${k}"><span class="mz-ri t3" aria-hidden="true">${ki(ic)}</span><span><b>${esc(t)}</b><small>${esc(sub)}</small></span></button></li>`).join('')}</ul>`}
-const WZ_T={bag:'שיפור בגרויות',psy:'פסיכומטרי',rg:'הרשמה',sch:'מלגות שמתאימות לי',dorm:'מגורים',svc:'עד השחרור',od:'יום פתוח',eng:'אנגלית',yr:'השנה הראשונה',hub:'התכנון שלי'};
+const WZ_T={bag:'שיפור בגרויות',psy:'פסיכומטרי',rg:'הרשמה',sch:'מלגות שמתאימות לכם',dorm:'מגורים',svc:'עד השחרור',od:'יום פתוח',eng:'אנגלית',yr:'השנה הראשונה',hub:'התכנון שלי'};
 function wzBody(k,pl){
   if(k==='hub')return wzHubHTML(pl);
   const back=`<p class="wz-bk"><button type="button" class="linkbtn" data-wzhub>${ki('arrow','kp-flip')}כל התכנונים</button></p>`;
@@ -15728,25 +15735,25 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 const ZG={
   g10:X=>({why:'כיתה י היא זמן לגלות ולא להחליט. המטרה: להבין מה מעניין אותך, ולהכיר מוקדם איך נראית הדרך לתואר: בגרויות, פסיכומטרי וההרשמה עצמה. מי שמכיר את הדרך מוקדם, מגיע לי"ב רגוע יותר.',
     how:['לענות על שאלון הכיוון ולראות אילו תחומים מדברים אליך','לבדוק מה התואר שבחרת דורש, ולהבין מה זה ממוצע בגרות ופסיכומטרי','לדבר עם היועץ/ת על בחירת מקצועות, ובמיוחד על מקצועות ברמה גבוהה','להתנסות בתחום: פעילות, סדנה או שיחה עם מי שעובד בו'],
-    done:'סיימתי את השלב כשיש לי כיוון ראשוני ותוכנית גסה לבגרויות של י"א וי"ב.'}),
+    done:'סיימתם את השלב כשיש כיוון ראשוני ותוכנית גסה לבגרויות של י"א וי"ב.'}),
   g11:X=>({why:'בכיתה י"א הבחירות מתחדדות ורוב ההחלטות על הבגרויות נעשות עכשיו. כל מה שמתוכנן כאן מקל על י"ב, כי נשאר יותר זמן לשיפורים ולפסיכומטרי.',
     how:['להחליט אילו מקצועות ברמה גבוהה ולתכנן מתי נבחנים בכל אחד','להזין ציונים ולראות מה חסר לתואר שבחרת','להכיר את הבחינה הפסיכומטרית ולהתחיל לתרגל בקטן','לבדוק שהכיוון עדיין מרגיש נכון, ולהוסיף תואר נוסף להשוואה אם צריך'],
-    done:'סיימתי את השלב כשיש לוח בגרויות ברור ותמונה של מה חסר.'}),
+    done:'סיימתם את השלב כשיש לוח בגרויות ברור ותמונה של מה חסר.'}),
   g12:X=>({why:'זו השנה שבה הכול מתחבר: ציונים, פסיכומטרי והחלטה לאן מגישים. אין צורך לעשות הכול בבת אחת. מסדרים צעד אחרי צעד, וכל צעד נכנס ליומן.',
     how:['להזין את הציונים שלי ולראות כמה חסר או כמה מרווח יש','לסגור פערים: לשפר בגרויות ולתכנן את הפסיכומטרי (בתכנון שלי)','להבין מה המוסד דורש, ולבחור תוכנית גיבוי','לקבוע ביומן את מועדי הבחינות וההרשמה'],
-    done:'סיימתי את השלב כשיש לי ציונים עדכניים, תוכנית לסגירת הפער ומועדים ביומן.'}),
+    done:'סיימתם את השלב כשיש ציונים עדכניים, תוכנית לסגירת הפער ומועדים ביומן.'}),
   svc:X=>({why:'שירות או שנת ביניים אינם הפסקה מהמסלול. אפשר להשתמש בזמן הזה בקטן: לתרגל פסיכומטרי, לבדוק זכויות ומלגות למשוחררים ולהחליט בלי לחץ.',
     how:['לתכנן איך משלבים שירות ולימודים, וכמה זמן אפשר להשקיע','לשמור על הלימודים "חיים": תרגול קל ובדיקת מועדים מדי פעם','לבדוק זכויות ומימון למשוחררים','לקבוע תאריך שחרור ולבנות שלבים לפניו (בתכנון שלי)'],
-    done:'סיימתי את השלב כשיש לי תאריך שחרור ותוכנית קטנה למה שעושים עד אז.'}),
+    done:'סיימתם את השלב כשיש תאריך שחרור ותוכנית קטנה למה שעושים עד אז.'}),
   prep:X=>({why:'בשלב ההכנה משלימים מה שחסר, בגרויות או פסיכומטרי, ומתכוננים להרשמה. זה השלב שבו מחליטים מה באמת נדרש, ובונים לוח זמנים לפי המועדים של המוסד.',
     how:['להזין ציונים ולבדוק מה חסר','לבחור מועד לפסיכומטרי ולבנות לוח הכנה','לסגור את מה שדורש המוסד, כמו אנגלית ובגרות','לבדוק מתי נפתחת ההרשמה ולהכניס ליומן'],
-    done:'סיימתי את השלב כשאני עומד בתנאים או יודע בדיוק מה חסר ומתי סוגרים.'}),
+    done:'סיימתם את השלב כשאתם עומדים בתנאים או יודעים בדיוק מה חסר ומתי סוגרים.'}),
   reg:X=>({why:'בשלב ההרשמה מגישים מועמדות. ההצלחה כאן היא בעיקר סדר: מסמכים מוכנים, מועדים ביומן ותוכנית גיבוי, כדי שלא יהיה מצב של "הכול או כלום".',
-    how:['להכין את המסמכים לפי הצ\'קליסט (בתכנון ההרשמה)','לבחור תוכנית גיבוי','לבדוק מלגות והטבות שמתאימות לי','להגיש לפני המועד ולהמתין לתשובה, ואז להחליט'],
-    done:'סיימתי את השלב כשהגשתי וקיבלתי תשובה, ובחרתי איפה ממשיכים.'}),
+    how:['להכין את המסמכים לפי הצ\'קליסט (בתכנון ההרשמה)','לבחור תוכנית גיבוי','לבדוק מלגות והטבות שמתאימות לכם','להגיש לפני המועד ולהמתין לתשובה, ואז להחליט'],
+    done:'סיימתם את השלב כשההגשה בוצעה וקיבלתם תשובה, ובחרתם איפה ממשיכים.'}),
   go:X=>({why:'התקבלת, ועכשיו מתכוננים להתחלה. רוב מה שנשאר הוא סידורים: כסף, קורסים, מגורים והגעה, ושגרה שאפשר להחזיק.',
     how:['לסדר מימון, מלגות ושכר לימוד','להירשם לקורסים ולהגיע לימי ההיכרות','לסגור מגורים ולתכנן הגעה לקמפוס','לבנות שגרת לימוד לשבועות הראשונים'],
-    done:'סיימתי את השלב כשהכול מסודר ואני מגיע ליום הראשון.'})};
+    done:'סיימתם את השלב כשהכול מסודר ואתם מגיעים ליום הראשון.'})};
 const zgOf=(z,X)=>(ZG[z.id]||ZG.g12)(X);
 function rvRing(pct){const r=28,c=2*Math.PI*r;return `<div class="rv-rw" role="img" aria-label="${pct} אחוז מהדרך"><svg class="rv-ring" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="${r}" fill="none" stroke="#D5E3F3" stroke-width="8"/><circle cx="36" cy="36" r="${r}" fill="none" stroke="#17874A" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*pct/100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 36)"/></svg><b class="num">${pct}%</b></div>`}
 function rvHeadHTML(pl){
@@ -15792,9 +15799,9 @@ function rvGuideHTML(pl,z){
 const PLAN_FOR={bagImp:'bag',psy:'psy',psyReg:'psy',prep:'psy',psyRe:'psy',eng:'eng',openDay:'od',svcPlan:'svc',svcKeep:'svc',docs:'rg',reg:'rg',schol:'sch',fin:'sch',tuition:'sch',dorm:'dorm',courses:'yr',orient:'yr',routine:'yr',first:'yr'};
 /* what each step is, how to do it, in a few plain lines (our own words): the sheet of the map shows this, and the full text of the step stays in the mission card */
 const ZS={
-  goal:{why:'בחרתי יעד, וכל התוכנית בנויה סביבו.',how:['אפשר להוסיף יעד נוסף להשוואה','אפשר להחליף מוסד לאותו תואר']},
+  goal:{why:'נבחר יעד, וכל התוכנית בנויה סביבו.',how:['אפשר להוסיף יעד נוסף להשוואה','אפשר להחליף מוסד לאותו תואר']},
   numbers:{why:'בלי המספרים אי אפשר לדעת כמה חסר וכמה מרווח יש.',how:['להזין ממוצע בגרות ופסיכומטרי, גם כהערכה','כשיש ציון לכל מקצוע החישוב מדויק יותר (בבדיקת ציונים)','לעדכן כשמגיע ציון חדש']},
-  know:{why:'לפני שמתכננים, כדאי להבין מה המוסד דורש.',how:['לבדוק את דרכי הקבלה של התואר באתר המוסד','לשים לב אם יש תנאי נוסף: אנגלית, תיק עבודות או ראיון','להשוות לציונים שלי']},
+  know:{why:'לפני שמתכננים, כדאי להבין מה המוסד דורש.',how:['לבדוק את דרכי הקבלה של התואר באתר המוסד','לשים לב אם יש תנאי נוסף: אנגלית, תיק עבודות או ראיון','להשוות לציונים שלכם']},
   bagImp:{why:'בוחרים אילו בגרויות לשפר, ליעד ולמועד.',how:['לבחור מקצועות שהשיפור בהם משנה הכי הרבה','לקבוע ציון יעד לכל אחד','לבחור מועד בחינה, והוא נכנס ליומן']},
   eng:{why:'המוסד קובע אם צריך מבחן אנגלית או שיש פטור.',how:['לבדוק באתר המוסד מה נדרש','אם צריך: לבחור תאריך מוכנות ולבנות מפגשי תרגול']},
   psy:{why:'הציון הפסיכומטרי הוא חלק מהסכם ברוב התארים.',how:['להזין את הציון כשמגיע','אם חסר: לבחור מועד ולבנות לוח הכנה']},
@@ -15812,7 +15819,7 @@ const ZS={
   svcRights:{why:'למשוחררים יש זכויות ומימון ללימודים.',how:['לבדוק באתר האגף לחיילים משוחררים','לרשום מועדים חשובים ביומן']},
   planB:{why:'תוכנית גיבוי מורידה לחץ.',how:['לבחור תואר או מוסד נוסף לאותו כיוון','לבדוק אם הציונים שלי מתאימים','להוסיף אותו ליעדים']},
   docs:{why:'מסמכים מוכנים מראש חוסכים לחץ ברגע האחרון.',how:['להכין את הרשימה לפי הפרופיל שלי','לסמן מה כבר מוכן','לבנות שלבים ביומן ממועד סגירת ההרשמה']},
-  story:{why:'בחלק מהתוכניות מבקשים ראיון, מכתב או תיק עבודות.',how:['לכתוב בנקודות מה מושך אותי בתחום','מה עשיתי: פרויקט, התנדבות, עבודה או קורס','מה אני רוצה ללמוד ומה שיזכרו ממני'],tip:'הסיפור נשמר רק בדפדפן הזה, ואפשר לערוך אותו בכל רגע.'},
+  story:{why:'בחלק מהתוכניות מבקשים ראיון, מכתב או תיק עבודות.',how:['לכתוב בנקודות מה מושך אותי בתחום','מה עשיתי: פרויקט, התנדבות, עבודה או קורס','מה רוצים ללמוד ומה שיזכרו מכם'],tip:'הסיפור נשמר רק בדפדפן הזה, ואפשר לערוך אותו בכל רגע.'},
   schol:{why:'חלק מהמלגות נסגרות לפני תחילת השנה.',how:['לראות אילו מלגות מתאימות לפי מה שסיפרתי','להוסיף למעקב את מה שרלוונטי','לבדוק תנאים באתר הגוף המעניק']},
   reg:{why:'ההרשמה נעשית באתר המוסד, ויש לה מועד סגירה.',how:['להקליד את המועד מאתר המוסד','להגיש לפני המועד','לשמור אישור הגשה']},
   mor:{why:'בחלק מהתארים יש מיון אישי אחרי שלב הציונים.',how:['להתכונן לשאלון האישי ולמרכז ההערכה','לבדוק את מועדי הזימון']},
@@ -15907,7 +15914,7 @@ function mzAnswer(k){
   if(k==='arrived')setMark('arrived',now);
   else{setMark('answer',now);setMark('ansW',k==='wl'?now:0);setMark('ansN',k==='no'?now:0);setMark('acc',k==='yes'?now:0)}
   logAct();pthSave();PLC=null;KP.mzFocus='';KP.mzOpen='';KP.mzSkOpen=false;
-  KP.mzUndo={snap,until:Date.now()+6000,txt:k==='yes'?'סימנתי: התקבלתי.':k==='wl'?'סימנתי: ברשימת המתנה.':k==='no'?'סימנתי: לא התקבלתי הפעם.':'סימנתי: הגעתי.'};
+  KP.mzUndo={snap,until:Date.now()+6000,txt:k==='yes'?'סימנתי: התקבלתי.':k==='wl'?'סימנתי: ברשימת המתנה.':k==='no'?'סימנתי: לא התקבלתי הפעם.':'סימנתי: הגעתם.'};
   const pl1=plan(),moved=pl1.cur!==cur0;KP.mzStage=moved?cur0:'';
   mzRefresh({focus:true,undoTimer:true,hop:moved||k==='yes'});
   if(!RM()&&!coachCalm(P)&&(k==='yes'||k==='arrived')){celebrate($('#mzNow'),70);safe(()=>vfCheer(k==='yes'?'מזל טוב! ממשיכים ללימודים':'הגעת! כל הכבוד'))}
@@ -16066,9 +16073,9 @@ function mtModel(pl){
       const bad=V.pubBest.cond.filter(c=>c.ok===false).map(c=>c.t);
       M.h='יש תנאי מינימום שעוד לא מתקיים';M.b=`${bad.length?bad.join(', ')+'. ':''}זה תנאי שנדרש בנוסף לסף, ואפשר לעבוד עליו. נעבור על כל התנאים של התוכנית ונראה מה כבר מתקיים אצלך.`;
       M.cta={label:'לעבור על תנאי הקבלה',attr:'data-kfocus="know"'}}
-    else if(tier===2){M.st='info';M.pill='נעבור על התנאים';M.h='אין לנו חישוב אוטומטי לתוכנית הזאת';
-      M.b='התנאים שפורסמו לא ניתנים לחישוב מהציונים. נעבור עליהם ביחד, ואם צריך נבדוק גם במחשבון של המוסד.';M.cta={label:'לעבור על תנאי הקבלה',attr:'data-kfocus="know"'}}
-    else{M.st='info';M.pill='נעבור על התנאים';M.h='המוסד לא פרסם סף מספרי';
+    else if(tier===2){M.st='info';M.pill='נעבור על התנאים';M.h='התנאים של התוכנית באתר המוסד';
+      M.b='עוברים על התנאים שפורסמו ומשווים לציונים שלכם, ואם יש, בודקים גם במחשבון של המוסד.';M.cta={label:'לעבור על תנאי הקבלה',attr:'data-kfocus="know"'}}
+    else{M.st='info';M.pill='נעבור על התנאים';M.h='התנאים באתר המוסד';
       const dp=bn&&bn.p&&sc.p?sc.p-bn.p:null,bB=benchB(sc,P.i),db=bn&&bn.b&&bB?Math.round((bB-bn.b)*10)/10:null;
       M.b=`אז אין לנו מספר להשוות אליו, וזה בסדר: נעבור על התנאים שפורסמו ונסמן מה כבר מתקיים אצלך.${bn?` לפי עבודאטה, מי שהתקבלו ${bn.inst?'בעבר':'בתחום'} הגיעו בממוצע עם ${[bn.p?'פסיכומטרי '+fmt(bn.p):'',bn.b?'ממוצע בגרות משוקלל '+bn.b:''].filter(Boolean).join(' ו')}.${dp!=null?` הפסיכומטרי שלך ${dp>=0?'גבוה ב-'+dp:'נמוך ב-'+(-dp)}`:''}${db!=null?`${dp!=null?' והבגרות':' הבגרות שלך'} ${db>=0?'גבוהה ב-'+db:'נמוכה ב-'+(-db)}`:''}${dp!=null||db!=null?'. ':' '}זה סימן ולא סף.${bn.b&&sc.b&&!bB?' את ממוצע הבגרות שלך לא משווים לממוצע המשוקלל שלהם, כי שלך עוד בלי בונוסים.':''}`:''}`;
       M.cta={label:'לעבור על תנאי הקבלה',attr:'data-kfocus="know"'}}}
@@ -16352,7 +16359,7 @@ function nowHTML(pl){
       <div class="kp-main" id="kpStep">${t?focusHTML(pl,t):doneHTML(pl)}</div></div></aside>`;
   const feats=`<ul class="vx-feats" aria-label="כלים שעוזרים בדרך"><li><button type="button" class="vx-act" data-vxlab aria-haspopup="dialog"><i>${ki('chart')}</i><span><b>בדיקת ציונים</b><small>כמה חסר לי כדי להתקבל?</small></span></button></li>
       <li><button type="button" class="vx-act" data-ktab="opt"><i>${ki('compass')}</i><span><b>מה עוד אפשר?</b><small>מוסדות ותארים נוספים לפי הציונים</small></span></button></li>
-      ${hs?`<li><button type="button" class="vx-act" data-kteen><i>${ki('star')}</i><span><b>הרחבת אופקים</b><small>תוכניות והתנסויות שמתאימות לי</small></span></button></li>`:''}
+      ${hs?`<li><button type="button" class="vx-act" data-kteen><i>${ki('star')}</i><span><b>הרחבת אופקים</b><small>תוכניות והתנסויות שמתאימות לכם</small></span></button></li>`:''}
       <li><button type="button" class="vx-act" data-kgoto="sch"><i>${ki('coin')}</i><span><b>מלגות</b><small>מה מתאים לי ומה המועדים</small></span></button></li></ul>`;
   return `<section class="jn-sec vx-sec"><div class="vx-stage">${map}<div class="vx-sbk" data-vxpeek></div>${side}</div>
     <p class="st-map"><button type="button" class="btn soft" data-ktab="now">חזרה לדף המסלול</button></p></section>${labSheetHTML(pl)}`}
@@ -16536,7 +16543,7 @@ function labVerdictHTML(X){
     const ok=V.ok,c=V.closest&&V.closest.r,pb=V.pubBest;
     const head=ok===true?`${gx('עומד','עומדת')} באחת הדרכים שפורסמו`:c?'הדרך הקרובה אליי':ok===false?(pb?'מתחת לתנאי המינימום':'מתחת לדרכים שפורסמו'):pb?`הסף פורסם: ${fmt(pb.v,pb.v%1?2:0)}`:'אין חישוב אוטומטי';
     const sub=c?`${[c.p?'פסיכומטרי '+c.p:'',c.b?'ממוצע בגרות '+c.b:''].filter(Boolean).join(' ו')}${c.gp>0?` (חסרות ${c.gp} נקודות בפסיכומטרי)`:''}${c.gb>0?` (חסרות ${c.gb} בממוצע)`:''}`
-      :pb?`הסף ב${esc(pb.lbl||V.scale)} מחושב גם מציוני משנה, ולכן אין חישוב אוטומטי מהמספרים שלי. מה שאפשר לבדוק מופיע למטה.`:'התנאים שפורסמו מפורטים למטה. הנוסח המחייב הוא באתר המוסד.';
+      :pb?`הסף ב${esc(pb.lbl||V.scale)} מחושב גם מציוני משנה, ולכן בודקים אותו בטבלה של המוסד. מה שאפשר לבדוק מופיע למטה.`:'התנאים שפורסמו מפורטים למטה. הנוסח המחייב הוא באתר המוסד.';
     return box(ok===true?'ok':ok===false?'no':'na',ok===true?'check':'flag',head,sub)+tier2HTML(V)+cycleNote(X.P.i)+cmp}
   const b=X.q.bench,sc=L.sc,dp=b&&b.p&&sc.p?sc.p-b.p:null,db=b&&b.b&&sc.b?Math.round((sc.b-b.b)*10)/10:null;
   return box('na','flag','אין סף שפורסם',b?`ממוצע המתקבלים בעבר${b.inst?'':' בתחום'}: ${[b.p?'פסיכומטרי '+fmt(b.p):'',b.b?'ממוצע בגרות משוקלל '+b.b:''].filter(Boolean).join(', ')}. ${dp!=null?`הפסיכומטרי בתרחיש ${dp>=0?'גבוה ב-'+dp:'נמוך ב-'+(-dp)}`:''}${db!=null?`${dp!=null?', ':''}הבגרות ${db>=0?'גבוהה ב-'+db:'נמוכה ב-'+(-db)}`:''}. זה ממוצע משוקלל (יכול לעלות על 100) ולא סף.`:'המוסד לא פרסם סף מספרי, ולכן אי אפשר לחשב. בודקים את התנאים באתר.')+cmp}
@@ -16635,7 +16642,7 @@ function instVerdict(d,i,noP){
   if(v.err)return {s:'na',txt:'חסר נתון לחישוב',v};
   if(v.tier===1)return v.ok?{s:'yes',txt:`${gx('עומד','עומדת')} בסף${v.gapP<0?` (מרווח ${-v.gapP})`:''}`,v}:{s:'no',txt:isFinite(v.gapP)?`חסרות ${v.gapP} נקודות פסיכומטרי`:'צריך לשפר בגרות',v};
   if(v.tier===2)return v.ok===true?{s:'yes',txt:`${gx('עומד','עומדת')} באחת הדרכים שפורסמו`,v}:v.ok===false?{s:'no',txt:v.pubBest?'מתחת לתנאי המינימום':'מתחת לדרכים שפורסמו',v}:{s:'na',txt:v.pubBest?`סף שפורסם: ${fmt(v.pubBest.v,v.pubBest.v%1?2:0)}, לא ניתן לחשב`:'לא ניתן לבדוק אוטומטית',v};
-  return {s:'na',txt:'לא פורסם סף מספרי',v}}
+  return {s:'na',txt:'התנאים באתר המוסד',v}}
 function instCard(d,x,X){
   const b=x.q.bench,my=myReg(),cur=x.i===X.P.i,near=my&&x.reg===my;
   return `<article class="kp-ic ${x.r.s} ${cur?'cur':''}"><div class="kp-ich"><b>${esc(INST[x.i].n)}</b><span class="kp-tag ${near?'ok':''}">${near?'באזור שלי · ':''}${x.reg==='a'?'ארצי / מקוון':REGN[x.reg]||''}</span></div>
@@ -17989,9 +17996,9 @@ function renderDegree(d){
     const links=[I.site?lk(I.site,'אתר '+(I.k==='u'?'האוניברסיטה':'המוסד')):'', lk(I.che,'דף המוסד במל"ג','doc'),
       lk(yt(d.n+' '+I.n),'סרטונים ביוטיוב','yt','yt')].join('');
     let thr;const kk=offerTier(d,o.i),noThr=kk==='none'||kk==='gen',iLink=`<a href="${esc(instUrl(o.i))}" target="_blank" rel="noopener">${instUrlLbl(o.i)}</a>`;
-    if(rows) thr=thrTable(o.i,rows,d)+(noThr?`<div class="nodata">עדיין אין לנו סף מפורסם לתוכנית הזו.${kk==='gen'?' יש תנאי קבלה כלליים של המוסד, והם מופיעים למטה.':''} התנאים המלאים ב${iLink}.</div>`:'');
-    else if(THR[o.i]) thr=`<div class="nodata">לא נמצא בטבלה הרשמית של המוסד מסלול עם שם תואם. מומלץ לבדוק ישירות באתר.${noThr?` עדיין אין לנו סף מפורסם לתוכנית הזו. ${iLink}.`:''}</div>`;
-    else thr=(DATA.adm&&DATA.adm[o.i])?(kk==='gen'?`<div class="nodata">עדיין אין לנו סף מפורסם לתוכנית הזו. יש תנאי קבלה כלליים של המוסד, והם מופיעים למטה. התנאים המלאים ב${iLink}.</div>`:kk==='none'?`<div class="nodata">עדיין אין לנו סף מפורסם לתוכנית הזו. התנאים המלאים ב${iLink}.</div>`:''):o.i==='open'?`<div class="nodata">ההרשמה לאוניברסיטה הפתוחה פתוחה לכולם, בלי בגרות ובלי פסיכומטרי (לפי הידיעון שלה).${factChip('openu.open')}</div>`:`<div class="nodata">${DATA.missing[o.i]?esc(DATA.missing[o.i])+' ':''}עדיין אין לנו סף מפורסם לתוכנית הזו. את תנאי הקבלה של המוסד לא הצלחנו לאסוף, והם מופיעים ב${iLink}.</div>`;
+    if(rows) thr=thrTable(o.i,rows,d)+(noThr?`<div class="nodata">את הסף של התוכנית הזו בודקים באתר המוסד.${kk==='gen'?' יש תנאי קבלה כלליים של המוסד, והם מופיעים למטה.':''} התנאים המלאים ב${iLink}.</div>`:'');
+    else if(THR[o.i]) thr=`<div class="nodata">לא נמצא בטבלה הרשמית של המוסד מסלול עם שם תואם. מומלץ לבדוק ישירות באתר.${noThr?` את הסף של התוכנית הזו בודקים באתר המוסד. ${iLink}.`:''}</div>`;
+    else thr=(DATA.adm&&DATA.adm[o.i])?(kk==='gen'?`<div class="nodata">את הסף של התוכנית הזו בודקים באתר המוסד. יש תנאי קבלה כלליים של המוסד, והם מופיעים למטה. התנאים המלאים ב${iLink}.</div>`:kk==='none'?`<div class="nodata">את הסף של התוכנית הזו בודקים באתר המוסד. התנאים המלאים ב${iLink}.</div>`:''):o.i==='open'?`<div class="nodata">ההרשמה לאוניברסיטה הפתוחה פתוחה לכולם, בלי בגרות ובלי פסיכומטרי (לפי הידיעון שלה).${factChip('openu.open')}</div>`:`<div class="nodata">${DATA.missing[o.i]?esc(DATA.missing[o.i])+' ':''}את הסף של התוכנית הזו בודקים באתר המוסד. את תנאי הקבלה של המוסד לא הצלחנו לאסוף, והם מופיעים ב${iLink}.</div>`;
     thr+=admBlock(o.i,d);
     return `<div class="offer ${o.i===S.uni?'on':''}" id="off-${o.i}"><div class="offer-h"><div><h3>${esc(I.n)}</h3><span class="st">${esc(o.t)} · סטטוס במל"ג: ${esc(o.st)}${o.st&&/אישור, פרסום/.test(o.st)?' (תוכנית חדשה)':''}</span><span class="st">${offerTag(d,o.i)}</span>${o.trs&&o.trs.some(t=>t.tr)?`<span class="st">${o.trs.filter(t=>t.tr).length===1?'מסלול':'מסלולים'}: ${o.trs.filter(t=>t.tr).map(t=>esc(t.tr)).join(' · ')}</span>`:''}</div></div>
       ${safe(()=>watchNote(o.i),'')}${thr}<div class="linkrow">${links}</div></div>`;
