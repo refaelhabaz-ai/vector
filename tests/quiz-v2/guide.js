@@ -28,7 +28,7 @@ async function setup(b, w, c) {
   await p.evaluate(() => gotoTab('now')); await p.waitForTimeout(600);
   return { cx, p };
 }
-const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|בהאוניברסיטה|בהמכללה/;
+const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|בהאוניברסיטה|בהמכללה|(?:^|\s)(?:אני|שלי|אצלי|לי|הוזנתי|בחרתי|סיימתי)(?:\s|$|[.,:?])|אין לנו נוסחה|אין לנו סף/;
 (async () => {
   const b = await chromium.launch();
   for (const [name, c] of Object.entries(P)) {
@@ -46,7 +46,7 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     /* the sheet and the open card show the guide */
     const id = own.find(x => x.id === 'know') ? 'know' : own[0].id;
     await p.evaluate(id => jmSheet(id), id); await p.waitForTimeout(300);
-    const SH = await p.evaluate(() => { const s = document.querySelector('.jm-sheet'); return { gd: !!s.querySelector('.gd'), steps: s.querySelectorAll('.gd-st li').length, mine: !!s.querySelector('.gd-mine'), done: /איך אדע שסיימתי/.test(s.textContent), sw: document.documentElement.scrollWidth <= innerWidth + 1 }; });
+    const SH = await p.evaluate(() => { const s = document.querySelector('.jm-sheet'); return { gd: !!s.querySelector('.gd'), steps: s.querySelectorAll('.gd-st li').length, mine: !!s.querySelector('.gd-mine'), done: /איך יודעים שסיימתם/.test(s.textContent), sw: document.documentElement.scrollWidth <= innerWidth + 1 }; });
     ok(SH.gd && SH.steps >= 2 && SH.done, 'the step sheet is a guide: ' + SH.steps + ' actions, "how do I know I am done"');
     await p.evaluate(() => closeOv(true));
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
@@ -67,7 +67,7 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     const { cx, p } = await setup(b, 1280, { ...P.g11, prof: { ...P.g11.prof, stage: 'g11' } });
     const G = await p.evaluate(() => { const pl = plan(), t = pl.tasks.find(x => x.id === 'idfTracks'); return t ? guideHTML(pl, t).replace(/<[^>]*>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ') : ''; });
     ok(/רובופיסיקה/.test(G) && /הרשמה: המודל השנתי: הרשמה במהלך כיתה י"א/.test(G) && /אצלי:/.test(G) === false || /אצלי:/.test(G), 'grade 11: the annual model of Robophysics (entered in grade 11) is offered, with its conditions');
-    ok(/זה השלב שלי עכשיו/.test(G) && /בכיתה י"א \(זה השלב שלי עכשיו\)/.test(G), 'the timeline marks the phase I am in');
+    ok(/זה השלב שלכם עכשיו/.test(G) && /בכיתה י"א \(זה השלב שלכם עכשיו\)/.test(G), 'the timeline marks the phase I am in');
     await cx.close();
   }
   {
@@ -76,7 +76,7 @@ const BAD = /undefined|NaN|\[object|: \.|\(\)|בבטכניון|בהטכניון|
     ok(R1.pre && R1.stage === 'pre' && R1.label === 'אחרי י"ב, לפני גיוס', 'the profile has the stage "after grade 12, before enlistment"');
     ok(R1.first === 'idfTracks' && R1.cur === 'svc', 'its road starts in the stage of service and the years in between, with the first step about how the army selects: ' + R1.ids.join(','));
     const T = await p.evaluate(() => { const pl = plan(), t = pl.tasks.find(x => x.id === 'idfTracks'); return guideHTML(pl, t).replace(/<[^>]*>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' '); });
-    ok(/אחרי כיתה י"ב \(זה השלב שלי עכשיו\)/.test(T) && /חציון ב/.test(T), 'before enlistment the timeline shows the phase after grade 12');
+    ok(/אחרי כיתה י"ב \(זה השלב שלכם עכשיו\)/.test(T) && /חציון ב/.test(T), 'before enlistment the timeline shows the phase after grade 12');
     ok(p.errs.length === 0, 'no page errors ' + (p.errs[0] || ''));
     await cx.close();
   }
